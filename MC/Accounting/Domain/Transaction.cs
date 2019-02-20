@@ -4,17 +4,17 @@ using System.ComponentModel.DataAnnotations;
 
 namespace Domain
 {
-    public class Transaction : StatementSheet
+    public class Transaction : Warehouse
     {       
         [Required]
-        public DateTime TransactionDate { get; set; }
+        public DateTime? TransactionDate { get; set; } 
         
-        [Required]
-        [MaxLength(50)]
-        public string Amount { get; set; }
-        
-        [Required]
-        public byte[] Data { get; set; }
+        [Required] 
+        public StatementReport StatementReport { get; set; }
+         
+        public Warehouse Warehouse { get; set; }        
+        public InvoiceRow InvoiceRow { get; set; }      
+        public Invoice Invoice{ get; set; }
         
     }
 }

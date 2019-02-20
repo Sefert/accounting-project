@@ -32,7 +32,12 @@ namespace Domain
         [Required]
         public byte[] Data { get; set; }
         
-        public ICollection<Settings> Settings { get; set; }
+        public HoldingCompany HoldingCompany { get; set; }
+        public Department Department { get; set; }
+        public Person Person { get; set; }
+        public Project Project { get; set; }
+        
+        public ICollection<Setting> Settings { get; set; }
         public ICollection<InvoiceRow> InvoiceRows { get; set; }
         
     }

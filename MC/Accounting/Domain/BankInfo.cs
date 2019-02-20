@@ -14,6 +14,9 @@ namespace Domain
         
         public string Iban { get; set; } 
         
-        public string SwiftBic { get; set; }     
+        public string SwiftBic { get; set; } 
+        
+        [Required]
+        public HoldingCompany HoldingCompany { get; set; }
     }
 }

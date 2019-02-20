@@ -6,10 +6,13 @@ namespace Domain
     {
         [Required]
         [MaxLength(50)]
-        public string CostItem { get; set; }
+        public string Tally { get; set; }
         
         [Required]
         [MaxLength(16)]
         public string TransactionCode { get; set; }
+        
+        public HoldingCompany HoldingCompany { get; set; }
+        public Department Department { get; set; }
     }
 }

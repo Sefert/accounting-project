@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 
 namespace Domain
@@ -17,7 +18,8 @@ namespace Domain
         
         [EmailAddress]
         [StringLength(30, ErrorMessage = "Must be less then 30 characters")]
-        public string Email { get; set; }  
+        public string Email { get; set; }       
         
+        public ICollection<CompanyPerson> CompanyPersons { get; set; } 
     }
 }

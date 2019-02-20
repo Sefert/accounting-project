@@ -9,14 +9,15 @@ namespace Domain
         [StringLength(255, MinimumLength = 3, ErrorMessage = "Must be between 3 and 255 character in length.")]
         public string ItemName { get; set; }
         
-        [StringLength(255, ErrorMessage = "Must be less then 255 character in length.")]
+        [Required]
+        [StringLength(15, ErrorMessage = "Must be less then 15 character in length.")]
         public string NetValue { get; set; }
         
         [Required]
-        [MaxLength(50)]
-        public string Amount { get; set; }
-        
         [MaxLength(20)]
         public string UnitType { get; set; }
+        
+        public HoldingCompany HoldingCompany { get; set; }
+        public Department Department { get; set; }
     }
 }

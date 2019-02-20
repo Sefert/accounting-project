@@ -15,6 +15,9 @@ namespace Domain
         
         public DateTime End { get; set; }
         
+        public HoldingCompany HoldingCompany { get; set; }        
+        public Department Department { get; set; }
+        
         public ICollection<Invoice> Invoices { get; set; }
         public ICollection<InvoiceRow> InvoiceRows { get; set; }
     }

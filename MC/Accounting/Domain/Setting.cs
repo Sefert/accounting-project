@@ -2,7 +2,7 @@ using System.ComponentModel.DataAnnotations;
 
 namespace Domain
 {
-    public class Settings : BaseEntity
+    public class Setting : BaseEntity
     {
         //Preliminary, may change during the course!!!
 
@@ -16,5 +16,11 @@ namespace Domain
         
         [Required]
         public byte[] Data { get; set; }
+        
+        public HoldingCompany HoldingCompany { get; set; }
+        public Department Department { get; set; }
+        public Invoice Invoice { get; set; }
+        public Warehouse Warehouse { get; set; }
+        public StatementSheet StatementSheet { get; set; }
     }
 }
