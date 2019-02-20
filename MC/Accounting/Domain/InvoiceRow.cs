@@ -3,16 +3,11 @@ using System.ComponentModel.DataAnnotations;
 
 namespace Domain
 {
-    public class InvoiceRow
-    {
-        [Required]
-        [StringLength(255, MinimumLength = 3, ErrorMessage = "Must be between 3 and 255 character in length.")]
-        public string ItemName { get; set; }
+    public class InvoiceRow : Commodity
+    {     
+        [MaxLength(5)]
+        public string DiscountPercent { get; set; }
         
-        [Required]
-        [StringLength(255, MinimumLength = 3, ErrorMessage = "Must be between 3 and 255 character in length.")]
-        public string ItemValue { get; set; }
-        
-        public string VAT { get; set; }
+        public ICollection<Transaction> Transactions { get; set; }
     }
 }

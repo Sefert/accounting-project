@@ -1,7 +1,23 @@
+using System.ComponentModel.DataAnnotations;
+
 namespace Domain
 {
-    public class Person
+    public class Person : BaseEntity
     {
+        [Required]
+        [StringLength(255, ErrorMessage = "Must be less then 255 characters")]
+        public string FirstName { get; set; }
+        
+        [Required]
+        [StringLength(50, ErrorMessage = "Must be less then 50 characters")]
+        public string LastName { get; set; }
+        
+        [StringLength(30, ErrorMessage = "Must be less then 30 characters")]
+        public string PhoneNumber { get; set; }    
+        
+        [EmailAddress]
+        [StringLength(30, ErrorMessage = "Must be less then 30 characters")]
+        public string Email { get; set; }  
         
     }
 }

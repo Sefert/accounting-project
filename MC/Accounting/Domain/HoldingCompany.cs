@@ -8,7 +8,7 @@ namespace Domain
     {       
         [Required]
         [StringLength(40, ErrorMessage = "Must less then 40 letters")]
-        public string RegisterNumber { get; set; }
+        public string RegistrationNumber { get; set; }
        
         [Required]
         [StringLength(40, ErrorMessage = "Must less then 40 letters")]
@@ -17,6 +17,5 @@ namespace Domain
         public ICollection<BankInfo> BankInfos { get; set; }
         public ICollection<Department> Departments { get; set; } 
         public ICollection<HoldingCompany> Subsidiaries { get; set; } 
-        public ICollection<Person> Persons { get; set; } 
     }
 }

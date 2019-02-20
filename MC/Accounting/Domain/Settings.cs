@@ -11,7 +11,7 @@ namespace Domain
         public string FileName { get; set; }
         
         [Required]
-        [StringLength(100)]
+        [StringLength(30)]
         public string ContentType { get; set; }
         
         [Required]
