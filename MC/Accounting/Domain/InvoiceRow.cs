@@ -3,7 +3,7 @@ using System.ComponentModel.DataAnnotations;
 
 namespace Domain
 {
-    public class InvoiceRow : Warehouse
+    public class InvoiceRow : BaseWarehouse
     {     
         [MaxLength(5)]
         public string DiscountPercent { get; set; }

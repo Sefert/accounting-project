@@ -1,0 +1,19 @@
+using System.ComponentModel.DataAnnotations;
+
+namespace Domain
+{
+    public abstract class BaseCommodity : BaseEntity
+    {
+        [Required]
+        [StringLength(255, MinimumLength = 3, ErrorMessage = "Must be between 3 and 255 character in length.")]
+        public string ItemName { get; set; }
+        
+        [Required]
+        [StringLength(15, ErrorMessage = "Must be less then 15 character in length.")]
+        public string NetValue { get; set; }
+        
+        [Required]
+        [MaxLength(20)]
+        public string UnitType { get; set; }
+    }
+}

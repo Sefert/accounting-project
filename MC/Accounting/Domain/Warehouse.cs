@@ -3,12 +3,8 @@ using System.ComponentModel.DataAnnotations;
 
 namespace Domain
 {
-    public class Warehouse : BaseEntity
-    {
-        [Required]
-        [MaxLength(50)]
-        public string Amount { get; set; }
-        
+    public class Warehouse : BaseWarehouse
+    {      
         public int? HoldingCompanyId { get; set; }
         public HoldingCompany HoldingCompany { get; set; }
         
