@@ -2,7 +2,7 @@ using System.ComponentModel.DataAnnotations;
 
 namespace Domain
 {
-    public class PersonsInvoice
+    public class PersonsInvoice : BaseEntity
     {
         public int InvoiceId { get; set; }
         public Invoice Invoice { get; set; }  

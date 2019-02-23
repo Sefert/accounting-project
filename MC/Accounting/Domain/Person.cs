@@ -5,9 +5,9 @@ using Domain.Identity;
 namespace Domain
 {
     public class Person : BaseEntity
-    {
+    { 
         [Required]
-        [StringLength(255, ErrorMessage = "Must be less then 255 characters")]
+        [StringLength(100, ErrorMessage = "Must be less then 100 characters")]
         public string FirstName { get; set; }
         
         [Required]

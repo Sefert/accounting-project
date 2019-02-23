@@ -5,7 +5,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 
 namespace Domain
 {
-    public class HoldingCompany : Department
+    public class HoldingCompany : BaseCompany
     {       
         [Required]
         [StringLength(40, ErrorMessage = "Must less then 40 letters")]
@@ -18,7 +18,13 @@ namespace Domain
         public ICollection<BankInfo> BankInfos { get; set; }
         public ICollection<Department> Departments { get; set; } 
         
-        [ForeignKey("StandardRefId")]
+        [InverseProperty("Subsidiary")]
         public ICollection<HoldingCompany> Subsidiaries { get; set; } 
+        
+        public int? SubsidiaryId { get; set; }
+        public HoldingCompany Subsidiary { get; set; } 
+        
+        //[ForeignKey("HoldingCompanyId")]
+        //public ICollection<HoldingCompany> Departments { get; set; } 
     }
 }

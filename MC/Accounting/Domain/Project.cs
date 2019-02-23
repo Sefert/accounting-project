@@ -4,10 +4,10 @@ using System.ComponentModel.DataAnnotations;
 
 namespace Domain
 {
-    public class Project
+    public class Project : BaseEntity
     {
         [Required]
-        [StringLength(255, MinimumLength = 3, ErrorMessage = "Must be between 3 and 255 character in length.")]
+        [StringLength(100, MinimumLength = 3, ErrorMessage = "Must be between 3 and 100 character in length.")]
         public string ProjectName { get; set; }
         
         [Required]

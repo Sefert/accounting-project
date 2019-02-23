@@ -18,8 +18,8 @@ namespace Domain
         public int? CommoditiesId { get; set; }
         public Commodity Commodities { get; set; }
         
-        [ForeignKey("CommodityId")]
-        public ICollection<Commodity> WarehouseCommodity { get; set; }
+        //[ForeignKey("CommodityId")]
+        //public ICollection<Commodity> WarehouseCommodity { get; set; }
         public ICollection<Warehouse> ItemList{ get; set; }
         public ICollection<Setting> Settings{ get; set; }
     }

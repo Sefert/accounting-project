@@ -8,8 +8,10 @@ namespace Domain
         [MaxLength(5)]
         public string DiscountPercent { get; set; }
         
-        public int StatementSheetId { get; set; }
+        public int DebitId { get; set; }
         public StatementSheet Debit { get; set; }
+        
+        public int CreditId { get; set; }
         public StatementSheet Credit { get; set; }
         
         public int? ProjectId { get; set; }
