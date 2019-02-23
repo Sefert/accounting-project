@@ -4,15 +4,16 @@ using System.ComponentModel.DataAnnotations;
 
 namespace Domain
 {
-    public class StatementReport : StatementSheet
+    public class StatementReport : BaseEntity
     {               
         [Required]
         [MaxLength(15)]
         public string Amount { get; set; }
 
-        [Required]
+        public int FiscalYearId { get; set; }
         public FiscalYear FiscalYear { get; set; }
-        [Required]
+        
+        public int? StatementSheetId { get; set; }
         public StatementSheet StatementSheet { get; set; }
         
         public ICollection<Transaction> Transactions { get; set; }

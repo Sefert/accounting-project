@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 
 namespace Domain
@@ -9,12 +8,16 @@ namespace Domain
         [Required]
         public DateTime? TransactionDate { get; set; } 
         
-        [Required] 
+        public int StatementReportId { get; set; } 
         public StatementReport StatementReport { get; set; }
          
-        public Warehouse Warehouse { get; set; }        
-        public InvoiceRow InvoiceRow { get; set; }      
-        public Invoice Invoice{ get; set; }
+        public int? WarehouseId { get; set; }
+        public Warehouse Warehouse { get; set; } 
         
+        public int? InvoiceRowId { get; set; }
+        public InvoiceRow InvoiceRow { get; set; } 
+        
+        public int? InvoiceId { get; set; }
+        public Invoice Invoice{ get; set; }       
     }
 }

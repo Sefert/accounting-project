@@ -30,15 +30,24 @@ namespace Domain
         public Boolean TransactionConfirmed { get; set; }
         
         [Required]
-        public byte[] Data { get; set; }
+        public string InvoicePath { get; set; }
         
+        [Required]
+        public string FileName { get; set; }
+        
+        public int HoldingCompanyId { get; set; }
         public HoldingCompany HoldingCompany { get; set; }
+        
+        public int? DepartmentId { get; set; }
         public Department Department { get; set; }
-        public Person Person { get; set; }
+        
+        public int? ProjectId { get; set; }
         public Project Project { get; set; }
         
         public ICollection<Setting> Settings { get; set; }
         public ICollection<InvoiceRow> InvoiceRows { get; set; }
+        public ICollection<PersonsInvoice> PersonsInvoices { get; set; }
+        public ICollection<Transaction> Transactions { get; set; }
         
     }
 }

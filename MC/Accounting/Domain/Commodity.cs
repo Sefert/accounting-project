@@ -17,7 +17,18 @@ namespace Domain
         [MaxLength(20)]
         public string UnitType { get; set; }
         
+        public int? HoldingCompanyId { get; set; }
         public HoldingCompany HoldingCompany { get; set; }
+        
+        public int? DepartmentId { get; set; }
         public Department Department { get; set; }
+        
+        public int? CommodityId { get; set; }
+        public Commodity Commodities { get; set; }
+        
+        public ICollection<Commodity> CommodityList { get; set; } 
+        public ICollection<Warehouse> ItemList{ get; set; }
+        public ICollection<Warehouse> InvoiceRowList{ get; set; }
+        public ICollection<Setting> Settings{ get; set; }
     }
 }

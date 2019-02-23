@@ -13,6 +13,7 @@ namespace Domain
         [StringLength(255, ErrorMessage = "Must be less then 255 letters")]
         public string Address { get; set; }
         
+        public int? HoldingCompanyId { get; set; }
         public HoldingCompany HoldingCompany { get; set; }
         
         public ICollection<Setting> Settings { get; set; }

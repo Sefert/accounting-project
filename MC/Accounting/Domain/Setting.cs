@@ -15,12 +15,25 @@ namespace Domain
         public string ContentType { get; set; }
         
         [Required]
-        public byte[] Data { get; set; }
+        public string FilePath { get; set; }
         
+        public int? HoldingCompanyId { get; set; }
         public HoldingCompany HoldingCompany { get; set; }
+        
+        public int? DepartmentId { get; set; }
         public Department Department { get; set; }
+        
+        public int? InvoiceId { get; set; }
         public Invoice Invoice { get; set; }
+        
+        public int? CommodityId { get; set; }
+        public Commodity Commodity { get; set; }
+        
+        public int? WarehouseId { get; set; }
         public Warehouse Warehouse { get; set; }
+        
+        public int? StatementSheetId { get; set; }
         public StatementSheet StatementSheet { get; set; }
+
     }
 }

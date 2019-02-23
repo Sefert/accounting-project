@@ -1,4 +1,6 @@
+using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 
 namespace Domain
 {
@@ -12,7 +14,15 @@ namespace Domain
         [MaxLength(16)]
         public string TransactionCode { get; set; }
         
+        public int HoldingCompanyId { get; set; }
         public HoldingCompany HoldingCompany { get; set; }
-        public Department Department { get; set; }
+        
+        [InverseProperty("Debit")]
+        public ICollection<InvoiceRow> Debits { get; set; }
+        [InverseProperty("Credit")]
+        public ICollection<InvoiceRow> Credits { get; set; }
+        
+        public ICollection<Setting> Settings { get; set; }
+        public ICollection<StatementReport> StatementReports { get; set; }
     }
 }

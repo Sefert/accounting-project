@@ -10,10 +10,13 @@ namespace Domain
         
         public DateTime EndDate { get; set; }
         
-        [Required]
+        public int? PersonId { get; set; }
         public Person Person { get; set; }
-
+        
+        public int HoldingCompanyId { get; set; }
         public HoldingCompany HoldingCompany { get; set; }
+        
+        public int? DepartmentId { get; set; }
         public Department Department { get; set; }
     }
 }
