@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 
 namespace Domain
 {
@@ -26,6 +27,7 @@ namespace Domain
         public int? CommodityId { get; set; }
         public Commodity Commodities { get; set; }
         
+        [InverseProperty("Commodity")]
         public ICollection<Commodity> CommodityList { get; set; } 
         public ICollection<Warehouse> ItemList{ get; set; }
         public ICollection<Warehouse> InvoiceRowList{ get; set; }
