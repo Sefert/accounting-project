@@ -232,7 +232,7 @@ namespace DAL.Migrations
                         .Annotation("MySql:ValueGenerationStrategy", MySqlValueGenerationStrategy.IdentityColumn),
                     Name = table.Column<string>(maxLength: 100, nullable: false),
                     Address = table.Column<string>(maxLength: 100, nullable: false),
-                    HoldingCompanyId = table.Column<int>(nullable: true)
+                    HoldingCompanyId = table.Column<int>(nullable: false)
                 },
                 constraints: table =>
                 {
@@ -242,7 +242,7 @@ namespace DAL.Migrations
                         column: x => x.HoldingCompanyId,
                         principalTable: "HoldingCompanies",
                         principalColumn: "Id",
-                        onDelete: ReferentialAction.Restrict);
+                        onDelete: ReferentialAction.Cascade);
                 });
 
             migrationBuilder.CreateTable(
@@ -288,7 +288,7 @@ namespace DAL.Migrations
                     Id = table.Column<int>(nullable: false)
                         .Annotation("MySql:ValueGenerationStrategy", MySqlValueGenerationStrategy.IdentityColumn),
                     StartDate = table.Column<DateTime>(nullable: false),
-                    EndDate = table.Column<DateTime>(nullable: false),
+                    EndDate = table.Column<DateTime>(nullable: true),
                     PersonId = table.Column<int>(nullable: true),
                     HoldingCompanyId = table.Column<int>(nullable: false),
                     DepartmentId = table.Column<int>(nullable: true)
@@ -324,7 +324,7 @@ namespace DAL.Migrations
                         .Annotation("MySql:ValueGenerationStrategy", MySqlValueGenerationStrategy.IdentityColumn),
                     ProjectName = table.Column<string>(maxLength: 80, nullable: false),
                     Start = table.Column<DateTime>(nullable: false),
-                    End = table.Column<DateTime>(nullable: false),
+                    End = table.Column<DateTime>(nullable: true),
                     HoldingCompanyId = table.Column<int>(nullable: false),
                     DepartmentId = table.Column<int>(nullable: true)
                 },
@@ -353,7 +353,7 @@ namespace DAL.Migrations
                         .Annotation("MySql:ValueGenerationStrategy", MySqlValueGenerationStrategy.IdentityColumn),
                     ProjectName = table.Column<string>(maxLength: 100, nullable: false),
                     Start = table.Column<DateTime>(nullable: false),
-                    End = table.Column<DateTime>(nullable: false),
+                    End = table.Column<DateTime>(nullable: true),
                     HoldingCompanyId = table.Column<int>(nullable: true),
                     DepartmentId = table.Column<int>(nullable: true)
                 },
@@ -400,6 +400,43 @@ namespace DAL.Migrations
                         principalTable: "HoldingCompanies",
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Cascade);
+                });
+
+            migrationBuilder.CreateTable(
+                name: "Warehouses",
+                columns: table => new
+                {
+                    Id = table.Column<int>(nullable: false)
+                        .Annotation("MySql:ValueGenerationStrategy", MySqlValueGenerationStrategy.IdentityColumn),
+                    ItemName = table.Column<string>(maxLength: 100, nullable: false),
+                    NetValue = table.Column<decimal>(type: "decimal(14,3)", nullable: false),
+                    UnitType = table.Column<string>(maxLength: 20, nullable: false),
+                    Amount = table.Column<decimal>(type: "decimal(8,2)", nullable: false),
+                    HoldingCompanyId = table.Column<int>(nullable: true),
+                    DepartmentId = table.Column<int>(nullable: true),
+                    CommodityId = table.Column<int>(nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_Warehouses", x => x.Id);
+                    table.ForeignKey(
+                        name: "FK_Warehouses_Commodities_CommodityId",
+                        column: x => x.CommodityId,
+                        principalTable: "Commodities",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Cascade);
+                    table.ForeignKey(
+                        name: "FK_Warehouses_Departments_DepartmentId",
+                        column: x => x.DepartmentId,
+                        principalTable: "Departments",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Restrict);
+                    table.ForeignKey(
+                        name: "FK_Warehouses_HoldingCompanies_HoldingCompanyId",
+                        column: x => x.HoldingCompanyId,
+                        principalTable: "HoldingCompanies",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Restrict);
                 });
 
             migrationBuilder.CreateTable(
@@ -524,106 +561,6 @@ namespace DAL.Migrations
                 });
 
             migrationBuilder.CreateTable(
-                name: "PersonsInvoices",
-                columns: table => new
-                {
-                    Id = table.Column<int>(nullable: false)
-                        .Annotation("MySql:ValueGenerationStrategy", MySqlValueGenerationStrategy.IdentityColumn),
-                    InvoiceId = table.Column<int>(nullable: false),
-                    PersonId = table.Column<int>(nullable: false),
-                    InvoiceRowId = table.Column<int>(nullable: true)
-                },
-                constraints: table =>
-                {
-                    table.PrimaryKey("PK_PersonsInvoices", x => x.Id);
-                    table.ForeignKey(
-                        name: "FK_PersonsInvoices_Invoices_InvoiceId",
-                        column: x => x.InvoiceId,
-                        principalTable: "Invoices",
-                        principalColumn: "Id",
-                        onDelete: ReferentialAction.Cascade);
-                    table.ForeignKey(
-                        name: "FK_PersonsInvoices_InvoiceRows_InvoiceRowId",
-                        column: x => x.InvoiceRowId,
-                        principalTable: "InvoiceRows",
-                        principalColumn: "Id",
-                        onDelete: ReferentialAction.Restrict);
-                    table.ForeignKey(
-                        name: "FK_PersonsInvoices_Persons_PersonId",
-                        column: x => x.PersonId,
-                        principalTable: "Persons",
-                        principalColumn: "Id",
-                        onDelete: ReferentialAction.Cascade);
-                });
-
-            migrationBuilder.CreateTable(
-                name: "Warehouses",
-                columns: table => new
-                {
-                    Id = table.Column<int>(nullable: false)
-                        .Annotation("MySql:ValueGenerationStrategy", MySqlValueGenerationStrategy.IdentityColumn),
-                    ItemName = table.Column<string>(maxLength: 100, nullable: false),
-                    NetValue = table.Column<decimal>(type: "decimal(14,3)", nullable: false),
-                    UnitType = table.Column<string>(maxLength: 20, nullable: false),
-                    Amount = table.Column<decimal>(type: "decimal(8,2)", nullable: false),
-                    HoldingCompanyId = table.Column<int>(nullable: true),
-                    DepartmentId = table.Column<int>(nullable: true),
-                    CommodityId = table.Column<int>(nullable: false),
-                    Discriminator = table.Column<string>(nullable: false),
-                    TransactionDate = table.Column<DateTime>(nullable: true),
-                    StatementReportId = table.Column<int>(nullable: true),
-                    WarehouseId = table.Column<int>(nullable: true),
-                    InvoiceRowId = table.Column<int>(nullable: true),
-                    InvoiceId = table.Column<int>(nullable: true)
-                },
-                constraints: table =>
-                {
-                    table.PrimaryKey("PK_Warehouses", x => x.Id);
-                    table.ForeignKey(
-                        name: "FK_Warehouses_Invoices_InvoiceId",
-                        column: x => x.InvoiceId,
-                        principalTable: "Invoices",
-                        principalColumn: "Id",
-                        onDelete: ReferentialAction.Restrict);
-                    table.ForeignKey(
-                        name: "FK_Warehouses_InvoiceRows_InvoiceRowId",
-                        column: x => x.InvoiceRowId,
-                        principalTable: "InvoiceRows",
-                        principalColumn: "Id",
-                        onDelete: ReferentialAction.Restrict);
-                    table.ForeignKey(
-                        name: "FK_Warehouses_StatementReports_StatementReportId",
-                        column: x => x.StatementReportId,
-                        principalTable: "StatementReports",
-                        principalColumn: "Id",
-                        onDelete: ReferentialAction.Cascade);
-                    table.ForeignKey(
-                        name: "FK_Warehouses_Warehouses_WarehouseId",
-                        column: x => x.WarehouseId,
-                        principalTable: "Warehouses",
-                        principalColumn: "Id",
-                        onDelete: ReferentialAction.Restrict);
-                    table.ForeignKey(
-                        name: "FK_Warehouses_Commodities_CommodityId",
-                        column: x => x.CommodityId,
-                        principalTable: "Commodities",
-                        principalColumn: "Id",
-                        onDelete: ReferentialAction.Cascade);
-                    table.ForeignKey(
-                        name: "FK_Warehouses_Departments_DepartmentId",
-                        column: x => x.DepartmentId,
-                        principalTable: "Departments",
-                        principalColumn: "Id",
-                        onDelete: ReferentialAction.Restrict);
-                    table.ForeignKey(
-                        name: "FK_Warehouses_HoldingCompanies_HoldingCompanyId",
-                        column: x => x.HoldingCompanyId,
-                        principalTable: "HoldingCompanies",
-                        principalColumn: "Id",
-                        onDelete: ReferentialAction.Restrict);
-                });
-
-            migrationBuilder.CreateTable(
                 name: "Settings",
                 columns: table => new
                 {
@@ -674,6 +611,80 @@ namespace DAL.Migrations
                         onDelete: ReferentialAction.Restrict);
                     table.ForeignKey(
                         name: "FK_Settings_Warehouses_WarehouseId",
+                        column: x => x.WarehouseId,
+                        principalTable: "Warehouses",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Restrict);
+                });
+
+            migrationBuilder.CreateTable(
+                name: "PersonsInvoices",
+                columns: table => new
+                {
+                    Id = table.Column<int>(nullable: false)
+                        .Annotation("MySql:ValueGenerationStrategy", MySqlValueGenerationStrategy.IdentityColumn),
+                    InvoiceId = table.Column<int>(nullable: false),
+                    PersonId = table.Column<int>(nullable: false),
+                    InvoiceRowId = table.Column<int>(nullable: true)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_PersonsInvoices", x => x.Id);
+                    table.ForeignKey(
+                        name: "FK_PersonsInvoices_Invoices_InvoiceId",
+                        column: x => x.InvoiceId,
+                        principalTable: "Invoices",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Cascade);
+                    table.ForeignKey(
+                        name: "FK_PersonsInvoices_InvoiceRows_InvoiceRowId",
+                        column: x => x.InvoiceRowId,
+                        principalTable: "InvoiceRows",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Restrict);
+                    table.ForeignKey(
+                        name: "FK_PersonsInvoices_Persons_PersonId",
+                        column: x => x.PersonId,
+                        principalTable: "Persons",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Cascade);
+                });
+
+            migrationBuilder.CreateTable(
+                name: "Transactions",
+                columns: table => new
+                {
+                    Id = table.Column<int>(nullable: false)
+                        .Annotation("MySql:ValueGenerationStrategy", MySqlValueGenerationStrategy.IdentityColumn),
+                    TransactionDate = table.Column<DateTime>(nullable: false),
+                    StatementReportId = table.Column<int>(nullable: false),
+                    WarehouseId = table.Column<int>(nullable: true),
+                    InvoiceRowId = table.Column<int>(nullable: true),
+                    InvoiceId = table.Column<int>(nullable: true)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_Transactions", x => x.Id);
+                    table.ForeignKey(
+                        name: "FK_Transactions_Invoices_InvoiceId",
+                        column: x => x.InvoiceId,
+                        principalTable: "Invoices",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Restrict);
+                    table.ForeignKey(
+                        name: "FK_Transactions_InvoiceRows_InvoiceRowId",
+                        column: x => x.InvoiceRowId,
+                        principalTable: "InvoiceRows",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Restrict);
+                    table.ForeignKey(
+                        name: "FK_Transactions_StatementReports_StatementReportId",
+                        column: x => x.StatementReportId,
+                        principalTable: "StatementReports",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Cascade);
+                    table.ForeignKey(
+                        name: "FK_Transactions_Warehouses_WarehouseId",
                         column: x => x.WarehouseId,
                         principalTable: "Warehouses",
                         principalColumn: "Id",
@@ -893,23 +904,23 @@ namespace DAL.Migrations
                 column: "HoldingCompanyId");
 
             migrationBuilder.CreateIndex(
-                name: "IX_Warehouses_InvoiceId",
-                table: "Warehouses",
+                name: "IX_Transactions_InvoiceId",
+                table: "Transactions",
                 column: "InvoiceId");
 
             migrationBuilder.CreateIndex(
-                name: "IX_Warehouses_InvoiceRowId",
-                table: "Warehouses",
+                name: "IX_Transactions_InvoiceRowId",
+                table: "Transactions",
                 column: "InvoiceRowId");
 
             migrationBuilder.CreateIndex(
-                name: "IX_Warehouses_StatementReportId",
-                table: "Warehouses",
+                name: "IX_Transactions_StatementReportId",
+                table: "Transactions",
                 column: "StatementReportId");
 
             migrationBuilder.CreateIndex(
-                name: "IX_Warehouses_WarehouseId",
-                table: "Warehouses",
+                name: "IX_Transactions_WarehouseId",
+                table: "Transactions",
                 column: "WarehouseId");
 
             migrationBuilder.CreateIndex(
@@ -958,16 +969,13 @@ namespace DAL.Migrations
                 name: "Settings");
 
             migrationBuilder.DropTable(
+                name: "Transactions");
+
+            migrationBuilder.DropTable(
                 name: "AspNetRoles");
 
             migrationBuilder.DropTable(
                 name: "Persons");
-
-            migrationBuilder.DropTable(
-                name: "Warehouses");
-
-            migrationBuilder.DropTable(
-                name: "AspNetUsers");
 
             migrationBuilder.DropTable(
                 name: "InvoiceRows");
@@ -976,7 +984,10 @@ namespace DAL.Migrations
                 name: "StatementReports");
 
             migrationBuilder.DropTable(
-                name: "Commodities");
+                name: "Warehouses");
+
+            migrationBuilder.DropTable(
+                name: "AspNetUsers");
 
             migrationBuilder.DropTable(
                 name: "Invoices");
@@ -986,6 +997,9 @@ namespace DAL.Migrations
 
             migrationBuilder.DropTable(
                 name: "StatementSheets");
+
+            migrationBuilder.DropTable(
+                name: "Commodities");
 
             migrationBuilder.DropTable(
                 name: "Projects");

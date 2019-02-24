@@ -17,8 +17,11 @@ namespace Domain
         public int HoldingCompanyId { get; set; }
         public HoldingCompany HoldingCompany { get; set; }
         
+        [ForeignKey("DebitId")]
         [InverseProperty("Debit")]
         public ICollection<InvoiceRow> Debits { get; set; }
+        
+        [ForeignKey("CreditId")]
         [InverseProperty("Credit")]
         public ICollection<InvoiceRow> Credits { get; set; }
         

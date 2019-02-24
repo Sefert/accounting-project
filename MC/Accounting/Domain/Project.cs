@@ -13,7 +13,7 @@ namespace Domain
         [Required]
         public DateTime Start { get; set; }
         
-        public DateTime End { get; set; }
+        public DateTime? End { get; set; }
         
         public int? HoldingCompanyId { get; set; }
         public HoldingCompany HoldingCompany { get; set; }

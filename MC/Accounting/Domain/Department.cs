@@ -5,7 +5,7 @@ namespace Domain
 {
     public class Department : BaseCompany
     {       
-        public int? HoldingCompanyId { get; set; }
+        public int HoldingCompanyId { get; set; }
         public HoldingCompany HoldingCompany { get; set; }        
     }
 }

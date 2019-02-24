@@ -3,10 +3,10 @@ using System.ComponentModel.DataAnnotations;
 
 namespace Domain
 {
-    public class Transaction : Warehouse
+    public class Transaction : BaseEntity
     {       
         [Required]
-        public DateTime? TransactionDate { get; set; } 
+        public DateTime TransactionDate { get; set; } 
         
         public int StatementReportId { get; set; } 
         public StatementReport StatementReport { get; set; }

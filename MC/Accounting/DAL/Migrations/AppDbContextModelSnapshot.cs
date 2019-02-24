@@ -3,16 +3,14 @@ using System;
 using DAL;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
-using Microsoft.EntityFrameworkCore.Migrations;
 using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 
 namespace DAL.Migrations
 {
     [DbContext(typeof(AppDbContext))]
-    [Migration("20190224092657_InitialDbCreation")]
-    partial class InitialDbCreation
+    partial class AppDbContextModelSnapshot : ModelSnapshot
     {
-        protected override void BuildTargetModel(ModelBuilder modelBuilder)
+        protected override void BuildModel(ModelBuilder modelBuilder)
         {
 #pragma warning disable 612, 618
             modelBuilder
@@ -85,7 +83,7 @@ namespace DAL.Migrations
 
                     b.Property<int?>("DepartmentId");
 
-                    b.Property<DateTime>("EndDate");
+                    b.Property<DateTime?>("EndDate");
 
                     b.Property<int>("HoldingCompanyId");
 
@@ -113,7 +111,7 @@ namespace DAL.Migrations
                         .IsRequired()
                         .HasMaxLength(100);
 
-                    b.Property<int?>("HoldingCompanyId");
+                    b.Property<int>("HoldingCompanyId");
 
                     b.Property<string>("Name")
                         .IsRequired()
@@ -133,7 +131,7 @@ namespace DAL.Migrations
 
                     b.Property<int?>("DepartmentId");
 
-                    b.Property<DateTime>("End");
+                    b.Property<DateTime?>("End");
 
                     b.Property<int>("HoldingCompanyId");
 
@@ -406,7 +404,7 @@ namespace DAL.Migrations
 
                     b.Property<int?>("DepartmentId");
 
-                    b.Property<DateTime>("End");
+                    b.Property<DateTime?>("End");
 
                     b.Property<int?>("HoldingCompanyId");
 
@@ -517,6 +515,34 @@ namespace DAL.Migrations
                     b.ToTable("StatementSheets");
                 });
 
+            modelBuilder.Entity("Domain.Transaction", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd();
+
+                    b.Property<int?>("InvoiceId");
+
+                    b.Property<int?>("InvoiceRowId");
+
+                    b.Property<int>("StatementReportId");
+
+                    b.Property<DateTime>("TransactionDate");
+
+                    b.Property<int?>("WarehouseId");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("InvoiceId");
+
+                    b.HasIndex("InvoiceRowId");
+
+                    b.HasIndex("StatementReportId");
+
+                    b.HasIndex("WarehouseId");
+
+                    b.ToTable("Transactions");
+                });
+
             modelBuilder.Entity("Domain.Warehouse", b =>
                 {
                     b.Property<int>("Id")
@@ -528,9 +554,6 @@ namespace DAL.Migrations
                     b.Property<int>("CommodityId");
 
                     b.Property<int?>("DepartmentId");
-
-                    b.Property<string>("Discriminator")
-                        .IsRequired();
 
                     b.Property<int?>("HoldingCompanyId");
 
@@ -554,8 +577,6 @@ namespace DAL.Migrations
                     b.HasIndex("HoldingCompanyId");
 
                     b.ToTable("Warehouses");
-
-                    b.HasDiscriminator<string>("Discriminator").HasValue("Warehouse");
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<int>", b =>
@@ -643,32 +664,6 @@ namespace DAL.Migrations
                     b.ToTable("AspNetUserTokens");
                 });
 
-            modelBuilder.Entity("Domain.Transaction", b =>
-                {
-                    b.HasBaseType("Domain.Warehouse");
-
-                    b.Property<int?>("InvoiceId");
-
-                    b.Property<int?>("InvoiceRowId");
-
-                    b.Property<int>("StatementReportId");
-
-                    b.Property<DateTime?>("TransactionDate")
-                        .IsRequired();
-
-                    b.Property<int?>("WarehouseId");
-
-                    b.HasIndex("InvoiceId");
-
-                    b.HasIndex("InvoiceRowId");
-
-                    b.HasIndex("StatementReportId");
-
-                    b.HasIndex("WarehouseId");
-
-                    b.HasDiscriminator().HasValue("Transaction");
-                });
-
             modelBuilder.Entity("Domain.BankInfo", b =>
                 {
                     b.HasOne("Domain.HoldingCompany", "HoldingCompany")
@@ -711,7 +706,8 @@ namespace DAL.Migrations
                 {
                     b.HasOne("Domain.HoldingCompany", "HoldingCompany")
                         .WithMany("Departments")
-                        .HasForeignKey("HoldingCompanyId");
+                        .HasForeignKey("HoldingCompanyId")
+                        .OnDelete(DeleteBehavior.Cascade);
                 });
 
             modelBuilder.Entity("Domain.FiscalYear", b =>
@@ -861,6 +857,26 @@ namespace DAL.Migrations
                         .OnDelete(DeleteBehavior.Cascade);
                 });
 
+            modelBuilder.Entity("Domain.Transaction", b =>
+                {
+                    b.HasOne("Domain.Invoice", "Invoice")
+                        .WithMany("Transactions")
+                        .HasForeignKey("InvoiceId");
+
+                    b.HasOne("Domain.InvoiceRow", "InvoiceRow")
+                        .WithMany("Transactions")
+                        .HasForeignKey("InvoiceRowId");
+
+                    b.HasOne("Domain.StatementReport", "StatementReport")
+                        .WithMany("Transactions")
+                        .HasForeignKey("StatementReportId")
+                        .OnDelete(DeleteBehavior.Cascade);
+
+                    b.HasOne("Domain.Warehouse", "Warehouse")
+                        .WithMany("Transactions")
+                        .HasForeignKey("WarehouseId");
+                });
+
             modelBuilder.Entity("Domain.Warehouse", b =>
                 {
                     b.HasOne("Domain.Commodity", "Commodity")
@@ -920,26 +936,6 @@ namespace DAL.Migrations
                         .WithMany()
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade);
-                });
-
-            modelBuilder.Entity("Domain.Transaction", b =>
-                {
-                    b.HasOne("Domain.Invoice", "Invoice")
-                        .WithMany("Transactions")
-                        .HasForeignKey("InvoiceId");
-
-                    b.HasOne("Domain.InvoiceRow", "InvoiceRow")
-                        .WithMany("Transactions")
-                        .HasForeignKey("InvoiceRowId");
-
-                    b.HasOne("Domain.StatementReport", "StatementReport")
-                        .WithMany("Transactions")
-                        .HasForeignKey("StatementReportId")
-                        .OnDelete(DeleteBehavior.Cascade);
-
-                    b.HasOne("Domain.Warehouse", "Warehouse")
-                        .WithMany("Transactions")
-                        .HasForeignKey("WarehouseId");
                 });
 #pragma warning restore 612, 618
         }

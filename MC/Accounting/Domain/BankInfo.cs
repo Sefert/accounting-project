@@ -16,7 +16,7 @@ namespace Domain
         
         public string SwiftBic { get; set; } 
         
-        public int? HoldingCompanyId { get; set; }
+        public int HoldingCompanyId { get; set; }
         public HoldingCompany HoldingCompany { get; set; }
     }
 }
