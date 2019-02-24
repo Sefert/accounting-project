@@ -1,16 +1,16 @@
 using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 
 namespace Domain
 {
     public abstract class BaseCommodity : BaseEntity
     {
         [Required]
-        [StringLength(255, MinimumLength = 3, ErrorMessage = "Must be between 3 and 255 character in length.")]
+        [StringLength(100, MinimumLength = 3, ErrorMessage = "Must be between 3 and 100 character in length.")]
         public string ItemName { get; set; }
         
-        [Required]
-        [StringLength(15, ErrorMessage = "Must be less then 15 character in length.")]
-        public string NetValue { get; set; }
+        [Column(TypeName = "decimal(14,3)")]
+        public decimal NetValue { get; set; }
         
         [Required]
         [MaxLength(20)]

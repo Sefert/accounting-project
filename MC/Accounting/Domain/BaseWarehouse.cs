@@ -1,11 +1,11 @@
 using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 
 namespace Domain
 {
     public abstract class BaseWarehouse : BaseCommodity
     {
-        [Required]
-        [MaxLength(50)]
-        public string Amount { get; set; }
+        [Column(TypeName = "decimal(8,2)")]
+        public decimal Amount { get; set; }
     }
 }

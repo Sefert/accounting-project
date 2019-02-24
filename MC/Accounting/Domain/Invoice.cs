@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 
 namespace Domain
 {
@@ -16,15 +17,14 @@ namespace Domain
         [Required]
         public DateTime DueDate { get; set; }
         
-        [Required]
-        [MaxLength(50)]
-        public string TotalAmount { get; set; }
+        [Column(TypeName = "decimal(11,3)")]
+        public decimal TotalAmount { get; set; }
         
-        [MaxLength(5)]
-        public string TaxationPercent { get; set; }
+        [Column(TypeName = "decimal(5,2)")]
+        public decimal TaxationPercent { get; set; }
         
-        [MaxLength(5)]
-        public string DiscountPercent { get; set; }
+        [Column(TypeName = "decimal(5,2)")]
+        public decimal DiscountPercent { get; set; }
         
         [Required]
         public Boolean TransactionConfirmed { get; set; }

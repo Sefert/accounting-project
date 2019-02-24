@@ -9,7 +9,7 @@ namespace Domain
         public string Name { get; set; }
         
         [Required]
-        [StringLength(100, ErrorMessage = "Must be less then 100 characters")]
+        [StringLength(50, ErrorMessage = "Must be less then 50 characters")]
         public string Account { get; set; }     
         
         public string Iban { get; set; } 

@@ -208,7 +208,7 @@ namespace DAL.Migrations
                     Id = table.Column<int>(nullable: false)
                         .Annotation("MySql:ValueGenerationStrategy", MySqlValueGenerationStrategy.IdentityColumn),
                     Name = table.Column<string>(maxLength: 255, nullable: false),
-                    Account = table.Column<string>(maxLength: 100, nullable: false),
+                    Account = table.Column<string>(maxLength: 50, nullable: false),
                     Iban = table.Column<string>(nullable: true),
                     SwiftBic = table.Column<string>(nullable: true),
                     HoldingCompanyId = table.Column<int>(nullable: true)
@@ -251,8 +251,8 @@ namespace DAL.Migrations
                 {
                     Id = table.Column<int>(nullable: false)
                         .Annotation("MySql:ValueGenerationStrategy", MySqlValueGenerationStrategy.IdentityColumn),
-                    ItemName = table.Column<string>(maxLength: 255, nullable: false),
-                    NetValue = table.Column<string>(maxLength: 15, nullable: false),
+                    ItemName = table.Column<string>(maxLength: 100, nullable: false),
+                    NetValue = table.Column<decimal>(type: "decimal(14,3)", nullable: false),
                     UnitType = table.Column<string>(maxLength: 20, nullable: false),
                     HoldingCompanyId = table.Column<int>(nullable: true),
                     DepartmentId = table.Column<int>(nullable: true),
@@ -411,9 +411,9 @@ namespace DAL.Migrations
                     InvoiceNumber = table.Column<string>(maxLength: 255, nullable: false),
                     InvoiceDate = table.Column<DateTime>(nullable: false),
                     DueDate = table.Column<DateTime>(nullable: false),
-                    TotalAmount = table.Column<string>(maxLength: 50, nullable: false),
-                    TaxationPercent = table.Column<string>(maxLength: 5, nullable: true),
-                    DiscountPercent = table.Column<string>(maxLength: 5, nullable: true),
+                    TotalAmount = table.Column<decimal>(type: "decimal(11,3)", nullable: false),
+                    TaxationPercent = table.Column<decimal>(type: "decimal(5,2)", nullable: false),
+                    DiscountPercent = table.Column<decimal>(type: "decimal(5,2)", nullable: false),
                     TransactionConfirmed = table.Column<bool>(nullable: false),
                     InvoicePath = table.Column<string>(nullable: false),
                     FileName = table.Column<string>(nullable: false),
@@ -450,7 +450,7 @@ namespace DAL.Migrations
                 {
                     Id = table.Column<int>(nullable: false)
                         .Annotation("MySql:ValueGenerationStrategy", MySqlValueGenerationStrategy.IdentityColumn),
-                    Amount = table.Column<string>(maxLength: 15, nullable: false),
+                    Total = table.Column<decimal>(type: "decimal(15,3)", nullable: false),
                     FiscalYearId = table.Column<int>(nullable: false),
                     StatementSheetId = table.Column<int>(nullable: true)
                 },
@@ -477,10 +477,10 @@ namespace DAL.Migrations
                 {
                     Id = table.Column<int>(nullable: false)
                         .Annotation("MySql:ValueGenerationStrategy", MySqlValueGenerationStrategy.IdentityColumn),
-                    ItemName = table.Column<string>(maxLength: 255, nullable: false),
-                    NetValue = table.Column<string>(maxLength: 15, nullable: false),
+                    ItemName = table.Column<string>(maxLength: 100, nullable: false),
+                    NetValue = table.Column<decimal>(type: "decimal(14,3)", nullable: false),
                     UnitType = table.Column<string>(maxLength: 20, nullable: false),
-                    Amount = table.Column<string>(maxLength: 50, nullable: false),
+                    Amount = table.Column<decimal>(type: "decimal(8,2)", nullable: false),
                     DiscountPercent = table.Column<string>(maxLength: 5, nullable: true),
                     DebitId = table.Column<int>(nullable: false),
                     CreditId = table.Column<int>(nullable: false),
@@ -562,10 +562,10 @@ namespace DAL.Migrations
                 {
                     Id = table.Column<int>(nullable: false)
                         .Annotation("MySql:ValueGenerationStrategy", MySqlValueGenerationStrategy.IdentityColumn),
-                    ItemName = table.Column<string>(maxLength: 255, nullable: false),
-                    NetValue = table.Column<string>(maxLength: 15, nullable: false),
+                    ItemName = table.Column<string>(maxLength: 100, nullable: false),
+                    NetValue = table.Column<decimal>(type: "decimal(14,3)", nullable: false),
                     UnitType = table.Column<string>(maxLength: 20, nullable: false),
-                    Amount = table.Column<string>(maxLength: 50, nullable: false),
+                    Amount = table.Column<decimal>(type: "decimal(8,2)", nullable: false),
                     HoldingCompanyId = table.Column<int>(nullable: true),
                     DepartmentId = table.Column<int>(nullable: true),
                     CommodityId = table.Column<int>(nullable: false),

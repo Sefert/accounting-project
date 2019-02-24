@@ -24,7 +24,7 @@ namespace DAL.Migrations
 
                     b.Property<string>("Account")
                         .IsRequired()
-                        .HasMaxLength(100);
+                        .HasMaxLength(50);
 
                     b.Property<int?>("HoldingCompanyId");
 
@@ -56,11 +56,10 @@ namespace DAL.Migrations
 
                     b.Property<string>("ItemName")
                         .IsRequired()
-                        .HasMaxLength(255);
+                        .HasMaxLength(100);
 
-                    b.Property<string>("NetValue")
-                        .IsRequired()
-                        .HasMaxLength(15);
+                    b.Property<decimal>("NetValue")
+                        .HasColumnType("decimal(14,3)");
 
                     b.Property<string>("UnitType")
                         .IsRequired()
@@ -261,8 +260,8 @@ namespace DAL.Migrations
 
                     b.Property<int?>("DepartmentId");
 
-                    b.Property<string>("DiscountPercent")
-                        .HasMaxLength(5);
+                    b.Property<decimal>("DiscountPercent")
+                        .HasColumnType("decimal(5,2)");
 
                     b.Property<DateTime>("DueDate");
 
@@ -282,12 +281,11 @@ namespace DAL.Migrations
 
                     b.Property<int?>("ProjectId");
 
-                    b.Property<string>("TaxationPercent")
-                        .HasMaxLength(5);
+                    b.Property<decimal>("TaxationPercent")
+                        .HasColumnType("decimal(5,2)");
 
-                    b.Property<string>("TotalAmount")
-                        .IsRequired()
-                        .HasMaxLength(50);
+                    b.Property<decimal>("TotalAmount")
+                        .HasColumnType("decimal(11,3)");
 
                     b.Property<bool>("TransactionConfirmed");
 
@@ -307,9 +305,8 @@ namespace DAL.Migrations
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd();
 
-                    b.Property<string>("Amount")
-                        .IsRequired()
-                        .HasMaxLength(50);
+                    b.Property<decimal>("Amount")
+                        .HasColumnType("decimal(8,2)");
 
                     b.Property<int?>("CommodityId");
 
@@ -324,11 +321,10 @@ namespace DAL.Migrations
 
                     b.Property<string>("ItemName")
                         .IsRequired()
-                        .HasMaxLength(255);
+                        .HasMaxLength(100);
 
-                    b.Property<string>("NetValue")
-                        .IsRequired()
-                        .HasMaxLength(15);
+                    b.Property<decimal>("NetValue")
+                        .HasColumnType("decimal(14,3)");
 
                     b.Property<int?>("ProjectId");
 
@@ -477,13 +473,12 @@ namespace DAL.Migrations
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd();
 
-                    b.Property<string>("Amount")
-                        .IsRequired()
-                        .HasMaxLength(15);
-
                     b.Property<int>("FiscalYearId");
 
                     b.Property<int?>("StatementSheetId");
+
+                    b.Property<decimal>("Total")
+                        .HasColumnType("decimal(15,3)");
 
                     b.HasKey("Id");
 
@@ -525,9 +520,8 @@ namespace DAL.Migrations
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd();
 
-                    b.Property<string>("Amount")
-                        .IsRequired()
-                        .HasMaxLength(50);
+                    b.Property<decimal>("Amount")
+                        .HasColumnType("decimal(8,2)");
 
                     b.Property<int>("CommodityId");
 
@@ -540,11 +534,10 @@ namespace DAL.Migrations
 
                     b.Property<string>("ItemName")
                         .IsRequired()
-                        .HasMaxLength(255);
+                        .HasMaxLength(100);
 
-                    b.Property<string>("NetValue")
-                        .IsRequired()
-                        .HasMaxLength(15);
+                    b.Property<decimal>("NetValue")
+                        .HasColumnType("decimal(14,3)");
 
                     b.Property<string>("UnitType")
                         .IsRequired()
