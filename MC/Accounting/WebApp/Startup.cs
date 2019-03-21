@@ -52,6 +52,16 @@ namespace WebApp
 
             });
 
+            services.AddCors(opstions =>
+            {
+                opstions.AddPolicy("CorsAllowAll", builder =>
+                {
+                    builder.AllowAnyHeader();
+                    builder.AllowAnyMethod();
+                    builder.AllowAnyOrigin();
+                });
+            });
+            
             services.AddDefaultIdentity<AppUser>()
                 .AddDefaultUI(UIFramework.Bootstrap4)
                 .AddEntityFrameworkStores<AppDbContext>();
@@ -79,6 +89,8 @@ namespace WebApp
             app.UseCookiePolicy();
 
             app.UseAuthentication();
+
+            app.UseCors("CorsAllowAll");
 
             app.UseMvc(routes =>
             {

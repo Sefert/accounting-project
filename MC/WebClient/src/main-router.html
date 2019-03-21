@@ -1,4 +1,103 @@
 <template>
-  <!-- views here -->
-  <router-view></router-view>
+  <require from="bootstrap/dist/css/bootstrap.min.css"></require>
+  <header>
+    <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
+      <div class="container">
+        <a class="navbar-brand" href="/">WebApp</a>
+        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target=".navbar-collapse" aria-controls="navbarSupportedContent"
+                aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="navbar-collapse collapse d-sm-inline-flex flex-sm-row-reverse">
+
+          <!--
+          <ul class="navbar-nav">
+            <li class="nav-item">
+              <a class="nav-link text-dark" href="/Identity/Account/Register">Register</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link text-dark" href="/Identity/Account/Login">Login</a>
+            </li>
+          </ul>
+          -->
+          <ul repeat.for="nav of router.navigation" class="navbar-nav flex-grow-1">
+            <li class="nav-item">
+              <a class="nav-link text-dark" href.bind="nav.href" href="/">${nav.title}</a>
+            </li>
+            <!--
+            <li class="nav-item">
+              <a class="nav-link text-dark" href="/Persons">People</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link text-dark" href="/BankInfos">Bank</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link text-dark" href="/Commodities">Commodity</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link text-dark" href="/CompanyPersons">CP</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link text-dark" href="/Departments">Department</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link text-dark" href="/FiscalYears">FC</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link text-dark" href="/HoldingCompanies">Company</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link text-dark" href="/InvoiceRows">InvoiceRow</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link text-dark" href="/Ivoices">Invoice</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link text-dark" href="/PersonsInvoices">PI</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link text-dark" href="/Projects">Project</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link text-dark" href="/Settings">Setting</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link text-dark" href="/StatementReports">Report</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link text-dark" href="/StatementSheets">ReportSheet</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link text-dark" href="/Transactions">Transaction</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link text-dark" href="/Warehouses">Warehouse</a>
+            </li>
+            -->
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+  <div class="container">
+
+
+
+    <main role="main" class="pb-3">
+
+      <!-- views here -->
+      <router-view></router-view>
+
+    </main>
+  </div>
+
+  <footer class="border-top footer text-muted">
+    <div class="container">
+      &copy; 2019 - WebApp
+    </div>
+  </footer>
+
+
+
+  
 </template>

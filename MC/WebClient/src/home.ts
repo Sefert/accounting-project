@@ -7,6 +7,6 @@ export var log = LogManager.getLogger('app.Home');
 export class Home {
   
   constructor(){
-    log.debug('constructor')
+    log.debug('constructor');
   }
 }
