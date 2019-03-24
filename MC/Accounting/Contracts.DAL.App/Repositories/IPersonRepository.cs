@@ -1,6 +1,8 @@
+using Contracts.Repositories;
+
 namespace Contracts.DAL.App.Repositories
 {
-    public class IPersonRepository
+    public interface IPersonRepository : IRepositoryAsync<Domain.Person>
     {
         
     }

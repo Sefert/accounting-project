@@ -16,8 +16,6 @@ namespace DAL.App.EF
         {
         }
 
-        //private IBankRepository _bankRepository;
-        //private IHoldingCompanyRepository _holdingCompanys;
 
         public IBankRepository Banks => GetOrCreateRepository<IBankRepository>(
             CreateBankRepo);
@@ -26,7 +24,6 @@ namespace DAL.App.EF
             CreateHoldingCompanyRepo);
 
         
-        //dbContext => new BankRepository(dbContext));
 
         public IHoldingCompanyRepository CreateHoldingCompanyRepo(AppDbContext context)
         {

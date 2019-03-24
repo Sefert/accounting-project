@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
+using Contracts.DAL.App;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -14,25 +15,25 @@ namespace WebApp.ApiControllers
     [ApiController]
     public class BanksController : ControllerBase
     {
-        private readonly AppDbContext _context;
+        private readonly IAppUnitOfWork _uow;
 
-        public BanksController(AppDbContext context)
+        public BanksController(IAppUnitOfWork uow)
         {
-            _context = context;
+            _uow = uow;
         }
 
         // GET: api/Banks
         [HttpGet]
-        public async Task<ActionResult<IEnumerable<Bank>>> GetBanks()
+        public async Task<IEnumerable<Bank>> GetBanks()
         {
-            return await _context.Banks.ToListAsync();
+            return await _uow.Banks.AllAsync();
         }
 
         // GET: api/Banks/5
         [HttpGet("{id}")]
         public async Task<ActionResult<Bank>> GetBank(int id)
         {
-            var bank = await _context.Banks.FindAsync(id);
+            var bank = await _uow.Banks.FindAsync(id);
 
             if (bank == null)
             {
@@ -51,11 +52,12 @@ namespace WebApp.ApiControllers
                 return BadRequest();
             }
 
-            _context.Entry(bank).State = EntityState.Modified;
-
+            //_context.Entry(bank).State = EntityState.Modified;
+            _uow.Banks.Update(bank);
+            
             try
             {
-                await _context.SaveChangesAsync();
+                await _uow.SaveChangesAsync();
             }
             catch (DbUpdateConcurrencyException)
             {
@@ -76,8 +78,8 @@ namespace WebApp.ApiControllers
         [HttpPost]
         public async Task<ActionResult<Bank>> PostBank(Bank bank)
         {
-            _context.Banks.Add(bank);
-            await _context.SaveChangesAsync();
+            await _uow.Banks.AddAsync(bank);
+            await _uow.SaveChangesAsync();
 
             return CreatedAtAction("GetBank", new { id = bank.Id }, bank);
         }
@@ -86,21 +88,21 @@ namespace WebApp.ApiControllers
         [HttpDelete("{id}")]
         public async Task<ActionResult<Bank>> DeleteBank(int id)
         {
-            var bank = await _context.Banks.FindAsync(id);
+            var bank = await _uow.Banks.FindAsync(id);
             if (bank == null)
             {
                 return NotFound();
             }
 
-            _context.Banks.Remove(bank);
-            await _context.SaveChangesAsync();
+            _uow.Banks.Remove(bank);
+            await _uow.SaveChangesAsync();
 
             return bank;
         }
 
         private bool BankExists(int id)
         {
-            return _context.Banks.Any(e => e.Id == id);
+            return _uow.Banks.Equals(id);
         }
     }
 }
