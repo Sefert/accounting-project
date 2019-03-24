@@ -1,12 +1,14 @@
 using System.Threading.Tasks;
 using Contracts;
+using Contracts.DAL.Base;
+using Contracts.DAL.Base.Repositories;
 using Microsoft.EntityFrameworkCore;
 
 namespace DAL.Base.EF
 {
     public class BaseUnitOfWork : IUnitOfWork
     {
-        protected DbContext UnitOfWorkDbContext;
+        protected readonly DbContext UnitOfWorkDbContext;
 
         public BaseUnitOfWork(DbContext unitOfWorkDbContext)
         {

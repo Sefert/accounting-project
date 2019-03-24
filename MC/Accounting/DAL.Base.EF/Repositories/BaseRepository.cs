@@ -14,7 +14,7 @@ namespace DAL.Base.EF.Repositories
         
         public BaseRepository(DbContext repositoryDbContext)
         {
-            RepositoryDbContext = RepositoryDbContext;
+            RepositoryDbContext = repositoryDbContext;
             RepositoryDbSet = RepositoryDbContext.Set<TEntity>();
         }
         public TEntity Update(TEntity entity)

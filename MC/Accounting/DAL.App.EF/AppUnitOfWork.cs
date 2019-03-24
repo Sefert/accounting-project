@@ -4,6 +4,7 @@ using Contracts.DAL.App;
 using Contracts.DAL.App.Repositories;
 using DAL.App.EF.Repository;
 using DAL.Base.EF;
+using Domain;
 
 namespace DAL.App.EF
 {
@@ -15,12 +16,23 @@ namespace DAL.App.EF
         {
         }
 
-        private IBankRepository _bankRepository;
+        //private IBankRepository _bankRepository;
+        //private IHoldingCompanyRepository _holdingCompanys;
 
         public IBankRepository Banks => GetOrCreateRepository<IBankRepository>(
             CreateBankRepo);
-            //dbContext => new BankRepository(dbContext));
 
+        public IHoldingCompanyRepository HoldingCompanies => GetOrCreateRepository<IHoldingCompanyRepository>(
+            CreateHoldingCompanyRepo);
+
+        
+        //dbContext => new BankRepository(dbContext));
+
+        public IHoldingCompanyRepository CreateHoldingCompanyRepo(AppDbContext context)
+        {
+            return new HoldingCompanyRepository(context);
+        }
+        
         public IBankRepository CreateBankRepo(AppDbContext context)
         {
             return new BankRepository(context);
@@ -41,5 +53,6 @@ namespace DAL.App.EF
             _repositoryCasche.Add(typeof(TRepo), repoObj);
             return repoObj;
         }
+        
     }
 }

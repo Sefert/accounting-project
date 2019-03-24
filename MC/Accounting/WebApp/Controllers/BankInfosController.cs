@@ -2,11 +2,13 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
+using Contracts.DAL.App;
 using Contracts.DAL.App.Repositories;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using DAL;
+using DAL.App.EF.Repository;
 using Domain;
 
 namespace WebApp.Controllers
@@ -14,19 +16,17 @@ namespace WebApp.Controllers
     public class BankInfosController : Controller
     {
         //private readonly AppDbContext _context;
-        private readonly IBankRepository _bankRepository;
+        private readonly IAppUnitOfWork _uow;
 
-        public BankInfosController(IBankRepository bankRepository)
+        public BankInfosController(IAppUnitOfWork uow)
         {
-            _bankRepository = bankRepository;
-            //_context = context;
+            _uow = uow;
         }
 
         // GET: BankInfos
         public async Task<IActionResult> Index()
         {
-            //var appDbContext = _bankRepository.BankInfos.Include(b => b.HoldingCompany));
-            return View(await _bankRepository.AllAsync());
+            return View(await _uow.Banks.AllAsync());
         }
 
         // GET: BankInfos/Details/5
@@ -37,7 +37,7 @@ namespace WebApp.Controllers
                 return NotFound();
             }
 
-            var bankInfo = await _bankRepository.FindAsync(id);
+            var bankInfo = await _uow.Banks.FindAsync(id);
             if (bankInfo == null)
             {
                 return NotFound();
@@ -49,7 +49,7 @@ namespace WebApp.Controllers
         // GET: BankInfos/Create
         public IActionResult Create()
         {
-            //ViewData["HoldingCompanyId"] = new SelectList(_context.HoldingCompanies, "Id", "Address");
+            ViewData["HoldingCompanyId"] = new SelectList(_uow.HoldingCompanies.AllAsync().Result, "Id", "Address");
             return View();
         }
 
@@ -62,11 +62,12 @@ namespace WebApp.Controllers
         {
             if (ModelState.IsValid)
             {
-                await _bankRepository.AddAsync(bankInfo);
-                await _bankRepository.SaveChangesAsync();
+                await _uow.Banks.AddAsync(bankInfo);
+                await _uow.Banks.SaveChangesAsync();
                 return RedirectToAction(nameof(Index));
             }
-            //ViewData["HoldingCompanyId"] = new SelectList(_context.HoldingCompanies, "Id", "Address", bankInfo.HoldingCompanyId);
+
+            ViewData["HoldingCompanyId"] = new SelectList(_uow.HoldingCompanies.AllAsync().Result, "Id", "Address", bankInfo.HoldingCompanyId);
             return View(bankInfo);
         }
 
@@ -78,12 +79,13 @@ namespace WebApp.Controllers
                 return NotFound();
             }
 
-            var bankInfo = await _bankRepository.FindAsync(id);
+            var bankInfo = await _uow.Banks.FindAsync(id);
             if (bankInfo == null)
             {
                 return NotFound();
             }
             //ViewData["HoldingCompanyId"] = new SelectList(_context.HoldingCompanies, "Id", "Address", bankInfo.HoldingCompanyId);
+            ViewData["HoldingCompanyId"] = new SelectList(_uow.HoldingCompanies.AllAsync().Result, "Id", "Address", bankInfo.HoldingCompanyId);
             return View(bankInfo);
         }
 
@@ -101,11 +103,11 @@ namespace WebApp.Controllers
 
             if (ModelState.IsValid)
             {
-                _bankRepository.Update(bankInfo);
-                await _bankRepository.SaveChangesAsync();
+                _uow.Banks.Update(bankInfo);
+                await _uow.Banks.SaveChangesAsync();
                 return RedirectToAction(nameof(Index));
             }
-            //ViewData["HoldingCompanyId"] = new SelectList(_context.HoldingCompanies, "Id", "Address", bankInfo.HoldingCompanyId);
+            ViewData["HoldingCompanyId"] = new SelectList(_uow.HoldingCompanies.AllAsync().Result, "Id", "Address", bankInfo.HoldingCompanyId);
             return View(bankInfo);
         }
 
@@ -117,7 +119,7 @@ namespace WebApp.Controllers
                 return NotFound();
             }
 
-            var bankInfo = await _bankRepository.FindAsync(id);
+            var bankInfo = await _uow.Banks.FindAsync(id);
             if (bankInfo == null)
             {
                 return NotFound();
@@ -131,8 +133,8 @@ namespace WebApp.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> DeleteConfirmed(int id)
         {
-            _bankRepository.Remove(id);
-            await _bankRepository.SaveChangesAsync();
+            _uow.Banks.Remove(id);
+            await _uow.Banks.SaveChangesAsync();
             return RedirectToAction(nameof(Index));
         }
     }

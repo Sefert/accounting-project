@@ -23,8 +23,5 @@ namespace Domain
         
         public int? SubsidiaryId { get; set; }
         public HoldingCompany Subsidiary { get; set; } 
-        
-        //[ForeignKey("HoldingCompanyId")]
-        //public ICollection<HoldingCompany> Departments { get; set; } 
     }
 }
