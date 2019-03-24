@@ -72,6 +72,69 @@
       <_ContentIncludedByDefault Remove="Views\Settings\Details.cshtml" />
       <_ContentIncludedByDefault Remove="Views\Settings\Edit.cshtml" />
       <_ContentIncludedByDefault Remove="Views\Settings\Index.cshtml" />
+      <_ContentIncludedByDefault Remove="Views\FiscalYears\Create.cshtml" />
+      <_ContentIncludedByDefault Remove="Views\FiscalYears\Delete.cshtml" />
+      <_ContentIncludedByDefault Remove="Views\FiscalYears\Details.cshtml" />
+      <_ContentIncludedByDefault Remove="Views\FiscalYears\Edit.cshtml" />
+      <_ContentIncludedByDefault Remove="Views\FiscalYears\Index.cshtml" />
+      <_ContentIncludedByDefault Remove="Views\Shared\Error.cshtml" />
+      <_ContentIncludedByDefault Remove="Views\Shared\_CookieConsentPartial.cshtml" />
+      <_ContentIncludedByDefault Remove="Views\Shared\_Layout.cshtml" />
+      <_ContentIncludedByDefault Remove="Views\Shared\_LoginPartial.cshtml" />
+      <_ContentIncludedByDefault Remove="Views\Shared\_ValidationScriptsPartial.cshtml" />
+      <_ContentIncludedByDefault Remove="Views\PersonsInvoices\Create.cshtml" />
+      <_ContentIncludedByDefault Remove="Views\PersonsInvoices\Delete.cshtml" />
+      <_ContentIncludedByDefault Remove="Views\PersonsInvoices\Details.cshtml" />
+      <_ContentIncludedByDefault Remove="Views\PersonsInvoices\Edit.cshtml" />
+      <_ContentIncludedByDefault Remove="Views\PersonsInvoices\Index.cshtml" />
+      <_ContentIncludedByDefault Remove="Views\StatementSheets\Create.cshtml" />
+      <_ContentIncludedByDefault Remove="Views\StatementSheets\Delete.cshtml" />
+      <_ContentIncludedByDefault Remove="Views\StatementSheets\Details.cshtml" />
+      <_ContentIncludedByDefault Remove="Views\StatementSheets\Edit.cshtml" />
+      <_ContentIncludedByDefault Remove="Views\StatementSheets\Index.cshtml" />
+      <_ContentIncludedByDefault Remove="Views\Transactions\Create.cshtml" />
+      <_ContentIncludedByDefault Remove="Views\Transactions\Delete.cshtml" />
+      <_ContentIncludedByDefault Remove="Views\Transactions\Details.cshtml" />
+      <_ContentIncludedByDefault Remove="Views\Transactions\Edit.cshtml" />
+      <_ContentIncludedByDefault Remove="Views\Transactions\Index.cshtml" />
+      <_ContentIncludedByDefault Remove="Views\Warehouses\Create.cshtml" />
+      <_ContentIncludedByDefault Remove="Views\Warehouses\Delete.cshtml" />
+      <_ContentIncludedByDefault Remove="Views\Warehouses\Details.cshtml" />
+      <_ContentIncludedByDefault Remove="Views\Warehouses\Edit.cshtml" />
+      <_ContentIncludedByDefault Remove="Views\Warehouses\Index.cshtml" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <UpToDateCheckInput Remove="Views\BankInfos\Create.cshtml" />
+      <UpToDateCheckInput Remove="Views\BankInfos\Delete.cshtml" />
+      <UpToDateCheckInput Remove="Views\BankInfos\Details.cshtml" />
+      <UpToDateCheckInput Remove="Views\BankInfos\Edit.cshtml" />
+      <UpToDateCheckInput Remove="Views\BankInfos\Index.cshtml" />
+      <UpToDateCheckInput Remove="Views\CompanyPersons\Create.cshtml" />
+      <UpToDateCheckInput Remove="Views\CompanyPersons\Delete.cshtml" />
+      <UpToDateCheckInput Remove="Views\CompanyPersons\Details.cshtml" />
+      <UpToDateCheckInput Remove="Views\CompanyPersons\Edit.cshtml" />
+      <UpToDateCheckInput Remove="Views\CompanyPersons\Index.cshtml" />
+      <UpToDateCheckInput Remove="Views\HoldingCompanies\Create.cshtml" />
+      <UpToDateCheckInput Remove="Views\HoldingCompanies\Delete.cshtml" />
+      <UpToDateCheckInput Remove="Views\HoldingCompanies\Details.cshtml" />
+      <UpToDateCheckInput Remove="Views\HoldingCompanies\Edit.cshtml" />
+      <UpToDateCheckInput Remove="Views\HoldingCompanies\Index.cshtml" />
+      <UpToDateCheckInput Remove="Views\Persons\Create.cshtml" />
+      <UpToDateCheckInput Remove="Views\Persons\Delete.cshtml" />
+      <UpToDateCheckInput Remove="Views\Persons\Details.cshtml" />
+      <UpToDateCheckInput Remove="Views\Persons\Edit.cshtml" />
+      <UpToDateCheckInput Remove="Views\Persons\Index.cshtml" />
+      <UpToDateCheckInput Remove="Views\Projects\Create.cshtml" />
+      <UpToDateCheckInput Remove="Views\Projects\Delete.cshtml" />
+      <UpToDateCheckInput Remove="Views\Projects\Details.cshtml" />
+      <UpToDateCheckInput Remove="Views\Projects\Edit.cshtml" />
+      <UpToDateCheckInput Remove="Views\Projects\Index.cshtml" />
+      <UpToDateCheckInput Remove="Views\Settings\Create.cshtml" />
+      <UpToDateCheckInput Remove="Views\Settings\Delete.cshtml" />
+      <UpToDateCheckInput Remove="Views\Settings\Details.cshtml" />
+      <UpToDateCheckInput Remove="Views\Settings\Edit.cshtml" />
+      <UpToDateCheckInput Remove="Views\Settings\Index.cshtml" />
     </ItemGroup>
 
 </Project>

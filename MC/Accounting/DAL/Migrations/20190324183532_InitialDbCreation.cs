@@ -50,6 +50,21 @@ namespace DAL.Migrations
                 });
 
             migrationBuilder.CreateTable(
+                name: "Currencies",
+                columns: table => new
+                {
+                    Id = table.Column<int>(nullable: false)
+                        .Annotation("MySql:ValueGenerationStrategy", MySqlValueGenerationStrategy.IdentityColumn),
+                    DocumentCurrency = table.Column<string>(maxLength: 4, nullable: false),
+                    ToBaseCurrency = table.Column<string>(maxLength: 4, nullable: false),
+                    CurrencyRate = table.Column<decimal>(type: "decimal(7,4)", nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_Currencies", x => x.Id);
+                });
+
+            migrationBuilder.CreateTable(
                 name: "HoldingCompanies",
                 columns: table => new
                 {
@@ -202,7 +217,7 @@ namespace DAL.Migrations
                 });
 
             migrationBuilder.CreateTable(
-                name: "BankInfos",
+                name: "Banks",
                 columns: table => new
                 {
                     Id = table.Column<int>(nullable: false)
@@ -211,17 +226,17 @@ namespace DAL.Migrations
                     Account = table.Column<string>(maxLength: 50, nullable: false),
                     Iban = table.Column<string>(nullable: true),
                     SwiftBic = table.Column<string>(nullable: true),
-                    HoldingCompanyId = table.Column<int>(nullable: true)
+                    HoldingCompanyId = table.Column<int>(nullable: false)
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_BankInfos", x => x.Id);
+                    table.PrimaryKey("PK_Banks", x => x.Id);
                     table.ForeignKey(
-                        name: "FK_BankInfos_HoldingCompanies_HoldingCompanyId",
+                        name: "FK_Banks_HoldingCompanies_HoldingCompanyId",
                         column: x => x.HoldingCompanyId,
                         principalTable: "HoldingCompanies",
                         principalColumn: "Id",
-                        onDelete: ReferentialAction.Restrict);
+                        onDelete: ReferentialAction.Cascade);
                 });
 
             migrationBuilder.CreateTable(
@@ -456,11 +471,18 @@ namespace DAL.Migrations
                     FileName = table.Column<string>(nullable: false),
                     HoldingCompanyId = table.Column<int>(nullable: false),
                     DepartmentId = table.Column<int>(nullable: true),
-                    ProjectId = table.Column<int>(nullable: true)
+                    ProjectId = table.Column<int>(nullable: true),
+                    CurrencyId = table.Column<int>(nullable: true)
                 },
                 constraints: table =>
                 {
                     table.PrimaryKey("PK_Invoices", x => x.Id);
+                    table.ForeignKey(
+                        name: "FK_Invoices_Currencies_CurrencyId",
+                        column: x => x.CurrencyId,
+                        principalTable: "Currencies",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Restrict);
                     table.ForeignKey(
                         name: "FK_Invoices_Departments_DepartmentId",
                         column: x => x.DepartmentId,
@@ -729,8 +751,8 @@ namespace DAL.Migrations
                 unique: true);
 
             migrationBuilder.CreateIndex(
-                name: "IX_BankInfos_HoldingCompanyId",
-                table: "BankInfos",
+                name: "IX_Banks_HoldingCompanyId",
+                table: "Banks",
                 column: "HoldingCompanyId");
 
             migrationBuilder.CreateIndex(
@@ -807,6 +829,11 @@ namespace DAL.Migrations
                 name: "IX_InvoiceRows_ProjectId",
                 table: "InvoiceRows",
                 column: "ProjectId");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_Invoices_CurrencyId",
+                table: "Invoices",
+                column: "CurrencyId");
 
             migrationBuilder.CreateIndex(
                 name: "IX_Invoices_DepartmentId",
@@ -957,7 +984,7 @@ namespace DAL.Migrations
                 name: "AspNetUserTokens");
 
             migrationBuilder.DropTable(
-                name: "BankInfos");
+                name: "Banks");
 
             migrationBuilder.DropTable(
                 name: "CompanyPersons");
@@ -1000,6 +1027,9 @@ namespace DAL.Migrations
 
             migrationBuilder.DropTable(
                 name: "Commodities");
+
+            migrationBuilder.DropTable(
+                name: "Currencies");
 
             migrationBuilder.DropTable(
                 name: "Projects");

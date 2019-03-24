@@ -5,7 +5,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace DAL.App.EF.Repository
 {
-    public class BankRepository : BaseRepository<BankInfo>, IBankRepository
+    public class BankRepository : BaseRepository<Bank>, IBankRepository
     {
         public BankRepository(AppDbContext repositoryDbContext) : base(repositoryDbContext)
         {

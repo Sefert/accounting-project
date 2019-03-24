@@ -1,5 +1,5 @@
 cd WebApp
-dotnet aspnet-codegenerator controller -name BankInfosController -actions -m BankInfo -dc AppDbContext -outDir ApiControllers -api --useAsyncActions -f
+dotnet aspnet-codegenerator controller -name BanksController -actions -m Bank -dc AppDbContext -outDir ApiControllers -api --useAsyncActions -f
 dotnet aspnet-codegenerator controller -name CommoditiesController -actions -m Commodity -dc AppDbContext -outDir ApiControllers -api --useAsyncActions -f
 dotnet aspnet-codegenerator controller -name CompanyPersonsController -actions -m CompanyPerson -dc AppDbContext -outDir ApiControllers -api --useAsyncActions -f
 dotnet aspnet-codegenerator controller -name DepartmentsController -actions -m Department -dc AppDbContext -outDir ApiControllers -api --useAsyncActions -f
@@ -15,4 +15,5 @@ dotnet aspnet-codegenerator controller -name StatementReportsController -actions
 dotnet aspnet-codegenerator controller -name StatementSheetsController -actions -m StatementSheet -dc AppDbContext -outDir ApiControllers -api --useAsyncActions -f
 dotnet aspnet-codegenerator controller -name TransactionsController -actions -m Transaction -dc AppDbContext -outDir ApiControllers -api --useAsyncActions -f
 dotnet aspnet-codegenerator controller -name WarehousesController -actions -m Warehouse -dc AppDbContext -outDir ApiControllers -api --useAsyncActions -f
+dotnet aspnet-codegenerator controller -name CurrenciesController -actions -m Currency -dc AppDbContext -outDir ApiControllers -api --useAsyncActions -f
 cd ..

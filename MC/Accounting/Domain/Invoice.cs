@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
+using Domain.Identity;
 
 namespace Domain
 {
@@ -43,6 +44,9 @@ namespace Domain
         
         public int? ProjectId { get; set; }
         public Project Project { get; set; }
+        
+        public int? CurrencyId { get; set; }
+        public Currency Currency { get; set; }
         
         public ICollection<Setting> Settings { get; set; }
         public ICollection<InvoiceRow> InvoiceRows { get; set; }

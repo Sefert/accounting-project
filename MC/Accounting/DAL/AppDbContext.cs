@@ -10,7 +10,7 @@ namespace DAL
     //DATA ACCESS LIBRARY
     public class AppDbContext : IdentityDbContext<AppUser, AppRole, int>
     {
-        public DbSet<BankInfo> BankInfos { get; set; }
+        public DbSet<Bank> Banks { get; set; }
         public DbSet<Commodity> Commodities { get; set; }
         public DbSet<CompanyPerson> CompanyPersons { get; set; }
         public DbSet<Department> Departments { get; set; }
@@ -30,6 +30,8 @@ namespace DAL
         
         public DbSet<Domain.Transaction> Transactions { get; set; }
         public DbSet<Warehouse> Warehouses { get; set; }
+        
+        public DbSet<Currency> Currencies { get; set; }
 
         public AppDbContext(DbContextOptions<AppDbContext> options) : base(options)
         {     

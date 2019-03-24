@@ -1,23 +1,17 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Security.AccessControl;
-using System.Security.Claims;
 using System.Threading.Tasks;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using DAL;
 using Domain;
-using Identity;
-using Microsoft.AspNetCore.Authorization;
 
 namespace WebApp.Controllers
 {
-    [Authorize]
     public class PersonsController : Controller
     {
-        
         private readonly AppDbContext _context;
 
         public PersonsController(AppDbContext context)
@@ -28,10 +22,7 @@ namespace WebApp.Controllers
         // GET: Persons
         public async Task<IActionResult> Index()
         {
-            
-            var appDbContext = _context.Persons
-                    .Include(p => p.AppUser)
-                    .Where(p => p.AppuserId == User.GetUserId());
+            var appDbContext = _context.Persons.Include(p => p.AppUser);
             return View(await appDbContext.ToListAsync());
         }
 
@@ -57,6 +48,7 @@ namespace WebApp.Controllers
         // GET: Persons/Create
         public IActionResult Create()
         {
+            ViewData["AppuserId"] = new SelectList(_context.Users, "Id", "Id");
             return View();
         }
 
@@ -65,15 +57,15 @@ namespace WebApp.Controllers
         // more details see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create([Bind("FirstName,LastName,PhoneNumber,Email,Id")] Person person)
+        public async Task<IActionResult> Create([Bind("FirstName,LastName,PhoneNumber,Email,AppuserId,Id")] Person person)
         {
-            person.AppuserId = User.GetUserId();
             if (ModelState.IsValid)
             {
                 _context.Add(person);
                 await _context.SaveChangesAsync();
                 return RedirectToAction(nameof(Index));
             }
+            ViewData["AppuserId"] = new SelectList(_context.Users, "Id", "Id", person.AppuserId);
             return View(person);
         }
 
@@ -90,6 +82,7 @@ namespace WebApp.Controllers
             {
                 return NotFound();
             }
+            ViewData["AppuserId"] = new SelectList(_context.Users, "Id", "Id", person.AppuserId);
             return View(person);
         }
 
@@ -98,20 +91,13 @@ namespace WebApp.Controllers
         // more details see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(int id, [Bind("FirstName,LastName,PhoneNumber,Email,Id")] Person person)
+        public async Task<IActionResult> Edit(int id, [Bind("FirstName,LastName,PhoneNumber,Email,AppuserId,Id")] Person person)
         {
-            
             if (id != person.Id)
             {
                 return NotFound();
             }
 
-            if (!_context.Persons.Any(p => p.Id == id && p.AppuserId == User.GetUserId()))
-            {
-                return NotFound();
-            }
-            person.AppuserId = User.GetUserId();
-            
             if (ModelState.IsValid)
             {
                 try
@@ -132,6 +118,7 @@ namespace WebApp.Controllers
                 }
                 return RedirectToAction(nameof(Index));
             }
+            ViewData["AppuserId"] = new SelectList(_context.Users, "Id", "Id", person.AppuserId);
             return View(person);
         }
 

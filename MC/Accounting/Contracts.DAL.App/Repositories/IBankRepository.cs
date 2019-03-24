@@ -4,7 +4,7 @@ using Domain;
 
 namespace Contracts.DAL.App.Repositories
 {
-    public interface IBankRepository : IRepositoryAsync<BankInfo>
+    public interface IBankRepository : IRepositoryAsync<Bank>
     {
         
     }

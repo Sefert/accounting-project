@@ -2,7 +2,7 @@ using System.ComponentModel.DataAnnotations;
 
 namespace Domain
 {
-    public class BankInfo : BaseEntity
+    public class Bank : BaseEntity
     {
         [Required]
         [StringLength(255, ErrorMessage = "Must be less then 255 characters")]

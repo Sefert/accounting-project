@@ -15,7 +15,7 @@ namespace Domain
         [StringLength(40, ErrorMessage = "Must less then 40 letters")]
         public string VatRegistration { get; set; }       
         
-        public ICollection<BankInfo> BankInfos { get; set; }
+        public ICollection<Bank> BankInfos { get; set; }
         public ICollection<Department> Departments { get; set; } 
         
         [InverseProperty("Subsidiary")]

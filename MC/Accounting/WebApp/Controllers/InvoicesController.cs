@@ -10,23 +10,23 @@ using Domain;
 
 namespace WebApp.Controllers
 {
-    public class IvoicesController : Controller
+    public class InvoicesController : Controller
     {
         private readonly AppDbContext _context;
 
-        public IvoicesController(AppDbContext context)
+        public InvoicesController(AppDbContext context)
         {
             _context = context;
         }
 
-        // GET: Ivoices
+        // GET: Invoices
         public async Task<IActionResult> Index()
         {
-            var appDbContext = _context.Invoices.Include(i => i.Department).Include(i => i.HoldingCompany).Include(i => i.Project);
+            var appDbContext = _context.Invoices.Include(i => i.Currency).Include(i => i.Department).Include(i => i.HoldingCompany).Include(i => i.Project);
             return View(await appDbContext.ToListAsync());
         }
 
-        // GET: Ivoices/Details/5
+        // GET: Invoices/Details/5
         public async Task<IActionResult> Details(int? id)
         {
             if (id == null)
@@ -35,6 +35,7 @@ namespace WebApp.Controllers
             }
 
             var invoice = await _context.Invoices
+                .Include(i => i.Currency)
                 .Include(i => i.Department)
                 .Include(i => i.HoldingCompany)
                 .Include(i => i.Project)
@@ -47,21 +48,22 @@ namespace WebApp.Controllers
             return View(invoice);
         }
 
-        // GET: Ivoices/Create
+        // GET: Invoices/Create
         public IActionResult Create()
         {
+            ViewData["CurrencyId"] = new SelectList(_context.Currencies, "Id", "DocumentCurrency");
             ViewData["DepartmentId"] = new SelectList(_context.Departments, "Id", "Address");
             ViewData["HoldingCompanyId"] = new SelectList(_context.HoldingCompanies, "Id", "Address");
             ViewData["ProjectId"] = new SelectList(_context.Projects, "Id", "ProjectName");
             return View();
         }
 
-        // POST: Ivoices/Create
+        // POST: Invoices/Create
         // To protect from overposting attacks, please enable the specific properties you want to bind to, for 
         // more details see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create([Bind("InvoiceNumber,InvoiceDate,DueDate,TotalAmount,TaxationPercent,DiscountPercent,TransactionConfirmed,InvoicePath,FileName,HoldingCompanyId,DepartmentId,ProjectId,Id")] Invoice invoice)
+        public async Task<IActionResult> Create([Bind("InvoiceNumber,InvoiceDate,DueDate,TotalAmount,TaxationPercent,DiscountPercent,TransactionConfirmed,InvoicePath,FileName,HoldingCompanyId,DepartmentId,ProjectId,CurrencyId,Id")] Invoice invoice)
         {
             if (ModelState.IsValid)
             {
@@ -69,13 +71,14 @@ namespace WebApp.Controllers
                 await _context.SaveChangesAsync();
                 return RedirectToAction(nameof(Index));
             }
+            ViewData["CurrencyId"] = new SelectList(_context.Currencies, "Id", "DocumentCurrency", invoice.CurrencyId);
             ViewData["DepartmentId"] = new SelectList(_context.Departments, "Id", "Address", invoice.DepartmentId);
             ViewData["HoldingCompanyId"] = new SelectList(_context.HoldingCompanies, "Id", "Address", invoice.HoldingCompanyId);
             ViewData["ProjectId"] = new SelectList(_context.Projects, "Id", "ProjectName", invoice.ProjectId);
             return View(invoice);
         }
 
-        // GET: Ivoices/Edit/5
+        // GET: Invoices/Edit/5
         public async Task<IActionResult> Edit(int? id)
         {
             if (id == null)
@@ -88,18 +91,19 @@ namespace WebApp.Controllers
             {
                 return NotFound();
             }
+            ViewData["CurrencyId"] = new SelectList(_context.Currencies, "Id", "DocumentCurrency", invoice.CurrencyId);
             ViewData["DepartmentId"] = new SelectList(_context.Departments, "Id", "Address", invoice.DepartmentId);
             ViewData["HoldingCompanyId"] = new SelectList(_context.HoldingCompanies, "Id", "Address", invoice.HoldingCompanyId);
             ViewData["ProjectId"] = new SelectList(_context.Projects, "Id", "ProjectName", invoice.ProjectId);
             return View(invoice);
         }
 
-        // POST: Ivoices/Edit/5
+        // POST: Invoices/Edit/5
         // To protect from overposting attacks, please enable the specific properties you want to bind to, for 
         // more details see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(int id, [Bind("InvoiceNumber,InvoiceDate,DueDate,TotalAmount,TaxationPercent,DiscountPercent,TransactionConfirmed,InvoicePath,FileName,HoldingCompanyId,DepartmentId,ProjectId,Id")] Invoice invoice)
+        public async Task<IActionResult> Edit(int id, [Bind("InvoiceNumber,InvoiceDate,DueDate,TotalAmount,TaxationPercent,DiscountPercent,TransactionConfirmed,InvoicePath,FileName,HoldingCompanyId,DepartmentId,ProjectId,CurrencyId,Id")] Invoice invoice)
         {
             if (id != invoice.Id)
             {
@@ -126,13 +130,14 @@ namespace WebApp.Controllers
                 }
                 return RedirectToAction(nameof(Index));
             }
+            ViewData["CurrencyId"] = new SelectList(_context.Currencies, "Id", "DocumentCurrency", invoice.CurrencyId);
             ViewData["DepartmentId"] = new SelectList(_context.Departments, "Id", "Address", invoice.DepartmentId);
             ViewData["HoldingCompanyId"] = new SelectList(_context.HoldingCompanies, "Id", "Address", invoice.HoldingCompanyId);
             ViewData["ProjectId"] = new SelectList(_context.Projects, "Id", "ProjectName", invoice.ProjectId);
             return View(invoice);
         }
 
-        // GET: Ivoices/Delete/5
+        // GET: Invoices/Delete/5
         public async Task<IActionResult> Delete(int? id)
         {
             if (id == null)
@@ -141,6 +146,7 @@ namespace WebApp.Controllers
             }
 
             var invoice = await _context.Invoices
+                .Include(i => i.Currency)
                 .Include(i => i.Department)
                 .Include(i => i.HoldingCompany)
                 .Include(i => i.Project)
@@ -153,7 +159,7 @@ namespace WebApp.Controllers
             return View(invoice);
         }
 
-        // POST: Ivoices/Delete/5
+        // POST: Invoices/Delete/5
         [HttpPost, ActionName("Delete")]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> DeleteConfirmed(int id)

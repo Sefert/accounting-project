@@ -48,6 +48,9 @@
             <th>
                 @Html.DisplayNameFor(model => model.Project)
             </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Currency)
+            </th>
             <th></th>
         </tr>
     </thead>
@@ -89,6 +92,9 @@
             </td>
             <td>
                 @Html.DisplayFor(modelItem => item.Project.ProjectName)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Currency.DocumentCurrency)
             </td>
             <td>
                 <a asp-action="Edit" asp-route-id="@item.Id">Edit</a> |
