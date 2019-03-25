@@ -2,6 +2,8 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
+using Contracts.DAL.App;
+using Contracts.DAL.App.Repositories;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -14,25 +16,25 @@ namespace WebApp.ApiControllers
     [ApiController]
     public class HoldingCompaniesController : ControllerBase
     {
-        private readonly AppDbContext _context;
+        private readonly IAppUnitOfWork _uow;
 
-        public HoldingCompaniesController(AppDbContext context)
+        public HoldingCompaniesController(IAppUnitOfWork uow)
         {
-            _context = context;
+            _uow = uow;
         }
 
         // GET: api/HoldingCompanies
         [HttpGet]
-        public async Task<ActionResult<IEnumerable<HoldingCompany>>> GetHoldingCompanies()
+        public async Task<IEnumerable<HoldingCompany>> GetHoldingCompanies()
         {
-            return await _context.HoldingCompanies.ToListAsync();
+            return await _uow.HoldingCompanies.AllAsync();
         }
 
         // GET: api/HoldingCompanies/5
         [HttpGet("{id}")]
         public async Task<ActionResult<HoldingCompany>> GetHoldingCompany(int id)
         {
-            var holdingCompany = await _context.HoldingCompanies.FindAsync(id);
+            var holdingCompany = await _uow.HoldingCompanies.FindAsync(id);
 
             if (holdingCompany == null)
             {
@@ -51,11 +53,12 @@ namespace WebApp.ApiControllers
                 return BadRequest();
             }
 
-            _context.Entry(holdingCompany).State = EntityState.Modified;
+            //_context.Entry(holdingCompany).State = EntityState.Modified;
+            _uow.HoldingCompanies.Update(holdingCompany);
 
             try
             {
-                await _context.SaveChangesAsync();
+                await _uow.SaveChangesAsync();
             }
             catch (DbUpdateConcurrencyException)
             {
@@ -76,8 +79,8 @@ namespace WebApp.ApiControllers
         [HttpPost]
         public async Task<ActionResult<HoldingCompany>> PostHoldingCompany(HoldingCompany holdingCompany)
         {
-            _context.HoldingCompanies.Add(holdingCompany);
-            await _context.SaveChangesAsync();
+            await _uow.HoldingCompanies.AddAsync(holdingCompany);
+            await _uow.SaveChangesAsync();
 
             return CreatedAtAction("GetHoldingCompany", new { id = holdingCompany.Id }, holdingCompany);
         }
@@ -86,21 +89,21 @@ namespace WebApp.ApiControllers
         [HttpDelete("{id}")]
         public async Task<ActionResult<HoldingCompany>> DeleteHoldingCompany(int id)
         {
-            var holdingCompany = await _context.HoldingCompanies.FindAsync(id);
+            var holdingCompany = await _uow.HoldingCompanies.FindAsync(id);
             if (holdingCompany == null)
             {
                 return NotFound();
             }
 
-            _context.HoldingCompanies.Remove(holdingCompany);
-            await _context.SaveChangesAsync();
+            _uow.HoldingCompanies.Remove(holdingCompany);
+            await _uow.SaveChangesAsync();
 
             return holdingCompany;
         }
 
         private bool HoldingCompanyExists(int id)
         {
-            return _context.HoldingCompanies.Any(e => e.Id == id);
+            return _uow.HoldingCompanies.Equals(id);
         }
     }
 }

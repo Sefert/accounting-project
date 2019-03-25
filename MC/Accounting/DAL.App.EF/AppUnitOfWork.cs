@@ -22,6 +22,8 @@ namespace DAL.App.EF
 
         public IHoldingCompanyRepository HoldingCompanies => GetOrCreateRepository<IHoldingCompanyRepository>(
             CreateHoldingCompanyRepo);
+        public IPersonRepository Persons => GetOrCreateRepository<IPersonRepository>(
+            CreatePersonRepo);
 
         
 
@@ -33,6 +35,11 @@ namespace DAL.App.EF
         public IBankRepository CreateBankRepo(AppDbContext context)
         {
             return new BankRepository(context);
+        }
+        
+        public IPersonRepository CreatePersonRepo(AppDbContext context)
+        {
+            return new PersonRepository(context);
         }
         
         //public IBankRepository Banks => _bankRepository ?? 

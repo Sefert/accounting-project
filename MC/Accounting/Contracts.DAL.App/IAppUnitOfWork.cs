@@ -6,8 +6,8 @@ namespace Contracts.DAL.App
     {
         IBankRepository Banks { get; }
         IHoldingCompanyRepository HoldingCompanies { get; }
-        /*IPersonRepository Persons { get; }
-        IInvoiceRepository Invoices { get; }
+        IPersonRepository Persons { get; }
+        /*IInvoiceRepository Invoices { get; }
         IProjectRepository Projects { get; }
         IPersonsInvoiceRepository PersonsInvoices { get; }
         IDepartmentRepository DepartmentRepositories { get; }
