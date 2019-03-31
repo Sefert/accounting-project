@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
+using Newtonsoft.Json;
 
 namespace Domain
 {
@@ -18,6 +19,7 @@ namespace Domain
         public ICollection<Bank> BankInfos { get; set; }
         public ICollection<Department> Departments { get; set; } 
         
+        //[JsonIgnore]
         [InverseProperty("Subsidiary")]
         public ICollection<HoldingCompany> Subsidiaries { get; set; } 
         

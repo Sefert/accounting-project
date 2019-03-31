@@ -28,8 +28,6 @@ namespace Contracts.Repositories
         Task<TEntity> FindAsync(params object[] id);    
                                                                          
         Task AddAsync(TEntity entity);
-
-        Task<int> SaveChangesAsync();
     }                                                   
     
     public interface IRepositoryCommon<TEntity>               

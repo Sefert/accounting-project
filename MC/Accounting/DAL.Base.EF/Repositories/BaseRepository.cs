@@ -17,22 +17,22 @@ namespace DAL.Base.EF.Repositories
             RepositoryDbContext = repositoryDbContext;
             RepositoryDbSet = RepositoryDbContext.Set<TEntity>();
         }
-        public TEntity Update(TEntity entity)
+        public virtual TEntity Update(TEntity entity)
         {
             return RepositoryDbSet.Update(entity).Entity;
         }
 
-        public void Remove(TEntity entity)
+        public virtual void Remove(TEntity entity)
         {
             RepositoryDbSet.Remove(entity);
         }
 
-        public void Remove(params object[] id)
+        public virtual void Remove(params object[] id)
         {
             Remove(FindAsync(id).Result);
         }
 
-        public async Task<IEnumerable<TEntity>> AllAsync()
+        public virtual async Task<IEnumerable<TEntity>> AllAsync()
         {
             var recordCount = await RepositoryDbSet.CountAsync();
             if (recordCount > 100)
@@ -52,9 +52,5 @@ namespace DAL.Base.EF.Repositories
             await RepositoryDbSet.AddAsync(entity);
         }
 
-        public async Task<int> SaveChangesAsync()
-        {
-            return await RepositoryDbContext.SaveChangesAsync();
-        }
     }
 }

@@ -2,6 +2,8 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
+using Contracts;
+using Contracts.DAL.App;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
@@ -12,18 +14,18 @@ namespace WebApp.Controllers
 {
     public class HoldingCompaniesController : Controller
     {
-        private readonly AppDbContext _context;
+        protected readonly IAppUnitOfWork _uow;
 
-        public HoldingCompaniesController(AppDbContext context)
+        public HoldingCompaniesController(IAppUnitOfWork uow)
         {
-            _context = context;
+            _uow = uow;
         }
 
         // GET: HoldingCompanies
         public async Task<IActionResult> Index()
         {
-            var appDbContext = _context.HoldingCompanies.Include(h => h.Subsidiary);
-            return View(await appDbContext.ToListAsync());
+            var appDbContext = await _uow.HoldingCompanies.AllAsync();//Include(h => h.Subsidiary);
+            return View(appDbContext);
         }
 
         // GET: HoldingCompanies/Details/5
@@ -34,9 +36,9 @@ namespace WebApp.Controllers
                 return NotFound();
             }
 
-            var holdingCompany = await _context.HoldingCompanies
-                .Include(h => h.Subsidiary)
-                .FirstOrDefaultAsync(m => m.Id == id);
+            var holdingCompany = await _uow.HoldingCompanies.FindAsync(id);
+                //.Include(h => h.Subsidiary)
+                //.FirstOrDefaultAsync(m => m.Id == id);
             if (holdingCompany == null)
             {
                 return NotFound();
@@ -48,7 +50,7 @@ namespace WebApp.Controllers
         // GET: HoldingCompanies/Create
         public IActionResult Create()
         {
-            ViewData["SubsidiaryId"] = new SelectList(_context.HoldingCompanies, "Id", "Address");
+            //ViewData["SubsidiaryId"] = new SelectList(_context.HoldingCompanies, "Id", "Address");
             return View();
         }
 
@@ -61,11 +63,11 @@ namespace WebApp.Controllers
         {
             if (ModelState.IsValid)
             {
-                _context.Add(holdingCompany);
-                await _context.SaveChangesAsync();
+                await _uow.HoldingCompanies.AddAsync(holdingCompany);
+                await _uow.SaveChangesAsync();
                 return RedirectToAction(nameof(Index));
             }
-            ViewData["SubsidiaryId"] = new SelectList(_context.HoldingCompanies, "Id", "Address", holdingCompany.SubsidiaryId);
+            //ViewData["SubsidiaryId"] = new SelectList(_context.HoldingCompanies, "Id", "Address", holdingCompany.SubsidiaryId);
             return View(holdingCompany);
         }
 
@@ -77,12 +79,12 @@ namespace WebApp.Controllers
                 return NotFound();
             }
 
-            var holdingCompany = await _context.HoldingCompanies.FindAsync(id);
+            var holdingCompany = await _uow.HoldingCompanies.FindAsync(id);
             if (holdingCompany == null)
             {
                 return NotFound();
             }
-            ViewData["SubsidiaryId"] = new SelectList(_context.HoldingCompanies, "Id", "Address", holdingCompany.SubsidiaryId);
+            //ViewData["SubsidiaryId"] = new SelectList(_context.HoldingCompanies, "Id", "Address", holdingCompany.SubsidiaryId);
             return View(holdingCompany);
         }
 
@@ -97,28 +99,10 @@ namespace WebApp.Controllers
             {
                 return NotFound();
             }
-
-            if (ModelState.IsValid)
-            {
-                try
-                {
-                    _context.Update(holdingCompany);
-                    await _context.SaveChangesAsync();
-                }
-                catch (DbUpdateConcurrencyException)
-                {
-                    if (!HoldingCompanyExists(holdingCompany.Id))
-                    {
-                        return NotFound();
-                    }
-                    else
-                    {
-                        throw;
-                    }
-                }
-                return RedirectToAction(nameof(Index));
-            }
-            ViewData["SubsidiaryId"] = new SelectList(_context.HoldingCompanies, "Id", "Address", holdingCompany.SubsidiaryId);
+            _uow.HoldingCompanies.Update(holdingCompany);
+            await _uow.SaveChangesAsync();
+            
+            //ViewData["SubsidiaryId"] = new SelectList(_context.HoldingCompanies, "Id", "Address", holdingCompany.SubsidiaryId);
             return View(holdingCompany);
         }
 
@@ -130,9 +114,9 @@ namespace WebApp.Controllers
                 return NotFound();
             }
 
-            var holdingCompany = await _context.HoldingCompanies
-                .Include(h => h.Subsidiary)
-                .FirstOrDefaultAsync(m => m.Id == id);
+            var holdingCompany = await _uow.HoldingCompanies.FindAsync(id);
+                //.Include(h => h.Subsidiary)
+                //.FirstOrDefaultAsync(m => m.Id == id);
             if (holdingCompany == null)
             {
                 return NotFound();
@@ -146,15 +130,10 @@ namespace WebApp.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> DeleteConfirmed(int id)
         {
-            var holdingCompany = await _context.HoldingCompanies.FindAsync(id);
-            _context.HoldingCompanies.Remove(holdingCompany);
-            await _context.SaveChangesAsync();
+            var holdingCompany = await _uow.HoldingCompanies.FindAsync(id);
+            _uow.HoldingCompanies.Remove(holdingCompany);
+            await _uow.SaveChangesAsync();
             return RedirectToAction(nameof(Index));
-        }
-
-        private bool HoldingCompanyExists(int id)
-        {
-            return _context.HoldingCompanies.Any(e => e.Id == id);
         }
     }
 }

@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+using System.Threading.Tasks;
 using Contracts.DAL.App.Repositories;
 using Contracts.DAL.Base.Repositories;
 using DAL.Base.EF.Repositories;
@@ -11,5 +13,6 @@ namespace DAL.App.EF.Repository
         public HoldingCompanyRepository(DbContext repositoryDbContext) : base(repositoryDbContext)
         {
         }
+
     }
 }

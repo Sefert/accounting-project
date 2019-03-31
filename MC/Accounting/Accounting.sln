@@ -24,6 +24,8 @@ ProjectSection(SolutionItems) = preProject
 	regenApiControllers.bat = regenApiControllers.bat
 EndProjectSection
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DTO", "DTO\DTO.csproj", "{707018DC-1A93-4C73-86B5-D83B0BE8B012}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -62,5 +64,9 @@ Global
 		{9E674490-2F51-4F31-AB2A-3AF22E725688}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{9E674490-2F51-4F31-AB2A-3AF22E725688}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{9E674490-2F51-4F31-AB2A-3AF22E725688}.Release|Any CPU.Build.0 = Release|Any CPU
+		{707018DC-1A93-4C73-86B5-D83B0BE8B012}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{707018DC-1A93-4C73-86B5-D83B0BE8B012}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{707018DC-1A93-4C73-86B5-D83B0BE8B012}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{707018DC-1A93-4C73-86B5-D83B0BE8B012}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 EndGlobal

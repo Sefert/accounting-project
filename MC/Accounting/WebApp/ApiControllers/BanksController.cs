@@ -8,6 +8,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using DAL;
 using Domain;
+using DTO;
 
 namespace WebApp.ApiControllers
 {
@@ -24,9 +25,9 @@ namespace WebApp.ApiControllers
 
         // GET: api/Banks
         [HttpGet]
-        public async Task<IEnumerable<Bank>> GetBanks()
+        public async Task<ActionResult<IEnumerable<BankDTO>>> GetBanks()
         {
-            return await _uow.Banks.AllAsync();
+            return Ok(await _uow.Banks.GetAllBanksAsync());
         }
 
         // GET: api/Banks/5

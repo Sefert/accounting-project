@@ -25,9 +25,9 @@ namespace WebApp.ApiControllers
 
         // GET: api/HoldingCompanies
         [HttpGet]
-        public async Task<IEnumerable<HoldingCompany>> GetHoldingCompanies()
+        public async Task<ActionResult<IEnumerable<HoldingCompany>>> GetHoldingCompanies()
         {
-            return await _uow.HoldingCompanies.AllAsync();
+            return Ok(await _uow.HoldingCompanies.AllAsync());
         }
 
         // GET: api/HoldingCompanies/5
@@ -53,24 +53,8 @@ namespace WebApp.ApiControllers
                 return BadRequest();
             }
 
-            //_context.Entry(holdingCompany).State = EntityState.Modified;
             _uow.HoldingCompanies.Update(holdingCompany);
-
-            try
-            {
-                await _uow.SaveChangesAsync();
-            }
-            catch (DbUpdateConcurrencyException)
-            {
-                if (!HoldingCompanyExists(id))
-                {
-                    return NotFound();
-                }
-                else
-                {
-                    throw;
-                }
-            }
+            await _uow.SaveChangesAsync();
 
             return NoContent();
         }
@@ -99,11 +83,6 @@ namespace WebApp.ApiControllers
             await _uow.SaveChangesAsync();
 
             return holdingCompany;
-        }
-
-        private bool HoldingCompanyExists(int id)
-        {
-            return _uow.HoldingCompanies.Equals(id);
         }
     }
 }
