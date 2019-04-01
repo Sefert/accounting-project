@@ -1,9 +1,9 @@
-using Contracts.Repositories;
+using Contracts.DAL.Base.Repositories;
 using Domain;
 
 namespace Contracts.DAL.App.Repositories
 {
-    public interface IStatementReportRepository  : IRepositoryAsync<StatementReport>
+    public interface IStatementReportRepository  : IBaseRepositoryAsync<StatementReport>
     {
         
     }

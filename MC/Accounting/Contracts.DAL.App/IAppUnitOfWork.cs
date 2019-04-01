@@ -2,7 +2,7 @@ using Contracts.DAL.App.Repositories;
 
 namespace Contracts.DAL.App
 {
-    public interface IAppUnitOfWork : IUnitOfWork
+    public interface IAppUnitOfWork : IBaseUnitOfWork
     {
         IBankRepository Banks { get; }
         IHoldingCompanyRepository HoldingCompanies { get; }

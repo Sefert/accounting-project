@@ -1,9 +1,9 @@
-using Contracts.Repositories;
+using Contracts.DAL.Base.Repositories;
 using Domain;
 
 namespace Contracts.DAL.App.Repositories
 {
-    public interface ICompanyPersonRepository  : IRepositoryAsync<CompanyPerson>
+    public interface ICompanyPersonRepository  : IBaseRepositoryAsync<CompanyPerson>
     {
         
     }

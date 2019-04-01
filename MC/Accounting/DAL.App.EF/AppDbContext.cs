@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Transactions;
+using Contracts.DAL.Base;
 using Domain;
 using Domain.Identity;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
@@ -8,7 +9,7 @@ using Microsoft.EntityFrameworkCore;
 namespace DAL.App.EF
 {
     //DATA ACCESS LIBRARY
-    public class AppDbContext : IdentityDbContext<AppUser, AppRole, int>
+    public class AppDbContext : IdentityDbContext<AppUser, AppRole, int>, IDataContext
     {
         public DbSet<Bank> Banks { get; set; }
         public DbSet<Commodity> Commodities { get; set; }

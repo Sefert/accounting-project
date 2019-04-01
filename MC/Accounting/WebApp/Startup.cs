@@ -4,9 +4,13 @@ using System.Linq;
 using System.Threading.Tasks;
 using Contracts.DAL.App;
 using Contracts.DAL.App.Repositories;
+using Contracts.DAL.Base;
+using Contracts.DAL.Base.Helpers;
 using DAL;
 using DAL.App.EF;
+using DAL.App.EF.Helpers;
 using DAL.App.EF.Repository;
+using DAL.Base.EF.Helpers;
 using Domain;
 using Domain.Identity;
 using Microsoft.AspNetCore.Builder;
@@ -46,7 +50,11 @@ namespace WebApp
                 options.UseMySql(
                     Configuration.GetConnectionString("MySqlConnection")));
 
+            services.AddScoped<IDataContext, AppDbContext>();
+            services.AddSingleton<IRepositoryFactory, AppRepositoryFactory>();
+            services.AddScoped<IRepositoryProvider, BaseRepositoryProvider>();
             services.AddScoped<IAppUnitOfWork, AppUnitOfWork>();
+
             
             services.AddMvc().SetCompatibilityVersion(CompatibilityVersion.Version_2_2)
                 .AddJsonOptions(options =>

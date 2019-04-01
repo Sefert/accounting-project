@@ -4,7 +4,6 @@ using System.Data;
 using System.Threading.Tasks;
 using Contracts.DAL.Base;
 using Contracts.DAL.Base.Repositories;
-using Contracts.Repositories;
 using Microsoft.EntityFrameworkCore;
 
 namespace DAL.Base.EF.Repositories

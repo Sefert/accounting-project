@@ -13,8 +13,9 @@ namespace DAL.App.EF.Helpers
             // add to dictionary all the repo creation methods we might need!
             
             //RepositoryCreationMethods.Add(typeof(IPersonRepository), 
-            //    dataContext => new  PersonRepository(dataContext));           
-            
+            //    dataContext => new  PersonRepository(dataContext));
+            RepositoryCreationMethods.Add(typeof(IBankRepository), 
+                dataContext => new  BankRepository((AppDbContext)dataContext));           
         }
     }
 }

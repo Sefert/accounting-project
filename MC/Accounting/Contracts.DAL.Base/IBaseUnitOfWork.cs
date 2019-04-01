@@ -4,7 +4,7 @@ using Contracts.DAL.Base.Repositories;
 
 namespace Contracts
 {
-    public interface IUnitOfWork
+    public interface IBaseUnitOfWork
     {
         Task<int> SaveChangesAsync();
         int SaveChanges();

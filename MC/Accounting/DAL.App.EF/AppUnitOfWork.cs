@@ -2,68 +2,36 @@ using System;
 using System.Collections.Generic;
 using Contracts.DAL.App;
 using Contracts.DAL.App.Repositories;
+using Contracts.DAL.Base;
+using Contracts.DAL.Base.Helpers;
+using Contracts.DAL.Base.Repositories;
 using DAL.App.EF.Repository;
 using DAL.Base.EF;
 using Domain;
+using Microsoft.EntityFrameworkCore;
 
 namespace DAL.App.EF
 {
     public class AppUnitOfWork : BaseUnitOfWork, IAppUnitOfWork
     {
-        private Dictionary<Type, object> _repositoryCasche = new Dictionary<Type, object>();
-            
-        public AppUnitOfWork(AppDbContext unitOfWorkDbContext) : base(unitOfWorkDbContext)
+        public AppUnitOfWork(AppDbContext dataContext, IRepositoryProvider repositoryProvider) : base(dataContext, repositoryProvider)
         {
         }
+        public IPersonRepository Persons =>
+            RepositoryProvider.GetRepository<IPersonRepository>();
 
+        public ICompanyPersonRepository CompanyPersons =>
+            RepositoryProvider.GetRepository<ICompanyPersonRepository>();
 
-        public IBankRepository Banks => GetOrCreateRepository<IBankRepository>(
-            CreateBankRepo);
+        // no caching, every time new repo is created on access
+        public IHoldingCompanyRepository HoldingCompanies =>
+            RepositoryProvider.GetRepository<IHoldingCompanyRepository>();
 
-        public IHoldingCompanyRepository HoldingCompanies => GetOrCreateRepository<IHoldingCompanyRepository>(
-            CreateHoldingCompanyRepo);
-        public IPersonRepository Persons => GetOrCreateRepository<IPersonRepository>(
-            CreatePersonRepo);
-        public ICompanyPersonRepository CompanyPersons => GetOrCreateRepository<ICompanyPersonRepository>(
-            CreateCompanyPersonRepo);
+        public IBankRepository Banks =>
+            RepositoryProvider.GetRepository<IBankRepository>();
 
-        
-
-        public IHoldingCompanyRepository CreateHoldingCompanyRepo(AppDbContext context)
-        {
-            return new HoldingCompanyRepository(context);
-        }
-        
-        public IBankRepository CreateBankRepo(AppDbContext context)
-        {
-            return new BankRepository(context);
-        }
-        
-        public IPersonRepository CreatePersonRepo(AppDbContext context)
-        {
-            return new PersonRepository(context);
-        }
-        
-        
-        public ICompanyPersonRepository CreateCompanyPersonRepo(AppDbContext context)
-        {
-            return new CompanyPersonRepository(context);
-        }
-        //public IBankRepository Banks => _bankRepository ?? 
-        //                                (_bankRepository = new BankRepository((AppDbContext)UnitOfWorkDbContext));
-        //v1.public IBankRepository Banks => new BankRepository((AppDbContext)UnitOfWorkDbContext);
-
-        private TRepo GetOrCreateRepository<TRepo>(Func<AppDbContext, TRepo> repoCreationMethod)
-        {          
-            if (_repositoryCasche.ContainsKey(typeof(TRepo)))
-            {
-                return (TRepo)_repositoryCasche[typeof(TRepo)];
-            }
-
-            var repoObj = repoCreationMethod((AppDbContext) UnitOfWorkDbContext);
-            _repositoryCasche.Add(typeof(TRepo), repoObj);
-            return repoObj;
-        }
-        
+        public IBaseRepositoryAsync<TEntity> BaseRepository<TEntity>() where TEntity : class, IBaseEntity, new() =>
+            RepositoryProvider.GetRepositoryForEntity<TEntity>();
+     
     }
 }
