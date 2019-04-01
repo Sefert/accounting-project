@@ -5,7 +5,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace DAL.App.EF.Repository
 {
-    public class WarehouseRepository  : BaseRepository<Warehouse>, IWarehouseRepository
+    public class WarehouseRepository  : BaseRepositoryAsync<Warehouse>, IWarehouseRepository
     {
         public WarehouseRepository(AppDbContext repositoryDbContext) : base(repositoryDbContext)
         {

@@ -5,7 +5,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace DAL.App.EF.Repository
 {
-    public class CurrencyRepository : BaseRepository<Currency>, ICurrencyRepository
+    public class CurrencyRepository : BaseRepositoryAsync<Currency>, ICurrencyRepository
     {
         public CurrencyRepository(AppDbContext repositoryDbContext) : base(repositoryDbContext)
         {

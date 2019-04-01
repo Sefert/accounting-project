@@ -9,7 +9,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace DAL.App.EF.Repository
 {
-    public class BankRepository : BaseRepository<Bank>, IBankRepository
+    public class BankRepository : BaseRepositoryAsync<Bank>, IBankRepository
     {
         public BankRepository(AppDbContext repositoryDbContext) : base(repositoryDbContext)
         {

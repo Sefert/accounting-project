@@ -29,7 +29,7 @@ namespace DAL.Base.EF.Helpers
 
         public Func<IDataContext, object> GetRepositoryFactoryForEntity<TEntity>() where TEntity : class, IBaseEntity, new()
         {
-            return dataContext => new BaseRepository<TEntity>((DbContext)dataContext);
+            return dataContext => new BaseRepositoryAsync<TEntity>((DbContext)dataContext);
         }
     }
 }

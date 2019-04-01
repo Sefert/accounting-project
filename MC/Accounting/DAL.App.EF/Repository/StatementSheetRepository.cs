@@ -5,7 +5,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace DAL.App.EF.Repository
 {
-    public class StatementSheetRepository : BaseRepository<StatementSheet>, IStatementSheetRepository
+    public class StatementSheetRepository : BaseRepositoryAsync<StatementSheet>, IStatementSheetRepository
     {
         public StatementSheetRepository(AppDbContext repositoryDbContext) : base(repositoryDbContext)
         {

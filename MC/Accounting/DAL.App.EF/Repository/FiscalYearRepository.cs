@@ -5,7 +5,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace DAL.App.EF.Repository
 {
-    public class FiscalYearRepository : BaseRepository<FiscalYear>, IFiscalYearRepository
+    public class FiscalYearRepository : BaseRepositoryAsync<FiscalYear>, IFiscalYearRepository
     {
         public FiscalYearRepository(AppDbContext repositoryDbContext) : base(repositoryDbContext)
         {

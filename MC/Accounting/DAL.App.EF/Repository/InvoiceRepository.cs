@@ -5,7 +5,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace DAL.App.EF.Repository
 {
-    public class InvoiceRepository : BaseRepository<Invoice>, IInvoiceRepository
+    public class InvoiceRepository : BaseRepositoryAsync<Invoice>, IInvoiceRepository
     {
         public InvoiceRepository(AppDbContext repositoryDbContext) : base(repositoryDbContext)
         {

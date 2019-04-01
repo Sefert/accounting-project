@@ -1,18 +1,30 @@
+using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Threading.Tasks;
+using Contracts.DAL.Base;
+using Contracts.DAL.Base.Repositories;
 using Contracts.Repositories;
 using Microsoft.EntityFrameworkCore;
 
 namespace DAL.Base.EF.Repositories
 {
-    public class BaseRepository<TEntity> : IRepositoryAsync<TEntity>
-        where TEntity : class, new()    
+    public class BaseRepositoryAsync<TEntity> : BaseRepositoryAsync<TEntity, int>
+        where TEntity : class, IBaseEntity, new()    
     {
-        protected DbContext RepositoryDbContext;
-        protected DbSet<TEntity> RepositoryDbSet;
+        public BaseRepositoryAsync(DbContext repositoryDbContext) : base(repositoryDbContext)
+        {
+        }
+    }
+
+    public class BaseRepositoryAsync<TEntity, TKey> : IBaseRepositoryAsync<TEntity, TKey>
+        where TEntity : class, IBaseEntity<TKey>, new()
+        where TKey : struct, IComparable
+    {
+        protected readonly DbContext RepositoryDbContext;
+        protected readonly DbSet<TEntity> RepositoryDbSet;
         
-        public BaseRepository(DbContext repositoryDbContext)
+        public BaseRepositoryAsync(DbContext repositoryDbContext)
         {
             RepositoryDbContext = repositoryDbContext;
             RepositoryDbSet = RepositoryDbContext.Set<TEntity>();
@@ -42,15 +54,14 @@ namespace DAL.Base.EF.Repositories
             return await RepositoryDbSet.ToListAsync();
         }
 
-        public async Task<TEntity> FindAsync(params object[] id)
+        public virtual async Task<TEntity> FindAsync(params object[] id)
         {
             return await RepositoryDbSet.FindAsync(id);
         }
 
-        public async Task AddAsync(TEntity entity)
+        public virtual async Task AddAsync(TEntity entity)
         {
             await RepositoryDbSet.AddAsync(entity);
         }
-
     }
 }

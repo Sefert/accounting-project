@@ -8,7 +8,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace DAL.App.EF.Repository
 {
-    public class HoldingCompanyRepository : BaseRepository<HoldingCompany>, IHoldingCompanyRepository
+    public class HoldingCompanyRepository : BaseRepositoryAsync<HoldingCompany>, IHoldingCompanyRepository
     {
         public HoldingCompanyRepository(DbContext repositoryDbContext) : base(repositoryDbContext)
         {

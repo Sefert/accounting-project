@@ -5,7 +5,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace DAL.App.EF.Repository
 {
-    public class CommodityRepository : BaseRepository<Commodity>, ICommodityRepository
+    public class CommodityRepository : BaseRepositoryAsync<Commodity>, ICommodityRepository
     {
         public CommodityRepository(AppDbContext repositoryDbContext) : base(repositoryDbContext)
         {

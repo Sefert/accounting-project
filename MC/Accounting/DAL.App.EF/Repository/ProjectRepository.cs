@@ -5,7 +5,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace DAL.App.EF.Repository
 {
-    public class ProjectRepository : BaseRepository<Project>, IProjectRepository
+    public class ProjectRepository : BaseRepositoryAsync<Project>, IProjectRepository
     {
         public ProjectRepository(AppDbContext repositoryDbContext) : base(repositoryDbContext)
         {

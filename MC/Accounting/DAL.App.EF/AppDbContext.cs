@@ -5,7 +5,7 @@ using Domain.Identity;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 
-namespace DAL
+namespace DAL.App.EF
 {
     //DATA ACCESS LIBRARY
     public class AppDbContext : IdentityDbContext<AppUser, AppRole, int>
