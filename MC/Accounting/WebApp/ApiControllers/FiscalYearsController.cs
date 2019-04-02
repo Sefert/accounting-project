@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
+using Contracts.DAL.App;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -15,25 +16,25 @@ namespace WebApp.ApiControllers
     [ApiController]
     public class FiscalYearsController : ControllerBase
     {
-        private readonly AppDbContext _context;
+        private readonly IAppUnitOfWork _uow;
 
-        public FiscalYearsController(AppDbContext context)
+        public FiscalYearsController(IAppUnitOfWork uow)
         {
-            _context = context;
+            _uow = uow;
         }
 
         // GET: api/FiscalYears
         [HttpGet]
         public async Task<ActionResult<IEnumerable<FiscalYear>>> GetFiscalYears()
         {
-            return await _context.FiscalYears.ToListAsync();
+            return Ok(await _uow.FiscalYears.AllAsync());
         }
 
         // GET: api/FiscalYears/5
         [HttpGet("{id}")]
         public async Task<ActionResult<FiscalYear>> GetFiscalYear(int id)
         {
-            var fiscalYear = await _context.FiscalYears.FindAsync(id);
+            var fiscalYear = await _uow.FiscalYears.FindAsync(id);
 
             if (fiscalYear == null)
             {
@@ -52,23 +53,8 @@ namespace WebApp.ApiControllers
                 return BadRequest();
             }
 
-            _context.Entry(fiscalYear).State = EntityState.Modified;
-
-            try
-            {
-                await _context.SaveChangesAsync();
-            }
-            catch (DbUpdateConcurrencyException)
-            {
-                if (!FiscalYearExists(id))
-                {
-                    return NotFound();
-                }
-                else
-                {
-                    throw;
-                }
-            }
+            _uow.FiscalYears.Update(fiscalYear);
+            await _uow.SaveChangesAsync();
 
             return NoContent();
         }
@@ -77,8 +63,8 @@ namespace WebApp.ApiControllers
         [HttpPost]
         public async Task<ActionResult<FiscalYear>> PostFiscalYear(FiscalYear fiscalYear)
         {
-            _context.FiscalYears.Add(fiscalYear);
-            await _context.SaveChangesAsync();
+            await _uow.FiscalYears.AddAsync(fiscalYear);
+            await _uow.SaveChangesAsync();
 
             return CreatedAtAction("GetFiscalYear", new { id = fiscalYear.Id }, fiscalYear);
         }
@@ -87,21 +73,16 @@ namespace WebApp.ApiControllers
         [HttpDelete("{id}")]
         public async Task<ActionResult<FiscalYear>> DeleteFiscalYear(int id)
         {
-            var fiscalYear = await _context.FiscalYears.FindAsync(id);
+            var fiscalYear = await _uow.FiscalYears.FindAsync(id);
             if (fiscalYear == null)
             {
                 return NotFound();
             }
 
-            _context.FiscalYears.Remove(fiscalYear);
-            await _context.SaveChangesAsync();
+            _uow.FiscalYears.Remove(fiscalYear);
+            await _uow.SaveChangesAsync();
 
             return fiscalYear;
-        }
-
-        private bool FiscalYearExists(int id)
-        {
-            return _context.FiscalYears.Any(e => e.Id == id);
         }
     }
 }

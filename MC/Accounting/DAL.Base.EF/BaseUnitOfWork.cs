@@ -19,6 +19,9 @@ namespace DAL.Base.EF
             RepositoryProvider = repositoryProvider;
         }
 
+        public IBaseRepositoryAsync<TEntity> BaseRepository<TEntity>() where TEntity : class, IBaseEntity, new() =>
+            RepositoryProvider.GetRepositoryForEntity<TEntity>();
+        
         public BaseUnitOfWork(DbContext unitOfWorkDbContext)
         {
             UnitOfWorkDbContext = unitOfWorkDbContext;

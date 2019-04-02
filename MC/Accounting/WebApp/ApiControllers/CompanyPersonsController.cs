@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
+using Contracts.DAL.App;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -15,25 +16,25 @@ namespace WebApp.ApiControllers
     [ApiController]
     public class CompanyPersonsController : ControllerBase
     {
-        private readonly AppDbContext _context;
+        private readonly IAppUnitOfWork _uow;
 
-        public CompanyPersonsController(AppDbContext context)
+        public CompanyPersonsController(IAppUnitOfWork uow)
         {
-            _context = context;
+            _uow = uow;
         }
 
         // GET: api/CompanyPersons
         [HttpGet]
         public async Task<ActionResult<IEnumerable<CompanyPerson>>> GetCompanyPersons()
         {
-            return await _context.CompanyPersons.ToListAsync();
+            return Ok(await _uow.CompanyPersons.AllAsync());
         }
 
         // GET: api/CompanyPersons/5
         [HttpGet("{id}")]
         public async Task<ActionResult<CompanyPerson>> GetCompanyPerson(int id)
         {
-            var companyPerson = await _context.CompanyPersons.FindAsync(id);
+            var companyPerson = await _uow.CompanyPersons.FindAsync(id);
 
             if (companyPerson == null)
             {
@@ -52,23 +53,8 @@ namespace WebApp.ApiControllers
                 return BadRequest();
             }
 
-            _context.Entry(companyPerson).State = EntityState.Modified;
-
-            try
-            {
-                await _context.SaveChangesAsync();
-            }
-            catch (DbUpdateConcurrencyException)
-            {
-                if (!CompanyPersonExists(id))
-                {
-                    return NotFound();
-                }
-                else
-                {
-                    throw;
-                }
-            }
+            _uow.CompanyPersons.Update(companyPerson);
+            await _uow.SaveChangesAsync();
 
             return NoContent();
         }
@@ -77,8 +63,8 @@ namespace WebApp.ApiControllers
         [HttpPost]
         public async Task<ActionResult<CompanyPerson>> PostCompanyPerson(CompanyPerson companyPerson)
         {
-            _context.CompanyPersons.Add(companyPerson);
-            await _context.SaveChangesAsync();
+            _uow.CompanyPersons.AddAsync(companyPerson);
+            await _uow.SaveChangesAsync();
 
             return CreatedAtAction("GetCompanyPerson", new { id = companyPerson.Id }, companyPerson);
         }
@@ -87,21 +73,16 @@ namespace WebApp.ApiControllers
         [HttpDelete("{id}")]
         public async Task<ActionResult<CompanyPerson>> DeleteCompanyPerson(int id)
         {
-            var companyPerson = await _context.CompanyPersons.FindAsync(id);
+            var companyPerson = await _uow.CompanyPersons.FindAsync(id);
             if (companyPerson == null)
             {
                 return NotFound();
             }
 
-            _context.CompanyPersons.Remove(companyPerson);
-            await _context.SaveChangesAsync();
+            _uow.CompanyPersons.Remove(companyPerson);
+            await _uow.SaveChangesAsync();
 
             return companyPerson;
-        }
-
-        private bool CompanyPersonExists(int id)
-        {
-            return _context.CompanyPersons.Any(e => e.Id == id);
         }
     }
 }

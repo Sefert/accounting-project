@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
+using Contracts.DAL.App;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -15,25 +16,25 @@ namespace WebApp.ApiControllers
     [ApiController]
     public class StatementReportsController : ControllerBase
     {
-        private readonly AppDbContext _context;
+        private readonly IAppUnitOfWork _uow;
 
-        public StatementReportsController(AppDbContext context)
+        public StatementReportsController(IAppUnitOfWork uow)
         {
-            _context = context;
+            _uow = uow;
         }
 
         // GET: api/StatementReports
         [HttpGet]
         public async Task<ActionResult<IEnumerable<StatementReport>>> GetStatementReports()
         {
-            return await _context.StatementReports.ToListAsync();
+            return Ok(await _uow.StatementReports.AllAsync());
         }
 
         // GET: api/StatementReports/5
         [HttpGet("{id}")]
         public async Task<ActionResult<StatementReport>> GetStatementReport(int id)
         {
-            var statementReport = await _context.StatementReports.FindAsync(id);
+            var statementReport = await _uow.StatementReports.FindAsync(id);
 
             if (statementReport == null)
             {
@@ -52,24 +53,9 @@ namespace WebApp.ApiControllers
                 return BadRequest();
             }
 
-            _context.Entry(statementReport).State = EntityState.Modified;
-
-            try
-            {
-                await _context.SaveChangesAsync();
-            }
-            catch (DbUpdateConcurrencyException)
-            {
-                if (!StatementReportExists(id))
-                {
-                    return NotFound();
-                }
-                else
-                {
-                    throw;
-                }
-            }
-
+            _uow.StatementReports.Update(statementReport);
+            await _uow.SaveChangesAsync();
+           
             return NoContent();
         }
 
@@ -77,8 +63,8 @@ namespace WebApp.ApiControllers
         [HttpPost]
         public async Task<ActionResult<StatementReport>> PostStatementReport(StatementReport statementReport)
         {
-            _context.StatementReports.Add(statementReport);
-            await _context.SaveChangesAsync();
+            await _uow.StatementReports.AddAsync(statementReport);
+            await _uow.SaveChangesAsync();
 
             return CreatedAtAction("GetStatementReport", new { id = statementReport.Id }, statementReport);
         }
@@ -87,21 +73,13 @@ namespace WebApp.ApiControllers
         [HttpDelete("{id}")]
         public async Task<ActionResult<StatementReport>> DeleteStatementReport(int id)
         {
-            var statementReport = await _context.StatementReports.FindAsync(id);
+            var statementReport = await _uow.StatementReports.FindAsync(id);
             if (statementReport == null)
             {
                 return NotFound();
             }
 
-            _context.StatementReports.Remove(statementReport);
-            await _context.SaveChangesAsync();
-
             return statementReport;
-        }
-
-        private bool StatementReportExists(int id)
-        {
-            return _context.StatementReports.Any(e => e.Id == id);
         }
     }
 }

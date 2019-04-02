@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
+using Contracts.DAL.App;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -15,25 +16,25 @@ namespace WebApp.ApiControllers
     [ApiController]
     public class StatementSheetsController : ControllerBase
     {
-        private readonly AppDbContext _context;
+        private readonly IAppUnitOfWork _uow;
 
-        public StatementSheetsController(AppDbContext context)
+        public StatementSheetsController(IAppUnitOfWork uow)
         {
-            _context = context;
+            _uow = uow;
         }
 
         // GET: api/StatementSheets
         [HttpGet]
         public async Task<ActionResult<IEnumerable<StatementSheet>>> GetStatementSheets()
         {
-            return await _context.StatementSheets.ToListAsync();
+            return Ok(await _uow.StatementSheets.AllAsync());
         }
 
         // GET: api/StatementSheets/5
         [HttpGet("{id}")]
         public async Task<ActionResult<StatementSheet>> GetStatementSheet(int id)
         {
-            var statementSheet = await _context.StatementSheets.FindAsync(id);
+            var statementSheet = await _uow.StatementSheets.FindAsync(id);
 
             if (statementSheet == null)
             {
@@ -52,24 +53,9 @@ namespace WebApp.ApiControllers
                 return BadRequest();
             }
 
-            _context.Entry(statementSheet).State = EntityState.Modified;
-
-            try
-            {
-                await _context.SaveChangesAsync();
-            }
-            catch (DbUpdateConcurrencyException)
-            {
-                if (!StatementSheetExists(id))
-                {
-                    return NotFound();
-                }
-                else
-                {
-                    throw;
-                }
-            }
-
+            _uow.StatementSheets.Update(statementSheet);
+            await _uow.SaveChangesAsync();
+            
             return NoContent();
         }
 
@@ -77,8 +63,8 @@ namespace WebApp.ApiControllers
         [HttpPost]
         public async Task<ActionResult<StatementSheet>> PostStatementSheet(StatementSheet statementSheet)
         {
-            _context.StatementSheets.Add(statementSheet);
-            await _context.SaveChangesAsync();
+            await _uow.StatementSheets.AddAsync(statementSheet);
+            await _uow.SaveChangesAsync();
 
             return CreatedAtAction("GetStatementSheet", new { id = statementSheet.Id }, statementSheet);
         }
@@ -87,21 +73,16 @@ namespace WebApp.ApiControllers
         [HttpDelete("{id}")]
         public async Task<ActionResult<StatementSheet>> DeleteStatementSheet(int id)
         {
-            var statementSheet = await _context.StatementSheets.FindAsync(id);
+            var statementSheet = await _uow.StatementSheets.FindAsync(id);
             if (statementSheet == null)
             {
                 return NotFound();
             }
 
-            _context.StatementSheets.Remove(statementSheet);
-            await _context.SaveChangesAsync();
+            _uow.StatementSheets.Remove(statementSheet);
+            await _uow.SaveChangesAsync();
 
             return statementSheet;
-        }
-
-        private bool StatementSheetExists(int id)
-        {
-            return _context.StatementSheets.Any(e => e.Id == id);
         }
     }
 }

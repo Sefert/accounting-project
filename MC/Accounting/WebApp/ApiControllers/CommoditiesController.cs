@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
+using Contracts.DAL.App;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -15,25 +16,25 @@ namespace WebApp.ApiControllers
     [ApiController]
     public class CommoditiesController : ControllerBase
     {
-        private readonly AppDbContext _context;
+        private readonly IAppUnitOfWork _uow;
 
-        public CommoditiesController(AppDbContext context)
+        public CommoditiesController(IAppUnitOfWork uow)
         {
-            _context = context;
+            _uow = uow;
         }
 
         // GET: api/Commodities
         [HttpGet]
         public async Task<ActionResult<IEnumerable<Commodity>>> GetCommodities()
         {
-            return await _context.Commodities.ToListAsync();
+            return  Ok(await _uow.Commodities.AllAsync());
         }
 
         // GET: api/Commodities/5
         [HttpGet("{id}")]
         public async Task<ActionResult<Commodity>> GetCommodity(int id)
         {
-            var commodity = await _context.Commodities.FindAsync(id);
+            var commodity = await _uow.Commodities.FindAsync(id);
 
             if (commodity == null)
             {
@@ -52,23 +53,9 @@ namespace WebApp.ApiControllers
                 return BadRequest();
             }
 
-            _context.Entry(commodity).State = EntityState.Modified;
-
-            try
-            {
-                await _context.SaveChangesAsync();
-            }
-            catch (DbUpdateConcurrencyException)
-            {
-                if (!CommodityExists(id))
-                {
-                    return NotFound();
-                }
-                else
-                {
-                    throw;
-                }
-            }
+            _uow.Commodities.Update(commodity);
+            //_context.Entry(commodity).State = EntityState.Modified;
+            await _uow.SaveChangesAsync();
 
             return NoContent();
         }
@@ -77,8 +64,8 @@ namespace WebApp.ApiControllers
         [HttpPost]
         public async Task<ActionResult<Commodity>> PostCommodity(Commodity commodity)
         {
-            _context.Commodities.Add(commodity);
-            await _context.SaveChangesAsync();
+            await _uow.Commodities.AddAsync(commodity);
+            await _uow.SaveChangesAsync();
 
             return CreatedAtAction("GetCommodity", new { id = commodity.Id }, commodity);
         }
@@ -87,21 +74,16 @@ namespace WebApp.ApiControllers
         [HttpDelete("{id}")]
         public async Task<ActionResult<Commodity>> DeleteCommodity(int id)
         {
-            var commodity = await _context.Commodities.FindAsync(id);
+            var commodity = await _uow.Commodities.FindAsync(id);
             if (commodity == null)
             {
                 return NotFound();
             }
 
-            _context.Commodities.Remove(commodity);
-            await _context.SaveChangesAsync();
+            _uow.Commodities.Remove(commodity);
+            await _uow.SaveChangesAsync();
 
             return commodity;
-        }
-
-        private bool CommodityExists(int id)
-        {
-            return _context.Commodities.Any(e => e.Id == id);
         }
     }
 }

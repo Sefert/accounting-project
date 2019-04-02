@@ -55,22 +55,7 @@ namespace WebApp.ApiControllers
 
             //_context.Entry(bank).State = EntityState.Modified;
             _uow.Banks.Update(bank);
-            
-            try
-            {
-                await _uow.SaveChangesAsync();
-            }
-            catch (DbUpdateConcurrencyException)
-            {
-                if (!BankExists(id))
-                {
-                    return NotFound();
-                }
-                else
-                {
-                    throw;
-                }
-            }
+            await _uow.SaveChangesAsync();
 
             return NoContent();
         }
@@ -99,11 +84,6 @@ namespace WebApp.ApiControllers
             await _uow.SaveChangesAsync();
 
             return bank;
-        }
-
-        private bool BankExists(int id)
-        {
-            return _uow.Banks.Equals(id);
         }
     }
 }

@@ -9,6 +9,6 @@ namespace Contracts
         Task<int> SaveChangesAsync();
         int SaveChanges();
         
-        //IBaseRepositoryAsync<TEntity> BaseRepository<TEntity>() where TEntity :  class, IBaseEntity, new();
+        IBaseRepositoryAsync<TEntity> BaseRepository<TEntity>() where TEntity :  class, IBaseEntity, new();
     }
 }

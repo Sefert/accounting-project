@@ -8,19 +8,18 @@ namespace Contracts.DAL.App
         IHoldingCompanyRepository HoldingCompanies { get; }
         IPersonRepository Persons { get; }
         ICompanyPersonRepository CompanyPersons { get; }
-        /*IInvoiceRepository Invoices { get; }
+        IInvoiceRepository Invoices { get; }
         IProjectRepository Projects { get; }
         IPersonsInvoiceRepository PersonsInvoices { get; }
-        IDepartmentRepository DepartmentRepositories { get; }
+        IDepartmentRepository Departments { get; }
         IInvoiceRowRepository InvoiceRows { get; }
         ISettingRepository Settings { get; }
         IWarehouseRepository Warehouses { get; }
         ICommodityRepository Commodities { get; }
         IFiscalYearRepository FiscalYears { get; }
-        IStatementSheetRepository StatementSheet { get; }
+        IStatementSheetRepository StatementSheets { get; }
         IStatementReportRepository StatementReports { get; }
         ITransactionRepository Transactions { get; }
         ICurrencyRepository Currencies { get; }
-        */
     }
 }

@@ -55,22 +55,7 @@ namespace WebApp.ApiControllers
 
             //_context.Entry(person).State = EntityState.Modified;
             _uow.Persons.Update(person);
-
-            try
-            {
-                await _uow.SaveChangesAsync();
-            }
-            catch (DbUpdateConcurrencyException)
-            {
-                if (!PersonExists(id))
-                {
-                    return NotFound();
-                }
-                else
-                {
-                    throw;
-                }
-            }
+            await _uow.SaveChangesAsync();
 
             return NoContent();
         }
@@ -99,11 +84,6 @@ namespace WebApp.ApiControllers
             await _uow.SaveChangesAsync();
 
             return person;
-        }
-
-        private bool PersonExists(int id)
-        {
-            return _uow.Persons.Equals(id);
         }
     }
 }

@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
+using Contracts.DAL.App;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -15,25 +16,25 @@ namespace WebApp.ApiControllers
     [ApiController]
     public class SettingsController : ControllerBase
     {
-        private readonly AppDbContext _context;
+        private readonly IAppUnitOfWork _uow;
 
-        public SettingsController(AppDbContext context)
+        public SettingsController(IAppUnitOfWork uow)
         {
-            _context = context;
+            _uow = uow;
         }
 
         // GET: api/Settings
         [HttpGet]
         public async Task<ActionResult<IEnumerable<Setting>>> GetSettings()
         {
-            return await _context.Settings.ToListAsync();
+            return Ok(await _uow.Settings.AllAsync());
         }
 
         // GET: api/Settings/5
         [HttpGet("{id}")]
         public async Task<ActionResult<Setting>> GetSetting(int id)
         {
-            var setting = await _context.Settings.FindAsync(id);
+            var setting = await _uow.Settings.FindAsync(id);
 
             if (setting == null)
             {
@@ -52,23 +53,8 @@ namespace WebApp.ApiControllers
                 return BadRequest();
             }
 
-            _context.Entry(setting).State = EntityState.Modified;
-
-            try
-            {
-                await _context.SaveChangesAsync();
-            }
-            catch (DbUpdateConcurrencyException)
-            {
-                if (!SettingExists(id))
-                {
-                    return NotFound();
-                }
-                else
-                {
-                    throw;
-                }
-            }
+            _uow.Settings.Update(setting);
+            await _uow.SaveChangesAsync();
 
             return NoContent();
         }
@@ -77,8 +63,8 @@ namespace WebApp.ApiControllers
         [HttpPost]
         public async Task<ActionResult<Setting>> PostSetting(Setting setting)
         {
-            _context.Settings.Add(setting);
-            await _context.SaveChangesAsync();
+            await _uow.Settings.AddAsync(setting);
+            await _uow.SaveChangesAsync();
 
             return CreatedAtAction("GetSetting", new { id = setting.Id }, setting);
         }
@@ -87,21 +73,16 @@ namespace WebApp.ApiControllers
         [HttpDelete("{id}")]
         public async Task<ActionResult<Setting>> DeleteSetting(int id)
         {
-            var setting = await _context.Settings.FindAsync(id);
+            var setting = await _uow.Settings.FindAsync(id);
             if (setting == null)
             {
                 return NotFound();
             }
 
-            _context.Settings.Remove(setting);
-            await _context.SaveChangesAsync();
+            _uow.Settings.Remove(setting);
+            await _uow.SaveChangesAsync();
 
             return setting;
-        }
-
-        private bool SettingExists(int id)
-        {
-            return _context.Settings.Any(e => e.Id == id);
         }
     }
 }
