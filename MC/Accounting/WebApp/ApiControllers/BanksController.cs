@@ -9,9 +9,11 @@ using Microsoft.EntityFrameworkCore;
 using DAL;
 using Domain;
 using DTO;
+using Microsoft.AspNetCore.Authorization;
 
 namespace WebApp.ApiControllers
 {
+    [Authorize]
     [Route("api/[controller]")]
     [ApiController]
     public class BanksController : ControllerBase

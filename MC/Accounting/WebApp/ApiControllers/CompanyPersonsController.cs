@@ -9,9 +9,11 @@ using Microsoft.EntityFrameworkCore;
 using DAL;
 using DAL.App.EF;
 using Domain;
+using Microsoft.AspNetCore.Authorization;
 
 namespace WebApp.ApiControllers
 {
+    [Authorize]
     [Route("api/[controller]")]
     [ApiController]
     public class CompanyPersonsController : ControllerBase
@@ -63,7 +65,7 @@ namespace WebApp.ApiControllers
         [HttpPost]
         public async Task<ActionResult<CompanyPerson>> PostCompanyPerson(CompanyPerson companyPerson)
         {
-            _uow.CompanyPersons.AddAsync(companyPerson);
+            await _uow.CompanyPersons.AddAsync(companyPerson);
             await _uow.SaveChangesAsync();
 
             return CreatedAtAction("GetCompanyPerson", new { id = companyPerson.Id }, companyPerson);
