@@ -1,9 +1,7 @@
 export interface IBank {
+  "id":number
   "name": string,
   "account": string,
   "iban": string,
-  "swiftBic":string,
-  "holdingCompanyId":number,
-  "holdingCompany":number,
-  "id":number
+  "swiftBic":string
 }

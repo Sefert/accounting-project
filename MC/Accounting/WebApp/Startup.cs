@@ -77,9 +77,9 @@ namespace WebApp
 
             });
 
-            services.AddCors(opstions =>
+            services.AddCors(options =>
             {
-                opstions.AddPolicy("CorsAllowAll", builder =>
+                options.AddPolicy("CorsAllowAll", builder =>
                 {
                     builder.AllowAnyHeader();
                     builder.AllowAnyMethod();

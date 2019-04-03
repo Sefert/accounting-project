@@ -1,3 +1,37 @@
 <template>
-  create
+  <h1>Create</h1>
+
+  <h4>Bank</h4>
+  <hr />
+  <div class="row">
+    <div class="col-md-4">
+      <!-- submit aurelia binding -->
+      <form method="post" submit.delegate ="submit()">
+
+        <div class="form-group">
+          <label class="control-label" for="Name">Name</label>
+          <input class="form-control" type="text" id="Name" name="Name" value.bind="bank.name" />
+        </div>
+        <div class="form-group">
+          <label class="control-label" for="Account">Account</label>
+          <input class="form-control" type="text" id="Account" name="Account" value.bind="bank.account" />
+        </div>
+        <div class="form-group">
+          <label class="control-label" for="Iban">Iban</label>
+          <input class="form-control" type="text" id="Iban" name="Iban" value.bind="bank.iban" />
+        </div>
+        <div class="form-group">
+          <label class="control-label" for="SwiftBic">SwiftBic</label>
+          <input class="form-control" type="text" id="SwiftBic" name="SwiftBic" value.bind="bank.swiftBic" />
+        </div>
+        <div class="form-group">
+          <input type="submit" value="Create" class="btn btn-primary" />
+        </div></form>
+    </div>
+  </div>
+
+  <div>
+    <a route-href="route: banksIndex">Back to List</a>
+  </div>
+
 </template>

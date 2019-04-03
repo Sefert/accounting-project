@@ -15,16 +15,15 @@ export class MainRouter {
   configureRouter(config: RouterConfiguration, router: Router): void {
     log.debug('configureRouter');
     this.router = router;
-    config.title = 'Aurelia';
+    config.title = 'Accounting - Aurelia';
     config.map([
-      {route: ['', 'home'], name: 'home', moduleId: PLATFORM.moduleName('home'), 
-        nav: true, title: 'Home'},
-      {route: ['banks', 'banks/index'], name: 'banks' + 'Index',
-        moduleId: PLATFORM.moduleName('banks/index'),
-        nav: true, title: 'Banks'},
-      {route: 'banks/create', name: 'banks' + 'Create',
-        moduleId: PLATFORM.moduleName('banks/create'),
-        nav: false, title: 'Banks'}
+      {route: ['', 'home'], name: 'home', moduleId: PLATFORM.moduleName('home'), nav: true, title: 'Home'},
+      
+      {route: ['banks', 'banks/index'], name: 'banks' + 'Index', moduleId: PLATFORM.moduleName('Banks/Index'), nav: true, title: 'Banks'},
+      {route: 'banks/create', name: 'banks' + 'Create', moduleId: PLATFORM.moduleName('Banks/Create'), nav: false, title: 'Banks'},
+      {route: 'banks/edit/:id', name: 'banks' + 'Edit', moduleId: PLATFORM.moduleName('Banks/Edit'), nav: false, title: 'Banks'},
+      {route: 'banks/delete/:id', name: 'banks' + 'Delete', moduleId: PLATFORM.moduleName('Banks/Delete'), nav: false, title: 'Banks'},
+      {route: 'banks/details/:id', name: 'banks' + 'Details', moduleId: PLATFORM.moduleName('Banks/Details'), nav: false, title: 'Banks'}
     ]);
   }
 }

@@ -14,31 +14,41 @@ namespace WebApp.ApiControllers.Identity
     public class AccountController : ControllerBase
     {
         private readonly SignInManager<AppUser> _signInManager;
+        private readonly UserManager<AppUser> _userManager;
         private readonly IConfiguration _configuration;
 
-        public AccountController(SignInManager<AppUser> signInManager, IConfiguration configuration)
+        public AccountController(SignInManager<AppUser> signInManager, IConfiguration configuration, UserManager<AppUser> userManager)
         {
             _signInManager = signInManager;
             _configuration = configuration;
+            _userManager = userManager;
         }
 
         [HttpPost]
         public async Task<ActionResult<string>> Login([FromBody]LoginDTO model)
         {
-            //isPersistent - is cookie made and user logged in, REST has no cookies
+            var appUser = await _userManager.FindByEmailAsync(model.Email);
+            if (appUser == null)
+            {
+                return StatusCode(403);
+            }
+            //isPersistent - cookie is made when user logged in, REST has no cookies
             var result = await _signInManager
                 .PasswordSignInAsync(model.Email, model.Password, false, false);
+            
             if (result.Succeeded)
             {
+                var claimsPrincipal = await _signInManager.CreateUserPrincipalAsync(appUser);
+                
                 var  jwt = JwtHelper.GenerateJwt(
-                    User.Claims,
+                    claimsPrincipal.Claims,
                     _configuration["JWT:Key"],
                     _configuration["JWT:Issuer"],
                     int.Parse(_configuration["JWT:ExpireDays"]));
-                return Ok(jwt);
+                return Ok(new {token = jwt});
             }
 
-            return Forbid();
+            return StatusCode(403);
         }
         
         [HttpPost]

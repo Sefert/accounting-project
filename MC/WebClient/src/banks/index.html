@@ -29,24 +29,12 @@
     
     <tr repeat.for="bank of banks">
       <td>
-        ${bank.name}
+        ${bank.bankValue}
       </td>
       <td>
-        ${bank.account}
-      </td>
-      <td>
-        ${bank.iban}
-      </td>
-      <td>
-        ${bank.swiftBic}
-      </td>
-      <td>
-        ${bank.holdingCompany}
-      </td>
-      <td>
-        <a href="/BankInfos/Edit/1">Edit</a> |
-        <a href="/BankInfos/Details/1">Details</a> |
-        <a href="/BankInfos/Delete/1">Delete</a>
+        <a route-href="route: banksEdit; params.bind: {id: bank.id}">Edit</a> |
+        <a route-href="route: banksDetails; params.bind: {id: bank.id}">Details</a> |
+        <a route-href="route: banksDelete; params.bind: {id: bank.id}">Delete</a>
       </td>
     </tr>
     
