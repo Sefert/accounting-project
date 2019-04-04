@@ -17,8 +17,8 @@ export class Create {
   
   //====== View Methods ======
   submit(): void{
-    log.debug('bank', this.bank)
-    this.bankService.create(this.bank).then(
+    log.debug('bank', this.bank);
+    this.bankService.post(this.bank).then(
       response =>{
         if (response.status == 201) {
           this.router.navigateToRoute('banksIndex');
