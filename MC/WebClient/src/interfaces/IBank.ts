@@ -1,7 +1,8 @@
-export interface IBank {
-  "id":number
+import {IBaseEntity} from "./IBaseEntity";
+
+export interface IBank extends IBaseEntity{
   "name": string,
   "account": string,
-  "iban": string,
-  "swiftBic":string
+  "iban": string | null,
+  "swiftBic":string | null
 }

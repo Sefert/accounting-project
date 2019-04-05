@@ -3,16 +3,15 @@ import {RouterConfiguration, Router} from 'aurelia-router';
 import {BankService} from "../services/bank-service";
 import {IBank} from "../interfaces/IBank";
 import {json} from "aurelia-fetch-client";
+import {IdentityService} from "../services/identity-service";
+import {AppConfig} from "../app-config";
 
 export var log = LogManager.getLogger('app.identity.register');
 
 @autoinject
 export class Register {
-
-  private banks: IBank[] = [];
-  //private banks: {id: number, name: string}[] = [];
   
-  constructor(private bankService: BankService){
+  constructor(private identityService: IdentityService,private appConfig: AppConfig, private router: Router){
     log.debug('constructor');
   }
   

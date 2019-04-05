@@ -38,15 +38,8 @@ export class Create {
   }
 
   attached(){
-    log.debug('attached');
-    this.bankService.fetchAll().then(
-      jsonData => {
-        //this.bank = jsonData;
-      }
-    );
 
   }
-
   detached(){
     log.debug('detached');
   }

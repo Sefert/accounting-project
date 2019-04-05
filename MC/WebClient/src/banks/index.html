@@ -22,14 +22,22 @@
       <th>
         HoldingCompany
       </th>
-      <th></th>
     </tr>
     </thead>
-    <tbody>
     
+    <tbody>
     <tr repeat.for="bank of banks">
       <td>
-        ${bank.bankValue}
+        ${bank.name}
+      </td>
+      <td>
+        ${bank.account}
+      </td>
+      <td>
+        ${bank.iban}
+      </td>
+      <td>
+        ${bank.swiftBic}
       </td>
       <td>
         <a route-href="route: banksEdit; params.bind: {id: bank.id}">Edit</a> |
@@ -37,7 +45,6 @@
         <a route-href="route: banksDelete; params.bind: {id: bank.id}">Delete</a>
       </td>
     </tr>
-    
     </tbody>
   </table>
 

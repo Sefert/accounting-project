@@ -33,6 +33,7 @@ export class BaseService<TEntity extends IBaseEntity> {
       {
         cache: 'no-store',
         headers: {
+          //problem adding as well when its NULL
           Authorization: 'Bearer ' + this.serviceAppConfig.jwt,
         }
       })

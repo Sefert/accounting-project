@@ -9,13 +9,14 @@ using Microsoft.EntityFrameworkCore;
 using DAL;
 using Domain;
 using DTO;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Authorization;
 
 namespace WebApp.ApiControllers
 {
-    [Authorize]
     [Route("api/[controller]")]
     [ApiController]
+    [Authorize(AuthenticationSchemes = JwtBearerDefaults.AuthenticationScheme)]
     public class BanksController : ControllerBase
     {
         private readonly IAppUnitOfWork _uow;
