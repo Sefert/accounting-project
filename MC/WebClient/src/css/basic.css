@@ -1,10 +1,6 @@
 /* BASIC from https://bootsnipp.com/snippets/dldxB*/
 
 
-html {
-  background-color: #56baed;
-}
-
 body {
   font-family: "Poppins", sans-serif;
   height: 100vh;
@@ -262,11 +258,6 @@ input[type=text]:placeholder {
 }
 
 /* Marko Linde additions */
-
-footer {
-  position: absolute;
-  bottom: 0; 
-}
 
 .wrapper {
   position: relative;

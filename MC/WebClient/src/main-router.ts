@@ -19,9 +19,10 @@ export class MainRouter {
     this.router = router;
     config.title = 'Accounting - Aurelia';
     config.map([
-      {route: ['', 'home'], name: 'home', moduleId: PLATFORM.moduleName('home'), nav: true, title: 'Home'},
-
-      {route: 'identity/login', name: 'identity' + 'Login', moduleId: PLATFORM.moduleName('identity/login'), nav: false, title: 'Login'},
+      {route: ['','home', 'index'], name: 'identity' + 'Login', moduleId: PLATFORM.moduleName('identity/login'), nav: false, title: 'Login'},
+      
+      //{route: 'home', name: 'home', moduleId: PLATFORM.moduleName('home'), nav: true, title: 'Home'},
+      
       {route: ['admin', 'identity/register'], name: 'identity' + 'Register', moduleId: PLATFORM.moduleName('identity/register'), nav: false, title: 'Register'},
       {route: 'identity/logout', name: 'identity' + 'Logout', moduleId: PLATFORM.moduleName('identity/logout'), nav: false, title: 'Logout'},
       
@@ -32,5 +33,7 @@ export class MainRouter {
       {route: 'banks/details/:id', name: 'banks' + 'Details', moduleId: PLATFORM.moduleName('Banks/Details'), nav: false, title: 'Banks'}
     ]);
   }
+  
+  
 }
   

@@ -47,7 +47,7 @@ export class Logout {
   activate(params: any, routerConfig: RouteConfig, navigationInstruction: NavigationInstruction) {
     log.debug('activate');
     this.appConfig.jwt = null;
-    this.router.navigateToRoute('home')
+    this.router.navigateToRoute('')
   }
 
   canDeactivate() {

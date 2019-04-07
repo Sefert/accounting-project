@@ -4,7 +4,6 @@ import {BankService} from "../services/bank-service";
 import {IBank} from "../interfaces/IBank";
 import {json} from "aurelia-fetch-client";
 import {IdentityService} from "../services/identity-service";
-import {IIdentity} from "../interfaces/IIdentity";
 import {AppConfig} from "../app-config";
 
 export var log = LogManager.getLogger('app.identity.login');
@@ -15,8 +14,6 @@ export class Login {
   //TODO: Remove email and password
   private email: string = "m@m.com";
   private password: string = "Password";
-
-  private identity: IIdentity;
   
   constructor(private identityService: IdentityService,private appConfig: AppConfig, private router: Router)
   {

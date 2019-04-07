@@ -1,11 +1,67 @@
 <template>
   <require from="bootstrap/dist/css/bootstrap.min.css"></require>
-  <!--<link href="//maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css" rel="stylesheet" id="bootstrap-css">-->
+  <!--<link href="//maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css" rel="stylesheet" id="bootstrap-css">
   <script src="//maxcdn.bootstrapcdn.com/bootstrap/4.0.0/js/bootstrap.min.js"></script>
-  <script src="//cdnjs.cloudflare.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+  <script src="//cdnjs.cloudflare.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>-->
   <require from="./css/basic.css"></require>
+  <require from="./css/arashi.css"></require>
+  
   <header if.bind="appConfig.jwt != null">
-    <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
+    
+    <div class="container-fluid">
+      <div class="row">
+        <div class="col-md-3 col-sm-4 sidebar3">
+
+          <div class="logo">
+            <img src="" class="img-responsive" alt="Logo">
+          </div>
+          <div class="name">
+            <p>Arshi S</p>
+            <p>12 Contributions</p>
+          </div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-md-3 col-sm-4 sidebar3">
+          <div class="left-navigation">
+            <ul>
+              <li><i class="fa fa-book" aria-hidden="true"></i>Books</li>
+              <li><i class="fa fa-bookmark-o" aria-hidden="true"></i>Active Books <span class="activebooks pull-right">3</span></li>
+              <li><i class="fa fa-trophy" aria-hidden="true"></i>Recommendations</li>
+              <li><i class="fa fa-users" aria-hidden="true"></i>People</li>
+              <li class="list">
+                <div class="dropdown">
+                  <i class="fa fa-list" aria-hidden="true"></i>My Wishlist <i class="fa fa-plus pull-right" aria-hidden="true"></i>
+                </div>
+                <ul class="submenu hide">
+                  <li>The Sealed Nectar</li>
+                  <li>Pride and Prejudice</li>
+                  <li>HTML5 for Web Designers</li>
+                  <li>The 100, Michael H Heart</li>
+                </ul>
+              </li>
+            </ul>
+            <ul class="category">
+              <li><i class="fa fa-circle-thin" aria-hidden="true"></i>Family Reading</li>
+              <li><i class="fa fa-circle-thin" aria-hidden="true"></i>Education</li>
+              <li><i class="fa fa-circle-thin" aria-hidden="true"></i>Business</li>
+            </ul>
+            <ul>
+              <li><i class="fa fa-cog" aria-hidden="true"></i>Settings</li>
+              <li><a class="fa fa-power-off" aria-hidden="true" route-href="route: identityLogout">Logout</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="col-md-8 main-content">
+          <!--<p>Refer comment section below, to understand how the dropdown menu works using a one-line Jquery</p>-->
+          <P>Inspired by Gleb Kuznetsov's <a href="https://dribbble.com/shots/2364939-Book-iOS-App-Navigation" target="_blank"><i>dribbble</i></a></p>
+        </div>
+
+      </div>
+    </div>
+
+
+    <!--<nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
       <div class="container">
         <a class="navbar-brand" href="/">WebApp</a>
         <button class="navbar-toggler" type="button" data-toggle="collapse" data-target=".navbar-collapse" aria-controls="navbarSupportedContent"
@@ -29,7 +85,8 @@
             <li class="nav-item" repeat.for="nav of router.navigation">
               <a class="nav-link text-dark" href.bind="nav.href">${nav.title}</a>
             </li>
-            <!--
+
+
             <li class="nav-item">
               <a class="nav-link text-dark" href="/Persons">People</a>
             </li>
@@ -78,16 +135,18 @@
             <li class="nav-item">
               <a class="nav-link text-dark" href="/Warehouses">Warehouse</a>
             </li>
-            -->
+            
+            
+            
           </ul>
         </div>
       </div>
-    </nav>
+    </nav>-->
   </header>
+  
+  
   <div class="container">
-
-
-
+    
     <main role="main" class="pb-3">
 
       <!-- views here -->
