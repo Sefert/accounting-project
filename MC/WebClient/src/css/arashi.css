@@ -6,16 +6,16 @@
 body{
   background: #f4f5f9;
   /* For browsers that do not support gradients */
-  background: -webkit-linear-gradient(left top, #c2c3ef, #eaebf7, #fcfcfc,#ffffff,#ffffff);
+  background: -webkit-linear-gradient(left top, #77c2ff, #bae0ff, #fcfcfc, #ffffff, #ffffff);
   /* For Safari 5.1 to 6.0 */
-  background: -o-linear-gradient(bottom right, #c2c3ef, #eaebf7, #fcfcfc,#ffffff,#ffffff);
+  background: -o-linear-gradient(bottom right, #77c2ff, #bae0ff, #fcfcfc, #ffffff, #ffffff);
   /* For Opera 11.1 to 12.0 */
-  background: -moz-linear-gradient(bottom right, #c2c3ef, #eaebf7, #fcfcfc,#ffffff,#ffffff);
+  background: -moz-linear-gradient(bottom right, #77c2ff, #bae0ff, #fcfcfc, #ffffff, #ffffff);
   /* For Firefox 3.6 to 15 */
-  background: linear-gradient( to bottom right, #c2c3ef, #eaebf7, #fcfcfc,#ffffff,#ffffff);
+  background: linear-gradient(to bottom right, #77c2ff, #bae0ff, #fcfcfc, #ffffff, #ffffff);
   /* Standard syntax */
-  height:100vh;
-  color: #262626;
+  /*height:100vh;*/
+  /*color: #262626;*/
 }
 .sidebar3 {
   padding-top:10px;
@@ -96,7 +96,7 @@ i.fa.fa-circle-thin {
   color:#00ff74;
 }
 li:hover {
-  background-color: #c7c8e5;
+  background-color: #68ccff;
   cursor:pointer;
 }
 .main-content {
@@ -111,7 +111,7 @@ a:hover {
   text-decoration: none;
 }
 
-a {
+.menuLink {
   /* This flexbox code stretches the link's clickable 
    * area to fit its parent block. */
   display:        flex;
