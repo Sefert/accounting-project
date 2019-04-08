@@ -1,8 +1,5 @@
 <template>
   <require from="bootstrap/dist/css/bootstrap.min.css"></require>
-  <!--<link href="//maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css" rel="stylesheet" id="bootstrap-css">
-  <script src="//maxcdn.bootstrapcdn.com/bootstrap/4.0.0/js/bootstrap.min.js"></script>
-  <script src="//cdnjs.cloudflare.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>-->
   <require from="./css/basic.css"></require>
   <require from="./css/arashi.css"></require>
   
@@ -11,7 +8,7 @@
     <div class="container-fluid">
       
       <div class="row">
-        <div class="col-md-3 col-sm-4 sidebar3">
+        <div class="col-md-2 col-sm-4 sidebar3">
           <div class="logo">
             <img src="https://accountingyourpoints.boardingarea.com/wp-content/uploads/2016/10/Accounting-Your-Points-Favicon.png" class="img-responsive" alt="Logo">
           </div>
@@ -24,27 +21,25 @@
       </div>
       
       <div class="row">
-        <div class="col-md-3 col-sm-4 sidebar3">
+        <div class="col-md-2 col-sm-4 sidebar3 p-2">
           <div class="left-navigation">
             <ul>
               <li><a class="fa fa-power-off menuLink" aria-hidden="true" route-href="route: identityLogout">Invoices</a></li>
               <li><a class="fa fa-power-off menuLink" aria-hidden="true" route-href="route: identityLogout">Active Invoices</a><span class="activebooks pull-right">3</span></li>
               <li><a class="fa fa-power-off menuLink" aria-hidden="true" route-href="route: identityLogout">Warehouse</a></li>
               <li><a class="fa fa-power-off menuLink" aria-hidden="true" route-href="route: identityLogout">Balance</a></li>
-              <li class="list">
+              <!--<li class="list">
                 <div class="dropdown">
                   <a class="fa fa-list" aria-hidden="true" >Incase needed</a><i class="fa fa-plus pull-right" aria-hidden="true"></i>
                 </div>
                 <ul class="submenu hide">
                   <li><a>Smt</a></li>
                 </ul>
-              </li>
+              </li>-->
             </ul>
             
-            <ul class="category">
-              <li><a class="fa fa-circle-thin menuLink" aria-hidden="true" route-href="route: identityLogout">Bank</a></li>
-              <li><a class="fa fa-circle-thin menuLink" aria-hidden="true" route-href="route: identityLogout">Bank</a></li>
-              <li><a class="fa fa-circle-thin menuLink" aria-hidden="true" route-href="route: identityLogout">Bank</a></li>
+            <ul class="category" repeat.for="nav of router.navigation">
+              <li><a class="fa fa-circle-thin menuLink" aria-hidden="true" href.bind="nav.href">${nav.title}</a></li>
             </ul>
             
             <ul>
@@ -57,97 +52,23 @@
         <div class="col-md-8 main-content">
           <!--<p>Refer comment section below, to understand how the dropdown menu works using a one-line Jquery</p>-->
           <p>Accounting project by Marko Linde</p>
+          <div class="float-md-right w-auto">
+            <main role="main" class="pb-2 w-auto">
+  
+              <!-- views here -->
+              <router-view></router-view>
+  
+            </main>
+          </div>
         </div>
 
       </div>
     </div>
-
-
-    <!--<nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
-      <div class="container">
-        <a class="navbar-brand" href="/">WebApp</a>
-        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target=".navbar-collapse" aria-controls="navbarSupportedContent"
-                aria-expanded="false" aria-label="Toggle navigation">
-          <span class="navbar-toggler-icon"></span>
-        </button>
-        <div class="navbar-collapse collapse d-sm-inline-flex flex-sm-row-reverse">
-          <ul class="navbar-nav">
-            <li class="nav-item" if.bind="appConfig.jwt == null">
-              <a class="nav-link text-dark" route-href="route: identityRegister">Register</a>
-            </li>
-            <li class="nav-item" if.bind="appConfig.jwt == null">
-              <a class="nav-link text-dark" route-href="route: identityLogin">Login</a>
-            </li>
-            <li class="nav-item" if.bind="appConfig.jwt != null">
-              <a class="nav-link text-dark" route-href="route: identityLogout">Logout</a>
-            </li>
-          </ul>
-
-          <ul class="navbar-nav flex-grow-1">
-            <li class="nav-item" repeat.for="nav of router.navigation">
-              <a class="nav-link text-dark" href.bind="nav.href">${nav.title}</a>
-            </li>
-
-
-            <li class="nav-item">
-              <a class="nav-link text-dark" href="/Persons">People</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link text-dark" href="/BankInfos">Bank</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link text-dark" href="/Commodities">Commodity</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link text-dark" href="/CompanyPersons">CP</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link text-dark" href="/Departments">Department</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link text-dark" href="/FiscalYears">FC</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link text-dark" href="/HoldingCompanies">Company</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link text-dark" href="/InvoiceRows">InvoiceRow</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link text-dark" href="/Ivoices">Invoice</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link text-dark" href="/PersonsInvoices">PI</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link text-dark" href="/Projects">Project</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link text-dark" href="/Settings">Setting</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link text-dark" href="/StatementReports">Report</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link text-dark" href="/StatementSheets">ReportSheet</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link text-dark" href="/Transactions">Transaction</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link text-dark" href="/Warehouses">Warehouse</a>
-            </li>
-            
-            
-            
-          </ul>
-        </div>
-      </div>
-    </nav>-->
+    
   </header>
   
   
-  <div class="container">
+  <div class="container" if.bind="appConfig.jwt == null">
     
     <main role="main" class="pb-3">
 
@@ -157,13 +78,10 @@
     </main>
   </div>
 
-  <footer class="border-top footer text-muted">
-    <div class="container">
+  <footer class="border-top footer text-muted ml-footer">
+    <div class="container ml-footer">
       &copy; 2019 - WebApp
     </div>
   </footer>
-
-
-
   
 </template>

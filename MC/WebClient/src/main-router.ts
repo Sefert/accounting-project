@@ -18,11 +18,13 @@ export class MainRouter {
     log.debug('configureRouter');
     this.router = router;
     config.title = 'Accounting - Aurelia';
+    if (this.appConfig == null){
+      this.router.navigateToRoute('home');
+    }
     config.map([
       {route: ['','home', 'index'], name: 'identity' + 'Login', moduleId: PLATFORM.moduleName('identity/login'), nav: false, title: 'Login'},
       
       //{route: 'home', name: 'home', moduleId: PLATFORM.moduleName('home'), nav: true, title: 'Home'},
-      
       {route: ['admin', 'identity/register'], name: 'identity' + 'Register', moduleId: PLATFORM.moduleName('identity/register'), nav: false, title: 'Register'},
       {route: 'identity/logout', name: 'identity' + 'Logout', moduleId: PLATFORM.moduleName('identity/logout'), nav: false, title: 'Logout'},
       

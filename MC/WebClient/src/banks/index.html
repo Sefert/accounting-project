@@ -1,51 +1,54 @@
 <template>
-  <h1>Index</h1>
-
-  <p>
-    <a route-href="route: banksCreate">Create New</a>
-  </p>
-  <table class="table">
-    <thead>
-    <tr>
-      <th>
-        Name
-      </th>
-      <th>
-        Account
-      </th>
-      <th>
-        Iban
-      </th>
-      <th>
-        SwiftBic
-      </th>
-      <th>
-        HoldingCompany
-      </th>
-    </tr>
-    </thead>
+  
+    <div class="float-left p-2" if.bind="appConfig.jwt != null">
+      <p class="float-left txt">Index</p>
+      <p class="float-md-right txt">
+        <a route-href="route: banksCreate">Create New</a>
+      </p>
     
-    <tbody>
-    <tr repeat.for="bank of banks">
-      <td>
-        ${bank.name}
-      </td>
-      <td>
-        ${bank.account}
-      </td>
-      <td>
-        ${bank.iban}
-      </td>
-      <td>
-        ${bank.swiftBic}
-      </td>
-      <td>
-        <a route-href="route: banksEdit; params.bind: {id: bank.id}">Edit</a> |
-        <a route-href="route: banksDetails; params.bind: {id: bank.id}">Details</a> |
-        <a route-href="route: banksDelete; params.bind: {id: bank.id}">Delete</a>
-      </td>
-    </tr>
-    </tbody>
-  </table>
+    <table class="table txt">
+      <thead>
+      <tr>
+        <th>
+          Name
+        </th>
+        <th>
+          Account
+        </th>
+        <th>
+          Iban
+        </th>
+        <th>
+          SwiftBic
+        </th>
+        <th>
+          HoldingCompany
+        </th>
+      </tr>
+      </thead>
+      
+      <tbody>
+      <tr class="txt" repeat.for="bank of banks">
+        <td>
+          ${bank.name}
+        </td>
+        <td>
+          ${bank.account}
+        </td>
+        <td>
+          ${bank.iban}
+        </td>
+        <td>
+          ${bank.swiftBic}
+        </td>
+        <td>
+          <a route-href="route: banksEdit; params.bind: {id: bank.id}">Edit</a> |
+          <a route-href="route: banksDetails; params.bind: {id: bank.id}">Details</a> |
+          <a route-href="route: banksDelete; params.bind: {id: bank.id}">Delete</a>
+        </td>
+      </tr>
+      </tbody>
+    </table>
+    </div>
 
 </template>

@@ -54,7 +54,9 @@ li {
   border-bottom:1px solid #848FD8;
 }
 
-ul{padding-left:0px;}
+ul{
+  padding-left:0px;
+}
 .activebooks {
   border:1px solid #848FD8;
   padding:0px 10px;
@@ -117,10 +119,13 @@ a:hover {
   display:        flex;
   flex-grow:      1;
   flex-shrink:    1;
-  color:#111444;
+  color:#1f2051;
   /*justify-content: center;*/
 }
 
 .row{
   horiz-align: center;
+}
+.txt {
+  color: #1f2051;
 }
