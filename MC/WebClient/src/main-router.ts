@@ -33,7 +33,10 @@ export class MainRouter {
       {route: 'banks/details/:id', name: 'banks' + 'Details', moduleId: PLATFORM.moduleName('Banks/Details'), nav: false, title: 'Banks'}
     ]);
   }
-  
+
+  dropDown(){
+    $(this).siblings(".submenu").toggleClass('hide');
+  }
   
 }
   

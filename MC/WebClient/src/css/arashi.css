@@ -6,59 +6,56 @@
 body{
   background: #f4f5f9;
   /* For browsers that do not support gradients */
-  background: -webkit-linear-gradient(left top, #e6e9ed, #f2f3f4, #fcfcfc,#ffffff,#ffffff);
+  background: -webkit-linear-gradient(left top, #c2c3ef, #eaebf7, #fcfcfc,#ffffff,#ffffff);
   /* For Safari 5.1 to 6.0 */
-  background: -o-linear-gradient(bottom right, #e6e9ed, #f2f3f4, #fcfcfc,#ffffff,#ffffff);
+  background: -o-linear-gradient(bottom right, #c2c3ef, #eaebf7, #fcfcfc,#ffffff,#ffffff);
   /* For Opera 11.1 to 12.0 */
-  background: -moz-linear-gradient(bottom right, #e6e9ed, #f2f3f4, #fcfcfc,#ffffff,#ffffff);
+  background: -moz-linear-gradient(bottom right, #c2c3ef, #eaebf7, #fcfcfc,#ffffff,#ffffff);
   /* For Firefox 3.6 to 15 */
-  background: linear-gradient( to bottom right, #e6e9ed, #f2f3f4, #fcfcfc,#ffffff,#ffffff);
+  background: linear-gradient( to bottom right, #c2c3ef, #eaebf7, #fcfcfc,#ffffff,#ffffff);
   /* Standard syntax */
   height:100vh;
   color: #262626;
 }
-.sidebar3
-{padding-top:30px;
+.sidebar3 {
+  padding-top:10px;
   padding-left:5px;
   padding-right:0px;}
-.logo
-{
+.logo {
   float:left;
 }
-.logo > img
-{
-  box-shadow:0 0 0 1px #848FD8, 0 0 0 5px #1E1E45, 0 0 0 6px #848FD8,  -2px -2px 0 6px #00bcd4;
+.logo > img {
+  box-shadow:0 0 0 1px #848FD8, 0 0 0 5px #ffffff, 0 0 0 6px #848FD8,  -2px -2px 0 6px #00bcd4;
   border:1px;
   border-radius:100%;
   padding:5px;
-
+  max-width:20%;
+  object-fit: contain;
 }
-.name
-{ float:right;
+.name {
+  float:right;
   clear:right;
   padding:5px;
-  height: 74px;
+  height: 5px;
   vertical-align: middle;
-  padding-top:20px;
+  padding-top: 1px;
   text-align:right;
 }
-.name > p
-{
+.name > p {
   margin-bottom: 0px;
 }
 i {
   display: inline-block;
   margin-right: 1em;
 }
-li
-{
+li {
   list-style-type: none;
   padding:5px;
   border-bottom:1px solid #848FD8;
 }
+
 ul{padding-left:0px;}
-.activebooks
-{
+.activebooks {
   border:1px solid #848FD8;
   padding:0px 10px;
   margin-top:-2px;
@@ -66,50 +63,64 @@ ul{padding-left:0px;}
   border-bottom-left-radius: 10px;
   border-top-right-radius: 10px;
   border-bottom-right-radius: 10px;
-
 }
-.dropdown .fa-plus
-{ border:1px solid #848FD8;
+
+.dropdown .fa-plus {
+  border:1px solid #848FD8;
   padding:4px;
   margin-top:-2px;
   margin-right:0px;
 }
 
-.list
-{
+.list {
   padding-left:20px;
 }
-.dropdown
-{
+.dropdown {
   margin-left:-15px;
 }
-.submenu > li
-{ display:list-item;
+.submenu > li {
+  display:list-item;
   list-style-type: square;
-
 }
-.submenu{
+.submenu {
   padding-left:12px;
 }
-.submenu > li:hover
-{
+.submenu > li:hover {
   color:blue;
 }
-.category::before, .category::after, .submenu::after
-{
+.category::before, .category::after, .submenu::after {
   content:" ";
   white-space:pre;
 }
-i.fa.fa-circle-thin
-{
+i.fa.fa-circle-thin {
   color:#00ff74;
 }
-li:hover{
-  background-color:rgba(255, 255, 255, 0.25);
+li:hover {
+  background-color: #c7c8e5;
   cursor:pointer;
 }
-.main-content
-{ text-align: right;
+.main-content {
+  text-align: right;
 }
-.main-content > p > a
-{color: white;}
+.main-content > p > a {
+  color: white;
+}
+/* Marko Linde additions*/
+a:hover {
+  display: block;
+  text-decoration: none;
+}
+
+a {
+  /* This flexbox code stretches the link's clickable 
+   * area to fit its parent block. */
+  display:        flex;
+  flex-grow:      1;
+  flex-shrink:    1;
+  color:#111444;
+  /*justify-content: center;*/
+}
+
+.row{
+  horiz-align: center;
+}
