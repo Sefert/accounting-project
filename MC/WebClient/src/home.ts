@@ -9,10 +9,6 @@ export var log = LogManager.getLogger('app.Home');
 @autoinject
 export class Home {
 
-  //TODO: Remove email and password
-  private email: string = "m@m.com";
-  private password: string = "Password";
-
   constructor(private identityService: IdentityService,private appConfig: AppConfig, private router: Router)
   {
     log.debug('constructor');
@@ -53,19 +49,5 @@ export class Home {
 
   deactivate() {
     log.debug('deactivate');
-  }
-
-  // ============ View Methods ===========
-  submit(): void{
-    log.debug("submit", this.email, this.password);
-    this.identityService.login(this.email, this.password)
-      .then(jwtDTO => {
-        if (jwtDTO.token !== undefined){
-          log.debug("submit token", jwtDTO.token);
-          this.appConfig.jwt = jwtDTO.token;
-          this.router.navigateToRoute('home');
-        }
-      });
-
   }
 }

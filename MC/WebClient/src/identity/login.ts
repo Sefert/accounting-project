@@ -47,6 +47,7 @@ export class Login {
 
   activate(params: any, routerConfig: RouteConfig, navigationInstruction: NavigationInstruction) {
     log.debug('activate');
+    //this.router.refreshNavigation();
   }
 
   canDeactivate() {

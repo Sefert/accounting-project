@@ -1,5 +1,5 @@
 import {LogManager, autoinject, PLATFORM} from "aurelia-framework";
-import {RouterConfiguration, Router} from 'aurelia-router';
+import {activationStrategy, RouterConfiguration, Router} from 'aurelia-router';
 import {AppConfig} from "./app-config";
 
 export var log = LogManager.getLogger('app.MainRouter');
@@ -22,9 +22,10 @@ export class MainRouter {
       this.router.navigateToRoute('home');
     }
     config.map([
-      {route: ['','home', 'index'], name: 'identity' + 'Login', moduleId: PLATFORM.moduleName('identity/login'), nav: false, title: 'Login'},
       
-      //{route: 'home', name: 'home', moduleId: PLATFORM.moduleName('home'), nav: true, title: 'Home'},
+      {route: 'home', name: 'home', moduleId: PLATFORM.moduleName('home'), nav: true, title: 'Home'},
+      
+      {route: ['identity/login', '', 'index',], name: 'identity' + 'Login', moduleId: PLATFORM.moduleName('identity/login'), nav: false, title: 'Login'},
       {route: ['admin', 'identity/register'], name: 'identity' + 'Register', moduleId: PLATFORM.moduleName('identity/register'), nav: false, title: 'Register'},
       {route: 'identity/logout', name: 'identity' + 'Logout', moduleId: PLATFORM.moduleName('identity/logout'), nav: false, title: 'Logout'},
       

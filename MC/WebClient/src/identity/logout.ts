@@ -1,10 +1,11 @@
 import {LogManager, View, autoinject} from "aurelia-framework";
-import {RouteConfig, NavigationInstruction, Router} from "aurelia-router";
+import {activationStrategy, Redirect, RouteConfig, NavigationInstruction, Router} from "aurelia-router";
 import {BankService} from "../services/bank-service";
 import {IBank} from "../interfaces/IBank";
 import {json} from "aurelia-fetch-client";
 import {IdentityService} from "../services/identity-service";
 import {AppConfig} from "../app-config";
+import {Login} from "./login";
 
 export var log = LogManager.getLogger('app.identity.logout');
 
@@ -14,7 +15,8 @@ export class Logout {
   constructor(
     private identityService: IdentityService,
     private appConfig: AppConfig,
-    private router: Router
+    private router: Router,
+    private login: Login
   ){
     log.debug('constructor');
   }
@@ -47,7 +49,8 @@ export class Logout {
   activate(params: any, routerConfig: RouteConfig, navigationInstruction: NavigationInstruction) {
     log.debug('activate');
     this.appConfig.jwt = null;
-    this.router.navigateToRoute('./home');
+    this.router.navigateToRoute('home').then(
+      this.router.viewPortDefaults);
   }
 
   canDeactivate() {
