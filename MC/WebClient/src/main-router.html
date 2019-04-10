@@ -24,7 +24,7 @@
         <div class="col-md-3 col-sm-4 sidebar3 p-2 pr-5">
           <div class="left-navigation">
             <ul>
-              <li><a class="fa fa-power-off menuLink" aria-hidden="true" route-href="route: identityLogout">Enterprise</a></li>
+              <li><a class="fa fa-power-off menuLink" aria-hidden="true" route-href="route: identityLogout">Company</a></li>
               <li><a class="fa fa-power-off menuLink" aria-hidden="true" route-href="route: identityLogout">Active Invoices</a><span class="activebooks pull-right">3</span></li>
               <li><a class="fa fa-power-off menuLink" aria-hidden="true" route-href="route: identityLogout">Warehouse</a></li>
               <li><a class="fa fa-power-off menuLink" aria-hidden="true" route-href="route: identityLogout">Balance</a></li>
@@ -48,8 +48,8 @@
               </li>-->
             </ul>
             
-            <ul class="category" repeat.for="nav of router.navigation">
-              <li><a class="fa fa-circle-thin menuLink" aria-hidden="true" href.bind="nav.href">${nav.title}</a></li>
+            <ul class="category">
+              <li repeat.for="nav of router.navigation"><a class="fa fa-circle-thin menuLink" aria-hidden="true" href.bind="nav.href">${nav.title}</a></li>
             </ul>
             
             <ul>

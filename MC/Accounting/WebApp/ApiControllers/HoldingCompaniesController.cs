@@ -9,13 +9,15 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using DAL;
 using Domain;
+using DTO;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Authorization;
 
 namespace WebApp.ApiControllers
 {
-    [Authorize]
     [Route("api/[controller]")]
     [ApiController]
+    [Authorize(AuthenticationSchemes = JwtBearerDefaults.AuthenticationScheme)]
     public class HoldingCompaniesController : ControllerBase
     {
         private readonly IAppUnitOfWork _uow;
@@ -27,9 +29,9 @@ namespace WebApp.ApiControllers
 
         // GET: api/HoldingCompanies
         [HttpGet]
-        public async Task<ActionResult<IEnumerable<HoldingCompany>>> GetHoldingCompanies()
+        public async Task<ActionResult<IEnumerable<HoldingCompanyDTO>>> GetHoldingCompanies()
         {
-            return Ok(await _uow.HoldingCompanies.AllAsync());
+            return Ok(await _uow.HoldingCompanies.GetAllHoldingCompaniesAsync());
         }
 
         // GET: api/HoldingCompanies/5

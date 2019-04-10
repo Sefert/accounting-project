@@ -1,0 +1,38 @@
+<template>
+  <h5 class="float-left">Add new bank account</h5>
+  <!--<input type="submit" form="CreateBank" value="Create" class="btn btn-primary float-left">-->
+  <hr />
+  <div class="row col-6">
+    <div>
+      <!-- submit aurelia binding -->
+      <form method="post" submit.delegate ="submit()" id="CreateBank">
+        <div class="form-group flex-column">
+          <div class="col-xs-3">
+            <label class="control-label float-left" for="Name">Name</label>
+            <input class="form-control" type="text" id="Name" name="Name" value.bind="bank.name" />
+          </div>
+          <div class="col-xs-3">
+            <label class="control-label float-left" for="Account">Account</label>
+            <input class="form-control" type="text" id="Account" name="Account" value.bind="bank.account" />
+          </div>
+          <div class="col-xs-3">
+            <label class="control-label float-left" for="Iban">Iban</label>
+            <input class="form-control" type="text" id="Iban" name="Iban" value.bind="bank.iban" />
+          </div>
+          <div class="col-xs-3">
+            <label class="control-label float-left" for="SwiftBic">SwiftBic</label>
+            <input class="form-control" type="text" id="SwiftBic" name="SwiftBic" value.bind="bank.swiftBic" />
+          </div>
+          <div class="col-xs-3">
+            <input type="submit" value="Create" class="btn btn-primary" />
+          </div>
+        </div>
+        </form>
+    </div>
+  </div>
+
+  <div>
+    <a route-href="route: banksIndex">Back to List</a>
+  </div>
+
+</template>

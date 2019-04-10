@@ -29,11 +29,17 @@ export class MainRouter {
       {route: ['admin', 'identity/register'], name: 'identity' + 'Register', moduleId: PLATFORM.moduleName('identity/register'), nav: false, title: 'Register'},
       {route: 'identity/logout', name: 'identity' + 'Logout', moduleId: PLATFORM.moduleName('identity/logout'), nav: false, title: 'Logout'},
       
-      {route: ['banks', 'banks/index'], name: 'banks' + 'Index', moduleId: PLATFORM.moduleName('Banks/Index'), nav: true, title: 'Banks'},
-      {route: 'banks/create', name: 'banks' + 'Create', moduleId: PLATFORM.moduleName('Banks/Create'), nav: false, title: 'Banks'},
-      {route: 'banks/edit/:id', name: 'banks' + 'Edit', moduleId: PLATFORM.moduleName('Banks/Edit'), nav: false, title: 'Banks'},
-      {route: 'banks/delete/:id', name: 'banks' + 'Delete', moduleId: PLATFORM.moduleName('Banks/Delete'), nav: false, title: 'Banks'},
-      {route: 'banks/details/:id', name: 'banks' + 'Details', moduleId: PLATFORM.moduleName('Banks/Details'), nav: false, title: 'Banks'}
+      {route: ['banks', 'banks/index'], name: 'banks' + 'Index', moduleId: PLATFORM.moduleName('banks/index'), nav: true, title: 'Banks'},
+      {route: 'banks/create', name: 'banks' + 'Create', moduleId: PLATFORM.moduleName('banks/create'), nav: false, title: 'Banks'},
+      {route: 'banks/edit/:id', name: 'banks' + 'Edit', moduleId: PLATFORM.moduleName('banks/edit'), nav: false, title: 'Banks'},
+      {route: 'banks/delete/:id', name: 'banks' + 'Delete', moduleId: PLATFORM.moduleName('banks/delete'), nav: false, title: 'Banks'},
+      {route: 'banks/details/:id', name: 'banks' + 'Details', moduleId: PLATFORM.moduleName('banks/details'), nav: false, title: 'Banks'},
+
+      {route: ['companies', 'companies/index'], name: 'companies' + 'Index', moduleId: PLATFORM.moduleName('holdingCompanies/index'), nav: true, title: 'HoldingCompanies'},
+      //{route: 'companies/create', name: 'companies' + 'Create', moduleId: PLATFORM.moduleName('companies/create'), nav: false, title: 'HoldingCompanies'},
+      //{route: 'companies/edit/:id', name: 'companies' + 'Edit', moduleId: PLATFORM.moduleName('companies/edit'), nav: false, title: 'HoldingCompanies'},
+      //{route: 'companies/delete/:id', name: 'companies' + 'Delete', moduleId: PLATFORM.moduleName('companies/delete'), nav: false, title: 'HoldingCompanies'},
+      //{route: 'companies/details/:id', name: 'companies' + 'Details', moduleId: PLATFORM.moduleName('companies/details'), nav: false, title: 'HoldingCompanies'}
     ]);
   }
   
