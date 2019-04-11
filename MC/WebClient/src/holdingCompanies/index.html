@@ -3,7 +3,7 @@
   <div class="justify-content-center" if.bind="appConfig.jwt != null">
     <p class="float-left txt">Index</p>
     <p class="float-md-right txt">
-      <a route-href="route: banksCreate">Create New</a>
+      <a route-href="route: companyCreate">Create New</a>
     </p>
 
     <table class="table table-sm txt">
@@ -41,9 +41,9 @@
           ${company.vatRegistration}
         </td>
         <td>
-          <a route-href="route: banksEdit; params.bind: {id: company.id}">Edit</a> |
-          <a route-href="route: banksDetails; params.bind: {id: company.id}">Details</a> |
-          <a route-href="route: banksDelete; params.bind: {id: company.id}">Delete</a>
+          <a route-href="route: companyEdit; params.bind: {id: company.id}">Edit</a> |
+          <!--<a route-href="route: companiesDetails; params.bind: {id: company.id}">Details</a> |
+          <a route-href="route: companiiesDelete; params.bind: {id: company.id}">Delete</a>-->
         </td>
       </tr>
       </tbody>

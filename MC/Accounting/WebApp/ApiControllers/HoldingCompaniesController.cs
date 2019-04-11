@@ -33,19 +33,27 @@ namespace WebApp.ApiControllers
         {
             return Ok(await _uow.HoldingCompanies.GetAllHoldingCompaniesAsync());
         }
+        
+        // GET: api/HoldingCompanies/Subsidiaries
+        /*[HttpGet("{Subsidiaries}")]
+        public async Task<ActionResult<IEnumerable<HoldingCompanyDTO>>> GetHoldingCompanySubsidiaries(int id)
+        {
+            return Ok(await _uow.HoldingCompanies.GetHoldingCompanySubsidiariesAsync(id));
+        }*/
+
 
         // GET: api/HoldingCompanies/5
         [HttpGet("{id}")]
-        public async Task<ActionResult<HoldingCompany>> GetHoldingCompany(int id)
+        public async Task<ActionResult<IEnumerable<HoldingCompanyDTO>>> GetHoldingCompany(int id)
         {
-            var holdingCompany = await _uow.HoldingCompanies.FindAsync(id);
+            var holdingCompany = await _uow.HoldingCompanies.GetOneHoldingCompany(id);
 
             if (holdingCompany == null)
             {
                 return NotFound();
             }
 
-            return holdingCompany;
+            return Ok(holdingCompany);
         }
 
         // PUT: api/HoldingCompanies/5

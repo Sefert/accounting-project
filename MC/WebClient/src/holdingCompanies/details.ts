@@ -1,20 +1,25 @@
-import {LogManager, autoinject, View} from "aurelia-framework";
-import {RouterConfiguration, Router} from 'aurelia-router';
-import {BankService} from "../services/bank-service";
-import {IBank} from "../interfaces/IBank";
-import {json} from "aurelia-fetch-client";
+import {LogManager, View, autoinject} from "aurelia-framework";
+import {RouteConfig, NavigationInstruction, Router} from "aurelia-router";
+import {ICompany} from "../interfaces/ICompany";
+import {CompanyService} from "../services/company-service";
+
 
 export var log = LogManager.getLogger('app.banks.details');
 
 @autoinject
 export class Details {
 
-  private banks: IBank[];
+  private company: ICompany;
 
-  constructor(private bankService: BankService){
+  constructor(
+    private router: Router,
+    private companyService: CompanyService
+  ) {
     log.debug('constructor');
   }
 
+
+  // ============ View LifeCycle events ==============
   created(owningView: View, myView: View){
     log.debug('created');
   }
@@ -24,13 +29,6 @@ export class Details {
   }
 
   attached(){
-    log.debug('attached');
-    this.bankService.fetchAll().then(
-      jsonData => {
-        this.banks = jsonData;
-      }
-    );
-
   }
 
   detached(){
@@ -41,4 +39,27 @@ export class Details {
     log.debug('unbind');
   }
 
+  // ============= Router Events =============
+  canActivate(params: any, routerConfig: RouteConfig, navigationInstruction: NavigationInstruction) {
+    log.debug('canActivate');
+  }
+
+  activate(params: any, routerConfig: RouteConfig, navigationInstruction: NavigationInstruction) {
+    log.debug('activate', params);
+    this.companyService.fetch(params.id).then(
+      company => {
+        log.debug('HoldingCompany', company);
+        this.company = company;
+      }
+    );
+
+  }
+
+  canDeactivate() {
+    log.debug('canDeactivate');
+  }
+
+  deactivate() {
+    log.debug('deactivate');
+  }
 }

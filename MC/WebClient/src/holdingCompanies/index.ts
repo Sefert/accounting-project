@@ -1,6 +1,6 @@
 import {LogManager, View, autoinject} from "aurelia-framework";
-import {CompanyService} from "../services/company-service";
 import {ICompany} from "../interfaces/ICompany";
+import {CompanyService} from "../services/company-service";
 
 export var log = LogManager.getLogger('app.companies.index');
 

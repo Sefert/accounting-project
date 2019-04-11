@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using Domain;
 
 namespace DTO
@@ -8,7 +9,8 @@ namespace DTO
         public string Name { get; set; }
         public string Address { get; set; }
         public string RegistrationNumber { get; set; }
-        public string VatRegistration { get; set; }
+        public string VatRegistration { get; set; }                
+        public HoldingCompany HoldingCompany { get; set; } 
         
         public HoldingCompany Subsidiary { get; set; } 
         
@@ -20,5 +22,12 @@ namespace DTO
             RegistrationNumber = registrationNumber;
             VatRegistration = vatRegistration;
         }
+        
+        public HoldingCompanyDTO(HoldingCompany holdingCompany)
+        {
+            HoldingCompany = holdingCompany;
+        }
+
+        
     }
 }

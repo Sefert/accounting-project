@@ -9,5 +9,7 @@ namespace Contracts.DAL.App.Repositories
     public interface IHoldingCompanyRepository : IBaseRepositoryAsync<HoldingCompany>
     {
         Task<IEnumerable<HoldingCompanyDTO>> GetAllHoldingCompaniesAsync();
+        Task<IEnumerable<HoldingCompanyDTO>> GetHoldingCompanySubsidiariesAsync(int id);
+        Task<IEnumerable<HoldingCompanyDTO>> GetOneHoldingCompany(int id);
     }
 }

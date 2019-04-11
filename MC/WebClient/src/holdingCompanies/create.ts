@@ -3,25 +3,27 @@ import {RouterConfiguration, NavigationInstruction, Router} from 'aurelia-router
 import {BankService} from "../services/bank-service";
 import {IBank} from "../interfaces/IBank";
 import {json} from "aurelia-fetch-client";
+import {ICompany} from "../interfaces/ICompany";
+import {CompanyService} from "../services/company-service";
 
-export var log = LogManager.getLogger('app.banks.create');
+export var log = LogManager.getLogger('app.holdingCompanies.create');
 
 @autoinject
 export class Create {
   
-  private bank: IBank;
+  private company: ICompany;
 
-  constructor(private router: Router, private bankService: BankService){
+  constructor(private router: Router, private companyService: CompanyService){
     log.debug('constructor');
   }
   
   //====== View Methods ======
   submit(): void{
-    log.debug('bank', this.bank);
-    this.bankService.post(this.bank).then(
+    log.debug('holdingCompany', this.company);
+    this.companyService.post(this.company).then(
       response =>{
         if (response.status == 201) {
-          this.router.navigateToRoute('banksIndex');
+          this.router.navigateToRoute('companiesIndex');
         }else {
           log.error('Error in response', response);
         }
