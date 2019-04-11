@@ -4,22 +4,22 @@
   <div class="row col-6">
     <div >
       <form method="post" submit.delegate ="submit()">
-        <div class="form-group flex-column">
+        <div class="form-group flex-column" repeat.for="c of company">
           <div class="col-xs-3">
             <label class="control-label float-left" for="Name">Name</label>
-            <input class="form-control" type="text" id="Name" value.bind="namer" />
-          </div>
+            <input class="form-control" type="text" id="Name" value.bind="c.name" />
+        </div>
           <div class="col-xs-3">
             <label class="control-label float-left" for="Address">Address</label>
-            <input class="form-control" type="text" id="Address" value.bind="company.address" />
+            <input class="form-control" type="text" id="Address" value.bind="c.address" />
           </div>
           <div class="col-xs-3">
             <label class="control-label float-left" for="RegistrationNumber">RegistrationNumber</label>
-            <input class="form-control" type="text" id="RegistrationNumber" value.bind="company.registrationNumber" />
+            <input class="form-control" type="text" id="RegistrationNumber" value.bind="c.registrationNumber" />
           </div>
           <div class="col-xs-3">
             <label class="control-label float-left" for="VAT">VAT</label>
-            <input class="form-control" type="text" id="VAT" value.bind="company.vatRegistration" />
+            <input class="form-control" type="text" id="VAT" value.bind="c.vatRegistration" />
           </div>
           <div class="col-xs-3">
             <input type="submit" value="Save" class="btn btn-primary" />
@@ -28,35 +28,6 @@
       </form>
     </div>
   </div>
-
-  <table class="table table-sm txt">
-    <tbody>
-    <tr class="txt" repeat.for="c of company">
-      <div class="col-xs-3" for="company">
-        <label class="control-label float-left" for="name">Name</label>
-        <input class="form-control" type="text"  for="c of company" value.bind="c.name" />
-      </div>
-      <td>
-        ${c.name}
-      </td>
-      <td>
-        ${c.address}
-      </td>
-      <td>
-        ${c.vatRegistration}
-      </td>
-      <td>
-        ${c.id}
-      </td>
-      <td>
-        <!--<a route-href="route: companyEdit; params.bind: {id: company.id}">Edit</a> |
-        <a route-href="route: companiesDetails; params.bind: {id: company.id}">Details</a> |
-        <a route-href="route: companiiesDelete; params.bind: {id: company.id}">Delete</a>-->
-      </td>
-    </tr>
-    </tbody>
-  </table>
-  
   
   <div>
     <a route-href="route: companiesIndex">Back to List</a>

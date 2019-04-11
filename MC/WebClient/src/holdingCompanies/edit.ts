@@ -2,6 +2,7 @@ import {LogManager, View, autoinject} from "aurelia-framework";
 import {RouteConfig, NavigationInstruction, Router} from "aurelia-router";
 import {CompanyService} from "../services/company-service";
 import {ICompany} from "../interfaces/ICompany";
+import { observable } from 'aurelia-framework';
 
 export var log = LogManager.getLogger('HoldingCompany.Edit');
 
@@ -9,10 +10,7 @@ export var log = LogManager.getLogger('HoldingCompany.Edit');
 export class Edit {
   
   private company : ICompany | null = null;
-  private namer: string = "Test";
   
-  
-
   constructor(
     private router: Router,
     private companyService: CompanyService
