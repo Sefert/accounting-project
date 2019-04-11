@@ -10,12 +10,18 @@
   "dependencies": {
     "@types/bootstrap": "^4.3.0",
     "@types/jquery": "^3.3.29",
+    "@types/materialize-css": "^1.0.6",
     "aurelia-animator-css": "^1.0.4",
     "aurelia-bootstrapper": "^2.3.2",
     "aurelia-fetch-client": "^1.8.2",
+    "aurelia-materialize-bridge": "^1.2.10",
+    "aurelia-typed-observable-plugin": "^0.4.2",
+    "aurelia-validation": "^1.4.0",
     "bootstrap": "^4.3.1",
     "jquery": "^3.3.1",
-    "popper.js": "^1.14.7"
+    "materialize-css": "^1.0.0-rc.2",
+    "popper.js": "^1.14.7",
+    "tslib": "^1.9.3"
   },
   "devDependencies": {
     "aurelia-cli": "^1.0.0-beta.14",
