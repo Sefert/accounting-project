@@ -10,7 +10,7 @@ namespace DTO
         public string Address { get; set; }
         public string RegistrationNumber { get; set; }
         public string VatRegistration { get; set; }                
-        public HoldingCompany HoldingCompany { get; set; } 
+        public HoldingCompany HoldingCompany { get; set; }  
         
         public HoldingCompany Subsidiary { get; set; } 
         
