@@ -1,21 +1,27 @@
 using Contracts.DAL.App.Repositories;
 using DAL.App.EF.Repository;
 using DAL.Base.EF.Helpers;
-using Domain;
-using Microsoft.EntityFrameworkCore.ChangeTracking;
 
 namespace DAL.App.EF.Helpers
 {
-    public class AppRepositoryFactory : BaseRepositoryFactory
+    public class AppRepositoryFactory : BaseRepositoryFactory<AppDbContext>
     {
 
         public AppRepositoryFactory()
         {
+            RegisterRepositories();
+        }
+
+        private void RegisterRepositories()
+        {
+            //AddToCreationMethods<IBankRepository>(dataContext => new BankRepository(dataContext));
+            AddToCreationMethods<IHoldingCompanyRepository>(dataContext => new HoldingCompanyRepository(dataContext));
+        }
             // add to dictionary all the repo creation methods we might need!
             
             //RepositoryCreationMethods.Add(typeof(IPersonRepository), 
             //    dataContext => new  PersonRepository(dataContext));
-            RepositoryCreationMethods.Add(typeof(IBankRepository), 
+            /*RepositoryCreationMethods.Add(typeof(IBankRepository), 
                 dataContext => new  BankRepository((AppDbContext)dataContext));
             RepositoryCreationMethods.Add(typeof(IHoldingCompanyRepository), 
                 dataContext => new  HoldingCompanyRepository((AppDbContext)dataContext));
@@ -46,7 +52,6 @@ namespace DAL.App.EF.Helpers
             RepositoryCreationMethods.Add(typeof(IFiscalYearRepository), 
                 dataContext => new  BankRepository((AppDbContext)dataContext));
             RepositoryCreationMethods.Add(typeof(ICompanyPersonRepository), 
-                dataContext => new  CompanyPersonRepository((AppDbContext)dataContext));
-        }
+                dataContext => new  CompanyPersonRepository((AppDbContext)dataContext));*/
     }
 }

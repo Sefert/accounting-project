@@ -1,58 +1,51 @@
-using System;
-using System.Collections.Generic;
 using Contracts.DAL.App;
 using Contracts.DAL.App.Repositories;
-using Contracts.DAL.Base;
 using Contracts.DAL.Base.Helpers;
-using Contracts.DAL.Base.Repositories;
-using DAL.App.EF.Repository;
-using DAL.Base.EF;
-using Domain;
-using Microsoft.EntityFrameworkCore;
+using DAL.Base.EF.DAL.Base.EF;
 
 namespace DAL.App.EF
 {
-    public class AppUnitOfWork : BaseUnitOfWork, IAppUnitOfWork
+    public class AppUnitOfWork : BaseUnitOfWork<AppDbContext>, IAppUnitOfWork
     {
-        public AppUnitOfWork(AppDbContext dataContext, IRepositoryProvider repositoryProvider) : base(dataContext, repositoryProvider)
+        public AppUnitOfWork(AppDbContext dataContext, IBaseRepositoryProvider repositoryProvider) : base(dataContext, repositoryProvider)
         {
         }
         
         // no caching, every time new repo is created on access
         public IPersonRepository Persons =>
-            RepositoryProvider.GetRepository<IPersonRepository>();
+            _repositoryProvider.GetRepository<IPersonRepository>();
         public ICompanyPersonRepository CompanyPersons =>
-            RepositoryProvider.GetRepository<ICompanyPersonRepository>();
+            _repositoryProvider.GetRepository<ICompanyPersonRepository>();
         public IInvoiceRepository Invoices =>
-            RepositoryProvider.GetRepository<IInvoiceRepository>();
+            _repositoryProvider.GetRepository<IInvoiceRepository>();
         public IProjectRepository Projects  =>
-            RepositoryProvider.GetRepository<IProjectRepository>();
+            _repositoryProvider.GetRepository<IProjectRepository>();
         public IPersonsInvoiceRepository PersonsInvoices  =>
-            RepositoryProvider.GetRepository<IPersonsInvoiceRepository>();
+            _repositoryProvider.GetRepository<IPersonsInvoiceRepository>();
         public IDepartmentRepository Departments  =>
-            RepositoryProvider.GetRepository<IDepartmentRepository>();
+            _repositoryProvider.GetRepository<IDepartmentRepository>();
         public IInvoiceRowRepository InvoiceRows  =>
-            RepositoryProvider.GetRepository<IInvoiceRowRepository>();
+            _repositoryProvider.GetRepository<IInvoiceRowRepository>();
         public ISettingRepository Settings  =>
-            RepositoryProvider.GetRepository<ISettingRepository>();
+            _repositoryProvider.GetRepository<ISettingRepository>();
         public IWarehouseRepository Warehouses  =>
-            RepositoryProvider.GetRepository<IWarehouseRepository>();
+            _repositoryProvider.GetRepository<IWarehouseRepository>();
         public ICommodityRepository Commodities  =>
-            RepositoryProvider.GetRepository<ICommodityRepository>();
+            _repositoryProvider.GetRepository<ICommodityRepository>();
         public IFiscalYearRepository FiscalYears  =>
-            RepositoryProvider.GetRepository<IFiscalYearRepository>();
+            _repositoryProvider.GetRepository<IFiscalYearRepository>();
         public IStatementSheetRepository StatementSheets  =>
-            RepositoryProvider.GetRepository<IStatementSheetRepository>();
+            _repositoryProvider.GetRepository<IStatementSheetRepository>();
         public IStatementReportRepository StatementReports  =>
-            RepositoryProvider.GetRepository<IStatementReportRepository>();
+            _repositoryProvider.GetRepository<IStatementReportRepository>();
         public ITransactionRepository Transactions  =>
-            RepositoryProvider.GetRepository<ITransactionRepository>();
+            _repositoryProvider.GetRepository<ITransactionRepository>();
         public ICurrencyRepository Currencies  =>
-            RepositoryProvider.GetRepository<ICurrencyRepository>();
+            _repositoryProvider.GetRepository<ICurrencyRepository>();
         public IHoldingCompanyRepository HoldingCompanies =>
-            RepositoryProvider.GetRepository<IHoldingCompanyRepository>();
+            _repositoryProvider.GetRepository<IHoldingCompanyRepository>();
         public IBankRepository Banks =>
-            RepositoryProvider.GetRepository<IBankRepository>();
+            _repositoryProvider.GetRepository<IBankRepository>();
      
     }
 }

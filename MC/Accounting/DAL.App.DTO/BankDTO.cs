@@ -1,6 +1,6 @@
 using Domain;
 
-namespace DTO
+namespace DAL.App.DTO
 {
     public class BankDTO //btw REST and CLIENT
     {
@@ -17,6 +17,10 @@ namespace DTO
             Account = account;
             Iban = iban;
             SwiftBic = swiftBic;
+        }
+
+        public BankDTO()
+        {
         }
     }
 }

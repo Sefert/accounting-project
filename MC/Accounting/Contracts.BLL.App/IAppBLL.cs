@@ -1,4 +1,5 @@
 ﻿using System;
+using Contracts.BLL.App.Services;
 using Contracts.BLL.Base;
 
 namespace Contracts.BLL.App
@@ -7,7 +8,7 @@ namespace Contracts.BLL.App
     {
         //IContactService Contacts { get; }
         //IContactTypeService ContactTypes { get; }
-        //IPersonService Persons { get; }
+        IHoldingCompanyService HoldingCompanies { get; }
         // TODO: Public facing services
         // IContactBookService ContactBook
     }

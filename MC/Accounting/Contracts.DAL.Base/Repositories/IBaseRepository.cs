@@ -4,43 +4,53 @@ using System.Threading.Tasks;
 
 namespace Contracts.DAL.Base.Repositories
 {
-    [Obsolete("IBaseRepository<TEntity> does not support async, please use IBaseRepositoryAsync<TEntity> instead!")]
-    public interface IBaseRepository<TEntity> : IBaseRepository<TEntity, int>
-        where TEntity : class, IBaseEntity<int>, new()
+    #region Async and non-async methods together - full set of methods
+
+    public interface IBaseRepository<TDALEntity> : IBaseRepositoryAsync<TDALEntity>, IBaseRepositorySynchronous<TDALEntity>
+        where TDALEntity : class, new()
     {
     }
 
-    public interface IBaseRepositoryAsync<TEntity> : IBaseRepositoryAsync<TEntity, int>
-        where TEntity : class, IBaseEntity<int>, new()
+ 
+
+    #endregion
+
+    #region Async and common methods
+
+    public interface IBaseRepositoryAsync<TDALEntity> :  IBaseRepositoryCommon<TDALEntity>
+        where TDALEntity : class, new()
     {
+        Task<List<TDALEntity>> AllAsync();
+        Task<TDALEntity> FindAsync(params object[] id);
+        Task AddAsync(TDALEntity entity);
     }
 
 
-    [Obsolete("IBaseRepository<TEntity, TKey> does not support async, please use IBaseRepositoryAsync<TEntity, TKey> instead!")]
-    public interface IBaseRepository<TEntity, TKey> : IBaseRepositoryCommon<TEntity, TKey>
-        where TEntity : class, IBaseEntity<TKey>, new()
-        where TKey : struct, IComparable
+
+    #endregion
+
+    #region Only common and non-async method repos
+
+    public interface IBaseRepositorySynchronous<TDALEntity> : IBaseRepositoryCommon<TDALEntity>
+        where TDALEntity : class, new()
     {
-        IEnumerable<TEntity> All();
-        TEntity Find(params object[] id);
-        void Add(TEntity entity);
+        List<TDALEntity> All();
+        TDALEntity Find(params object[] id);
+        void Add(TDALEntity entity);
     }
 
-    public interface IBaseRepositoryAsync<TEntity, TKey> : IBaseRepositoryCommon<TEntity, TKey>
-        where TEntity : class, IBaseEntity<TKey>, new()
-        where TKey : struct, IComparable
-    {
-        Task<IEnumerable<TEntity>> AllAsync();
-        Task<TEntity> FindAsync(params object[] id);
-        Task AddAsync(TEntity entity);
-    }
 
-    public interface IBaseRepositoryCommon<TEntity, TKey>
-        where TEntity : class, IBaseEntity<TKey>, new()
-        where TKey : struct, IComparable
+    #endregion
+
+    #region Common methods for all repos
+
+    public interface IBaseRepositoryCommon<TDALEntity>
+        where TDALEntity : class,  new()
     {
-        TEntity Update(TEntity entity);
-        void Remove(TEntity entity);
+        TDALEntity Update(TDALEntity entity);
+        void Remove(TDALEntity entity);
         void Remove(params object[] id);
     }
+
+    #endregion
 }

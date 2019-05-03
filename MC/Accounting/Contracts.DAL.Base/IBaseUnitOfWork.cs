@@ -6,9 +6,11 @@ namespace Contracts
 {
     public interface IBaseUnitOfWork
     {
+        IBaseRepository<TDALEntity> BaseRepository<TDALEntity, TDomainEntity>()
+                    where TDomainEntity : class, IDomainEntity, new()
+                    where TDALEntity : class, new();
+                
         Task<int> SaveChangesAsync();
         int SaveChanges();
-        
-        IBaseRepositoryAsync<TEntity> BaseRepository<TEntity>() where TEntity :  class, IBaseEntity, new();
     }
 }

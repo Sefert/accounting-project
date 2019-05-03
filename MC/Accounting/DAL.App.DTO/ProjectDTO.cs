@@ -1,6 +1,6 @@
 using System;
 
-namespace DTO
+namespace DAL.App.DTO
 {
     public class ProjectDTO
     {

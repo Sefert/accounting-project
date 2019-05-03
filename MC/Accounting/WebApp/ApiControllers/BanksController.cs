@@ -7,8 +7,8 @@ using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using DAL;
+using DAL.App.DTO;
 using Domain;
-using DTO;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Authorization;
 
@@ -30,7 +30,8 @@ namespace WebApp.ApiControllers
         [HttpGet]
         public async Task<ActionResult<IEnumerable<BankDTO>>> GetBanks()
         {
-            return Ok(await _uow.Banks.GetAllBanksAsync());
+            //TODO: repair allasync
+            return Ok(await _uow.Banks.AllAsync());
         }
 
         // GET: api/Banks/5

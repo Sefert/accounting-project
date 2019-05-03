@@ -4,12 +4,11 @@ using System.Threading.Tasks;
 using Contracts.DAL.App.Repositories;
 using DAL.Base.EF.Repositories;
 using Domain;
-using DTO;
 using Microsoft.EntityFrameworkCore;
 
 namespace DAL.App.EF.Repository
 {
-    public class CommodityRepository : BaseRepositoryAsync<Commodity>, ICommodityRepository
+    /*public class CommodityRepository : BaseRepositoryAsync<Commodity>, ICommodityRepository
     {
         public CommodityRepository(AppDbContext repositoryDbContext) : base(repositoryDbContext)
         {
@@ -21,5 +20,5 @@ namespace DAL.App.EF.Repository
                 .Select(commodity => new CommodityDTO(commodity.ItemName, commodity.NetValue, commodity.UnitType, commodity.Id))
                 .ToListAsync();
         }
-    }
+    }*/
 }

@@ -1,7 +1,7 @@
 using System;
 using Contracts.DAL.Base;
 
-namespace DTO
+namespace DAL.App.DTO
 {
     public class InvoiceDTO
     {

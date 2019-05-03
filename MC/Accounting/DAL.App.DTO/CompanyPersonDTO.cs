@@ -1,7 +1,7 @@
 using System;
 using Domain;
 
-namespace DTO
+namespace DAL.App.DTO
 {
     public class CompanyPersonDTO
     {

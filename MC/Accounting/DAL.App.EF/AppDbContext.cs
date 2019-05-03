@@ -1,5 +1,4 @@
-﻿using System;
-using System.Transactions;
+﻿using System.Linq;
 using Contracts.DAL.Base;
 using Domain;
 using Domain.Identity;
@@ -31,5 +30,15 @@ namespace DAL.App.EF
         public AppDbContext(DbContextOptions<AppDbContext> options) : base(options)
         {     
         }
+        protected override void OnModelCreating(ModelBuilder builder)
+                {
+                    base.OnModelCreating(builder);
+        
+                    // disable cascade delete
+                    foreach (var relationship in builder.Model.GetEntityTypes().SelectMany(e => e.GetForeignKeys()))
+                    {
+                        relationship.DeleteBehavior = DeleteBehavior.Restrict;
+                    }
+                }
     }
 }

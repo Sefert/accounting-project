@@ -1,66 +1,91 @@
 using System;
 using System.Collections.Generic;
-using System.Data;
+using System.Linq;
 using System.Threading.Tasks;
 using Contracts.DAL.Base;
+using Contracts.DAL.Base.Helpers;
+using Contracts.DAL.Base.Mappers;
 using Contracts.DAL.Base.Repositories;
 using Microsoft.EntityFrameworkCore;
 
 namespace DAL.Base.EF.Repositories
 {
-    public class BaseRepositoryAsync<TEntity> : BaseRepositoryAsync<TEntity, int>
-        where TEntity : class, IBaseEntity, new()    
+    public class BaseRepository<TDALEntity, TDomainEntity, TDbContext> :
+        BaseRepository<TDALEntity, TDomainEntity, TDbContext, int>
+        where TDALEntity : class, new()
+        where TDomainEntity : class, IDomainEntity, new()
+        where TDbContext : DbContext
     {
-        public BaseRepositoryAsync(DbContext repositoryDbContext) : base(repositoryDbContext)
+        public BaseRepository(TDbContext repositoryDbContext, IBaseDALMapper mapper) : base(repositoryDbContext, mapper)
         {
         }
     }
 
-    public class BaseRepositoryAsync<TEntity, TKey> : IBaseRepositoryAsync<TEntity, TKey>
-        where TEntity : class, IBaseEntity<TKey>, new()
-        where TKey : struct, IComparable
+
+    public class BaseRepository<TDALEntity, TDomainEntity, TDbContext, TKey> : IBaseRepository<TDALEntity>
+        where TDALEntity : class, new()
+        where TDomainEntity : class, IDomainEntity<TKey>, new()
+        where TDbContext : DbContext
+        where TKey : IComparable
     {
-        protected readonly DbContext RepositoryDbContext;
-        protected readonly DbSet<TEntity> RepositoryDbSet;
-        
-        public BaseRepositoryAsync(DbContext repositoryDbContext)
+        protected readonly TDbContext RepositoryDbContext;
+        protected readonly DbSet<TDomainEntity> RepositoryDbSet;
+
+        private readonly IBaseDALMapper _mapper;
+
+        public BaseRepository(TDbContext repositoryDbContext, IBaseDALMapper mapper)
         {
             RepositoryDbContext = repositoryDbContext;
-            RepositoryDbSet = RepositoryDbContext.Set<TEntity>();
-        }
-        public virtual TEntity Update(TEntity entity)
-        {
-            return RepositoryDbSet.Update(entity).Entity;
+            _mapper = mapper;
+            // get the dbset by type from db context
+            RepositoryDbSet = RepositoryDbContext.Set<TDomainEntity>();
         }
 
-        public virtual void Remove(TEntity entity)
+
+        public virtual TDALEntity Update(TDALEntity entity)
         {
-            RepositoryDbSet.Remove(entity);
+            return _mapper.Map<TDALEntity>(RepositoryDbSet.Update(_mapper.Map<TDomainEntity>(entity)).Entity);
+        }
+
+        public virtual void Remove(TDALEntity entity)
+        {
+            RepositoryDbSet.Remove(_mapper.Map<TDomainEntity>(entity));
         }
 
         public virtual void Remove(params object[] id)
         {
-            Remove(FindAsync(id).Result);
+            RepositoryDbSet.Remove(RepositoryDbSet.Find(id));
         }
 
-        public virtual async Task<IEnumerable<TEntity>> AllAsync()
+        public virtual async Task<List<TDALEntity>> AllAsync()
         {
-            var recordCount = await RepositoryDbSet.CountAsync();
-            if (recordCount > 100)
-            {
-                throw new DataException($"Too many records {recordCount}/100 in response, aborting");
-            }
-            return await RepositoryDbSet.ToListAsync();
+            return (await RepositoryDbSet.ToListAsync())
+                .Select(e => _mapper.Map<TDALEntity>(e)).ToList();
         }
 
-        public virtual async Task<TEntity> FindAsync(params object[] id)
+        public virtual async Task<TDALEntity> FindAsync(params object[] id)
         {
-            return await RepositoryDbSet.FindAsync(id);
+            return _mapper.Map<TDALEntity>( (await RepositoryDbSet.FindAsync(id)));
         }
 
-        public virtual async Task AddAsync(TEntity entity)
+        public virtual async Task AddAsync(TDALEntity entity)
         {
-            await RepositoryDbSet.AddAsync(entity);
+            await RepositoryDbSet.AddAsync(_mapper.Map<TDomainEntity>(entity));
+        }
+
+        public List<TDALEntity> All()
+        {
+            return RepositoryDbSet.Select(e => _mapper.Map<TDALEntity>(e)).ToList();
+        }
+
+        public TDALEntity Find(params object[] id)
+        {
+            return _mapper.Map<TDALEntity>(RepositoryDbSet.Find(id));
+        }
+
+        public void Add(TDALEntity entity)
+        {
+            RepositoryDbSet.Add(_mapper.Map<TDomainEntity>(entity));
         }
     }
 }

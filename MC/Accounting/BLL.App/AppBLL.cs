@@ -1,6 +1,7 @@
 ﻿using System;
 using BLL.Base;
 using Contracts.BLL.App;
+using Contracts.BLL.App.Services;
 using Contracts.BLL.Base.Helpers;
 using Contracts.DAL.App;
 using Contracts.DAL.Base;
@@ -16,7 +17,7 @@ namespace BLL.App
             AppUnitOfWork = appUnitOfWork;
         }
 
-        //public IContactService Contacts => ServiceProvider.GetService<IContactService>();
+        public IHoldingCompanyService HoldingCompanies => ServiceProvider.GetService<IHoldingCompanyService>();
         //public IContactTypeService ContactTypes => ServiceProvider.GetService<IContactTypeService>();
         //public IPersonService Persons => ServiceProvider.GetService<IPersonService>();
         

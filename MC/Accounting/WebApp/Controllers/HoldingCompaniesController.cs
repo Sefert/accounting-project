@@ -2,7 +2,9 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
+using BLL.App.DTO;
 using Contracts;
+using Contracts.BLL.App;
 using Contracts.DAL.App;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
@@ -14,18 +16,18 @@ namespace WebApp.Controllers
 {
     public class HoldingCompaniesController : Controller
     {
-        protected readonly IAppUnitOfWork _uow;
+        private readonly IAppBLL _bll;
 
-        public HoldingCompaniesController(IAppUnitOfWork uow)
+        public HoldingCompaniesController(IAppBLL bll)
         {
-            _uow = uow;
+            _bll = bll;
         }
 
         // GET: HoldingCompanies
         public async Task<IActionResult> Index()
         {
-            var appDbContext = await _uow.HoldingCompanies.AllAsync();//Include(h => h.Subsidiary);
-            return View(appDbContext);
+            var appDbContext = await _bll.HoldingCompanies.GetAllHoldingCompaniesAsync();//Include(h => h.Subsidiary);
+            return View((IEnumerable<HoldingCompany>) appDbContext);
         }
 
         // GET: HoldingCompanies/Details/5
@@ -36,7 +38,7 @@ namespace WebApp.Controllers
                 return NotFound();
             }
 
-            var holdingCompany = await _uow.HoldingCompanies.FindAsync(id);
+            var holdingCompany = await _bll.HoldingCompanies.FindAsync(id);
                 //.Include(h => h.Subsidiary)
                 //.FirstOrDefaultAsync(m => m.Id == id);
             if (holdingCompany == null)
@@ -59,12 +61,12 @@ namespace WebApp.Controllers
         // more details see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create([Bind("RegistrationNumber,VatRegistration,SubsidiaryId,Name,Address,Id")] HoldingCompany holdingCompany)
+        public async Task<IActionResult> Create([Bind("RegistrationNumber,VatRegistration,SubsidiaryId,Name,Address,Id")] BLLHoldingCompanyDTO holdingCompany)
         {
             if (ModelState.IsValid)
             {
-                await _uow.HoldingCompanies.AddAsync(holdingCompany);
-                await _uow.SaveChangesAsync();
+                await  _bll.HoldingCompanies.AddAsync(holdingCompany);
+                await  _bll.SaveChangesAsync();
                 return RedirectToAction(nameof(Index));
             }
             //ViewData["SubsidiaryId"] = new SelectList(_context.HoldingCompanies, "Id", "Address", holdingCompany.SubsidiaryId);
@@ -79,7 +81,7 @@ namespace WebApp.Controllers
                 return NotFound();
             }
 
-            var holdingCompany = await _uow.HoldingCompanies.FindAsync(id);
+            var holdingCompany = await  _bll.HoldingCompanies.FindAsync(id);
             if (holdingCompany == null)
             {
                 return NotFound();
@@ -93,14 +95,14 @@ namespace WebApp.Controllers
         // more details see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(int id, [Bind("RegistrationNumber,VatRegistration,SubsidiaryId,Name,Address,Id")] HoldingCompany holdingCompany)
+        public async Task<IActionResult> Edit(int id, [Bind("RegistrationNumber,VatRegistration,SubsidiaryId,Name,Address,Id")] BLLHoldingCompanyDTO holdingCompany)
         {
             if (id != holdingCompany.Id)
             {
                 return NotFound();
             }
-            _uow.HoldingCompanies.Update(holdingCompany);
-            await _uow.SaveChangesAsync();
+            _bll.HoldingCompanies.Update(holdingCompany);
+            await  _bll.SaveChangesAsync();
             
             //ViewData["SubsidiaryId"] = new SelectList(_context.HoldingCompanies, "Id", "Address", holdingCompany.SubsidiaryId);
             return View(holdingCompany);
@@ -114,7 +116,7 @@ namespace WebApp.Controllers
                 return NotFound();
             }
 
-            var holdingCompany = await _uow.HoldingCompanies.FindAsync(id);
+            var holdingCompany = await  _bll.HoldingCompanies.FindAsync(id);
                 //.Include(h => h.Subsidiary)
                 //.FirstOrDefaultAsync(m => m.Id == id);
             if (holdingCompany == null)
@@ -130,9 +132,9 @@ namespace WebApp.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> DeleteConfirmed(int id)
         {
-            var holdingCompany = await _uow.HoldingCompanies.FindAsync(id);
-            _uow.HoldingCompanies.Remove(holdingCompany);
-            await _uow.SaveChangesAsync();
+            var holdingCompany = await  _bll.HoldingCompanies.FindAsync(id);
+            _bll.HoldingCompanies.Remove(holdingCompany);
+            await  _bll.SaveChangesAsync();
             return RedirectToAction(nameof(Index));
         }
     }

@@ -2,11 +2,12 @@
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
+using Contracts.DAL.Base;
 using Newtonsoft.Json;
 
 namespace Domain
 {
-    public class HoldingCompany : BaseCompany
+    public class HoldingCompany : BaseCompany, IDomainEntity
     {       
         [Required]
         [StringLength(40, ErrorMessage = "Must less then 40 letters")]

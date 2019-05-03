@@ -1,15 +1,20 @@
 using System.Collections.Generic;
 using System.Threading.Tasks;
 using Contracts.DAL.Base.Repositories;
-using Domain;
-using DTO;
+using DALAppDTO = DAL.App.DTO;
 
 namespace Contracts.DAL.App.Repositories
-{
-    public interface IHoldingCompanyRepository : IBaseRepositoryAsync<HoldingCompany>
+{    
+    public interface IHoldingCompanyRepository : IHoldingCompanyRepository<DALAppDTO.HoldingCompanyDTO>
     {
-        Task<IEnumerable<HoldingCompanyDTO>> GetAllHoldingCompaniesAsync();
-        Task<IEnumerable<HoldingCompanyDTO>> GetHoldingCompanySubsidiariesAsync(int id);
-        Task<IEnumerable<HoldingCompanyDTO>> GetOneHoldingCompany(int id);
+        //Task<List<DALAppDTO.ContactTypeWithContactCounts>> GetAllWithContactCountAsync();
     }
+    public interface IHoldingCompanyRepository<TDALEntity> : IBaseRepositoryAsync<TDALEntity>
+        where TDALEntity : class, new()
+    {
+        Task<IEnumerable<TDALEntity>> GetAllHoldingCompaniesAsync();
+        Task<IEnumerable<TDALEntity>> GetHoldingCompanySubsidiariesAsync(int id);
+        Task<IEnumerable<TDALEntity>> GetOneHoldingCompany(int id);
+    }
+
 }

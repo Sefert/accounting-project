@@ -62,10 +62,9 @@ namespace WebApp
                     Configuration.GetConnectionString("MySqlConnection")));
 
             services.AddScoped<IDataContext, AppDbContext>();
-            services.AddSingleton<IRepositoryFactory, AppRepositoryFactory>();
-            services.AddScoped<IRepositoryProvider, BaseRepositoryProvider>();
+            services.AddScoped<IBaseRepositoryProvider, BaseRepositoryProvider<AppDbContext>>();
+            services.AddSingleton<IBaseRepositoryFactory<AppDbContext>, AppRepositoryFactory>();
             services.AddScoped<IAppUnitOfWork, AppUnitOfWork>();
-            
 
             services.AddSingleton<IBaseServiceFactory<IAppUnitOfWork>, AppServiceFactory>();
             services.AddScoped<IBaseServiceProvider, BaseServiceProvider<IAppUnitOfWork>>();
