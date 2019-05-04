@@ -14,7 +14,7 @@ namespace DAL.App.EF.Repository
         public HoldingCompanyRepository(AppDbContext repositoryDbContext) : base(repositoryDbContext, new HoldingCompanyMapper())
         {
         }
-
+        
         public async Task<IEnumerable<HoldingCompanyDTO>> GetAllHoldingCompaniesAsync()
         {
             return await RepositoryDbSet
@@ -23,18 +23,10 @@ namespace DAL.App.EF.Repository
                 .ToListAsync();
         }
 
-        public Task<IEnumerable<HoldingCompanyDTO>>  GetHoldingCompanySubsidiariesAsync(int id)
+        public async Task<IEnumerable<HoldingCompanyDTO>>  GetHoldingCompanyWithSubsidiariesAsync()
         {
-            throw new System.NotImplementedException();
+            return await RepositoryDbSet.Include(hc => hc.Subsidiary).Select(e => HoldingCompanyMapper.MapFromDomain(e)).ToListAsync();
         }
-
-        /*public async Task<IEnumerable<HoldingCompanyDTO>> GetHoldingCompanySubsidiariesAsync(int id)
-        {
-            return await RepositoryDbSet
-                .Where(hc => hc.SubsidiaryId == id)
-                .Select(hc => new HoldingCompanyDTO(hc.Id, hc.Name, hc.Address, hc.RegistrationNumber, hc.VatRegistration))
-                .ToListAsync();
-        }*/
 
         public async Task<IEnumerable<HoldingCompanyDTO>> GetOneHoldingCompany(int id)
         {

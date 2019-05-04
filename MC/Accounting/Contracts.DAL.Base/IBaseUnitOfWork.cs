@@ -2,7 +2,7 @@ using System.Threading.Tasks;
 using Contracts.DAL.Base;
 using Contracts.DAL.Base.Repositories;
 
-namespace Contracts
+namespace Contracts.DAL.Base
 {
     public interface IBaseUnitOfWork
     {

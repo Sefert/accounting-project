@@ -25,15 +25,15 @@ namespace DAL.App.DTO
         [StringLength(40, ErrorMessage = "Must less then 40 letters")]
         public string VatRegistration { get; set; }       
         
-        public ICollection<Bank> BankInfos { get; set; }
-        public ICollection<Department> Departments { get; set; } 
+        //public ICollection<Bank> BankInfos { get; set; }
+        //public ICollection<Department> Departments { get; set; } 
         
         //[JsonIgnore]
-        [InverseProperty("Subsidiary")]
-        public ICollection<HoldingCompany> Subsidiaries { get; set; } 
+        //[InverseProperty("Subsidiary")]
+        //public ICollection<HoldingCompany> Subsidiaries { get; set; } 
         
         public int? SubsidiaryId { get; set; }
-        public HoldingCompany Subsidiary { get; set; } 
+        public HoldingCompanyDTO Subsidiary { get; set; } 
         
 
         /*public ICollection<Setting> Settings { get; set; }

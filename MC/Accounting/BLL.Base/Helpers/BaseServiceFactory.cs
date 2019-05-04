@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
-using Contracts;
 using Contracts.BLL.Base.Helpers;
+using Contracts.DAL.Base;
 
 
 namespace BLL.Base.Helpers

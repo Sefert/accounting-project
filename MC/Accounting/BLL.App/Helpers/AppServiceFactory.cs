@@ -1,4 +1,6 @@
+using BLL.App.Services;
 using BLL.Base.Helpers;
+using Contracts.BLL.App.Services;
 using Contracts.DAL.App;
 
 namespace BLL.App.Helpers
@@ -13,6 +15,7 @@ namespace BLL.App.Helpers
         private void RegisterServices()
         {
             // Register all your custom services here!
+            AddToCreationMethods<IHoldingCompanyService>(uow => new HoldingCompanyService(uow));
             //AddToCreationMethods<IPersonService>(uow => new PersonService(uow));
             //AddToCreationMethods<IContactService>(uow => new ContactService(uow));
             //AddToCreationMethods<IContactTypeService>(uow => new ContactTypeService(uow));

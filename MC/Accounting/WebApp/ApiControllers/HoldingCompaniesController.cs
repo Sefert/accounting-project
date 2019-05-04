@@ -60,7 +60,7 @@ namespace WebApp.ApiControllers
                 return BadRequest();
             }
 
-            _bll.HoldingCompanies.Update(BLL.App.Mappers.BLLHoldingCompanyMapper.MapFromDomain(holdingCompany));
+            _bll.HoldingCompanies.Update(BLL.App.Mappers.BLLHoldingCompanyMapper.MapFromDAL(holdingCompany));
             await _bll.SaveChangesAsync();
 
             return NoContent();
@@ -70,7 +70,7 @@ namespace WebApp.ApiControllers
         [HttpPost]
         public async Task<ActionResult<HoldingCompany>> PostHoldingCompany(DAL.App.DTO.HoldingCompanyDTO holdingCompany)
         {
-            await _bll.HoldingCompanies.AddAsync(BLL.App.Mappers.BLLHoldingCompanyMapper.MapFromDomain(holdingCompany));
+            await _bll.HoldingCompanies.AddAsync(BLL.App.Mappers.BLLHoldingCompanyMapper.MapFromDAL(holdingCompany));
             await _bll.SaveChangesAsync();
 
             return CreatedAtAction("GetHoldingCompany", new { id = holdingCompany.Id }, holdingCompany);

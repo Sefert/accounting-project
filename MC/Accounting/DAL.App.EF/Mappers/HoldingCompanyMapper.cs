@@ -33,6 +33,8 @@ namespace DAL.App.EF.Mappers
                 Address = holdingCompany.Address,
                 RegistrationNumber = holdingCompany.RegistrationNumber,
                 VatRegistration = holdingCompany.VatRegistration,
+                SubsidiaryId = holdingCompany.SubsidiaryId,
+                Subsidiary = MapFromDomain(holdingCompany.Subsidiary)
             };
 
             return res;
@@ -47,6 +49,8 @@ namespace DAL.App.EF.Mappers
                 Address = holdingCompany.Address,
                 RegistrationNumber = holdingCompany.RegistrationNumber,
                 VatRegistration = holdingCompany.VatRegistration,
+                SubsidiaryId = holdingCompany.SubsidiaryId,
+                Subsidiary = MapFromDAL(holdingCompany.Subsidiary)
             };
 
             return res;

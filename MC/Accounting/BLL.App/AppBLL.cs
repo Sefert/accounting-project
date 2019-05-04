@@ -17,9 +17,6 @@ namespace BLL.App
             AppUnitOfWork = appUnitOfWork;
         }
 
-        public IHoldingCompanyService HoldingCompanies => ServiceProvider.GetService<IHoldingCompanyService>();
-        //public IContactTypeService ContactTypes => ServiceProvider.GetService<IContactTypeService>();
-        //public IPersonService Persons => ServiceProvider.GetService<IPersonService>();
-        
+        public IHoldingCompanyService HoldingCompanies => ServiceProvider.GetService<IHoldingCompanyService>();       
     }
 }

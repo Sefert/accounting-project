@@ -26,8 +26,10 @@ namespace WebApp.Controllers
         // GET: HoldingCompanies
         public async Task<IActionResult> Index()
         {
-            var appDbContext = await _bll.HoldingCompanies.GetAllHoldingCompaniesAsync();//Include(h => h.Subsidiary);
-            return View((IEnumerable<HoldingCompany>) appDbContext);
+            var holdingCompanies = (await _bll.HoldingCompanies.GetAllHoldingCompaniesAsync())
+                .Select(e => BLL.App.Mappers.BLLHoldingCompanyMapper.MapFromBLL(e))
+                .Select(e => DAL.App.EF.Mappers.HoldingCompanyMapper.MapFromDAL(e));
+            return View(holdingCompanies);
         }
 
         // GET: HoldingCompanies/Details/5
@@ -63,20 +65,21 @@ namespace WebApp.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create([Bind("RegistrationNumber,VatRegistration,SubsidiaryId,Name,Address,Id")] BLLHoldingCompanyDTO holdingCompany)
         {
-            if (ModelState.IsValid)
+            /*if (ModelState.IsValid)
             {
                 await  _bll.HoldingCompanies.AddAsync(holdingCompany);
                 await  _bll.SaveChangesAsync();
                 return RedirectToAction(nameof(Index));
             }
             //ViewData["SubsidiaryId"] = new SelectList(_context.HoldingCompanies, "Id", "Address", holdingCompany.SubsidiaryId);
-            return View(holdingCompany);
+            return View(BLL.App.Mappers.BLLHoldingCompanyMapper.MapFromDAL(holdingCompany));*/
+            throw new NotImplementedException();
         }
 
         // GET: HoldingCompanies/Edit/5
         public async Task<IActionResult> Edit(int? id)
         {
-            if (id == null)
+            /*if (id == null)
             {
                 return NotFound();
             }
@@ -87,7 +90,8 @@ namespace WebApp.Controllers
                 return NotFound();
             }
             //ViewData["SubsidiaryId"] = new SelectList(_context.HoldingCompanies, "Id", "Address", holdingCompany.SubsidiaryId);
-            return View(holdingCompany);
+            return View(holdingCompany);*/
+            throw new NotImplementedException();
         }
 
         // POST: HoldingCompanies/Edit/5
@@ -97,7 +101,7 @@ namespace WebApp.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Edit(int id, [Bind("RegistrationNumber,VatRegistration,SubsidiaryId,Name,Address,Id")] BLLHoldingCompanyDTO holdingCompany)
         {
-            if (id != holdingCompany.Id)
+            /*if (id != holdingCompany.Id)
             {
                 return NotFound();
             }
@@ -105,13 +109,14 @@ namespace WebApp.Controllers
             await  _bll.SaveChangesAsync();
             
             //ViewData["SubsidiaryId"] = new SelectList(_context.HoldingCompanies, "Id", "Address", holdingCompany.SubsidiaryId);
-            return View(holdingCompany);
+            return View(holdingCompany);*/
+            throw new NotImplementedException();
         }
 
         // GET: HoldingCompanies/Delete/5
         public async Task<IActionResult> Delete(int? id)
         {
-            if (id == null)
+            /*if (id == null)
             {
                 return NotFound();
             }
@@ -124,7 +129,8 @@ namespace WebApp.Controllers
                 return NotFound();
             }
 
-            return View(holdingCompany);
+            return View(holdingCompany);*/
+            throw new NotImplementedException();
         }
 
         // POST: HoldingCompanies/Delete/5
