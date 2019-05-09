@@ -8,10 +8,16 @@
 
     <ItemGroup>
         <PackageReference Include="Microsoft.AspNetCore.App" />
+        <PackageReference Include="Microsoft.AspNetCore.Mvc.Versioning" Version="3.1.2" />
+        <PackageReference Include="Microsoft.AspNetCore.Mvc.Versioning.ApiExplorer" Version="3.2.0" />
         <PackageReference Include="Microsoft.AspNetCore.Razor.Design" Version="2.2.0" PrivateAssets="All" />
         <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="2.2.1" />
         <PackageReference Include="Microsoft.VisualStudio.Web.CodeGeneration.Design" Version="2.2.2" />
         <PackageReference Include="Pomelo.EntityFrameworkCore.MySql" Version="2.2.0" />
+        <PackageReference Include="Swashbuckle.AspNetCore" Version="4.0.1" />
+        <PackageReference Include="Swashbuckle.AspNetCore.Swagger" Version="4.0.1" />
+        <PackageReference Include="Swashbuckle.AspNetCore.SwaggerGen" Version="4.0.1" />
+        <PackageReference Include="Swashbuckle.AspNetCore.SwaggerUI" Version="4.0.1" />
     </ItemGroup>
 
     <ItemGroup>
@@ -23,7 +29,14 @@
       <ProjectReference Include="..\Identity\Identity.csproj" />
     </ItemGroup>
 
-    <ItemGroup>
+  <PropertyGroup>
+    <DocumentationFile>bin\$(Configuration)\$(TargetFramework)\WebApp.xml</DocumentationFile>
+    <LangVersion>latest</LangVersion>
+    <NoWarn>$(NoWarn);1591</NoWarn>
+  </PropertyGroup>
+
+
+  <ItemGroup>
       <_ContentIncludedByDefault Remove="Views\BankInfos\Create.cshtml" />
       <_ContentIncludedByDefault Remove="Views\BankInfos\Delete.cshtml" />
       <_ContentIncludedByDefault Remove="Views\BankInfos\Details.cshtml" />
@@ -137,6 +150,11 @@
       <UpToDateCheckInput Remove="Views\Settings\Details.cshtml" />
       <UpToDateCheckInput Remove="Views\Settings\Edit.cshtml" />
       <UpToDateCheckInput Remove="Views\Settings\Index.cshtml" />
+      <UpToDateCheckInput Remove="Views\BankInfos\Create.cshtml" />
+      <UpToDateCheckInput Remove="Views\BankInfos\Delete.cshtml" />
+      <UpToDateCheckInput Remove="Views\BankInfos\Details.cshtml" />
+      <UpToDateCheckInput Remove="Views\BankInfos\Edit.cshtml" />
+      <UpToDateCheckInput Remove="Views\BankInfos\Index.cshtml" />
     </ItemGroup>
 
 </Project>

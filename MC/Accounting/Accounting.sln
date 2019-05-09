@@ -36,6 +36,10 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BLL.App.DTO", "BLL.App.DTO\
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Contracts.Base", "Contracts.Base\Contracts.Base.csproj", "{7D791345-B93C-4394-B360-4A9D7BCF2AC8}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PublicApi.v1", "PublicApi.v1\PublicApi.v1.csproj", "{453A4718-B89C-4D8A-8010-453DB9C287C2}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PublicApi.v1.DTO", "PublicApi.v1.DTO\PublicApi.v1.DTO.csproj", "{853835C5-63F1-49EB-8AF7-6C2D871F78AD}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -98,5 +102,13 @@ Global
 		{7D791345-B93C-4394-B360-4A9D7BCF2AC8}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{7D791345-B93C-4394-B360-4A9D7BCF2AC8}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{7D791345-B93C-4394-B360-4A9D7BCF2AC8}.Release|Any CPU.Build.0 = Release|Any CPU
+		{453A4718-B89C-4D8A-8010-453DB9C287C2}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{453A4718-B89C-4D8A-8010-453DB9C287C2}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{453A4718-B89C-4D8A-8010-453DB9C287C2}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{453A4718-B89C-4D8A-8010-453DB9C287C2}.Release|Any CPU.Build.0 = Release|Any CPU
+		{853835C5-63F1-49EB-8AF7-6C2D871F78AD}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{853835C5-63F1-49EB-8AF7-6C2D871F78AD}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{853835C5-63F1-49EB-8AF7-6C2D871F78AD}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{853835C5-63F1-49EB-8AF7-6C2D871F78AD}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 EndGlobal

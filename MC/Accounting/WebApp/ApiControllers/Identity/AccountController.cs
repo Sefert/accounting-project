@@ -12,6 +12,7 @@ using WebApp.Areas.Identity.Pages.Account;
 
 namespace WebApp.ApiControllers.Identity
 {
+    [ApiVersion( "0.1" )]
     [Route("api/[controller]/[action]")]
     [ApiController]
     public class AccountController : ControllerBase

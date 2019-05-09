@@ -1,21 +1,38 @@
 ﻿using System;
-using System.Linq;
-using System.Runtime.InteropServices;
+using System.ComponentModel;
 using System.Security.Claims;
 
 namespace Identity
 {
     public static class IdentityExtensions
     {
-        //add method to ClaimsPrincipal class
-        public static int GetUserId(this ClaimsPrincipal user)
+        public static int GetUserId(this ClaimsPrincipal principal)
         {
-            var idString = user.Claims.First(c => c.Type == ClaimTypes.NameIdentifier).Value;
-            if (int.TryParse(idString, out var intId))
+            return GetUserId<int>(principal);
+        }
+
+        public static TKey GetUserId<TKey>(this ClaimsPrincipal principal)
+        {
+            if (principal == null)
             {
-                return intId;
+                throw new ArgumentNullException(nameof(principal));
             }
-            throw new ArgumentException();
+
+            string userId = principal.FindFirst(ClaimTypes.NameIdentifier).Value;
+
+            if (typeof(TKey) == typeof(int))
+            {
+                if (!int.TryParse(userId, out _))
+                {
+                    throw new ArgumentException("ClaimsPrincipal NameIdentifier is not of type int!");
+                }
+            }
+
+            return (TKey) Convert.ChangeType(userId, typeof(TKey));
+
+            // this is tiny bit slower, but handles GUID type also
+            // return (TKey) TypeDescriptor.GetConverter(typeof(TKey)).ConvertFromInvariantString(userId);
+
         }
     }
 }

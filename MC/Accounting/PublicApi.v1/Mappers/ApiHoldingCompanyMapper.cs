@@ -1,0 +1,58 @@
+using System;
+using externalDTO = PublicApi.v1.DTO;
+using internalDTO = BLL.App.DTO;
+
+namespace PublicApi.v1.Mappers
+{
+     public class ApiHoldingCompanyMapper
+         {
+             public TOutObject Map<TOutObject>(object inObject)
+                 where TOutObject : class
+             {
+                 if (typeof(TOutObject) == typeof(externalDTO.ApiHoldingCompanyDTO))
+                 {
+                     return MapFromDAL((internalDTO.BLLHoldingCompanyDTO) inObject) as TOutObject;
+                 }
+     
+                 if (typeof(TOutObject) == typeof(internalDTO.BLLHoldingCompanyDTO))
+                 {
+                     return MapFromBLL((externalDTO.ApiHoldingCompanyDTO) inObject) as TOutObject;
+                 }
+     
+                 throw new InvalidCastException($"No conversion from {inObject.GetType().FullName} to {typeof(TOutObject).FullName}");
+             }
+     
+     
+             public static externalDTO.ApiHoldingCompanyDTO MapFromDAL(internalDTO.BLLHoldingCompanyDTO holdingCompany)
+             {
+                 var res = holdingCompany == null ? null : new externalDTO.ApiHoldingCompanyDTO()
+                 {
+                     Id = holdingCompany.Id,
+                     Name = holdingCompany.Name,
+                     Address = holdingCompany.Address,
+                     RegistrationNumber = holdingCompany.RegistrationNumber,
+                     VatRegistration = holdingCompany.VatRegistration,
+                     SubsidiaryId = holdingCompany.SubsidiaryId,
+                     Subsidiary = MapFromDAL(holdingCompany.Subsidiary)
+                 };
+     
+                 return res;
+             }
+             
+             public static internalDTO.BLLHoldingCompanyDTO MapFromBLL(externalDTO.ApiHoldingCompanyDTO holdingCompany)
+             {
+                 var res = holdingCompany == null ? null : new internalDTO.BLLHoldingCompanyDTO()
+                 {
+                     Id = holdingCompany.Id,
+                     Name = holdingCompany.Name,
+                     Address = holdingCompany.Address,
+                     RegistrationNumber = holdingCompany.RegistrationNumber,
+                     VatRegistration = holdingCompany.VatRegistration,
+                     SubsidiaryId = holdingCompany.SubsidiaryId,
+                     Subsidiary = MapFromBLL(holdingCompany.Subsidiary)
+                 };
+     
+                 return res;
+             }
+         }
+}
