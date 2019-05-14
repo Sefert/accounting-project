@@ -179,7 +179,7 @@ namespace WebApp
             });
             
             // Api explorer + OpenAPI/Swagger
-            services.AddVersionedApiExplorer( options => options.GroupNameFormat = "v1.0" );
+            services.AddVersionedApiExplorer( options => options.GroupNameFormat = "'v'VVV" );
             services.AddTransient<IConfigureOptions<SwaggerGenOptions>, ConfigureSwaggerOptions>();
             services.AddSwaggerGen();
 
