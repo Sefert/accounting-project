@@ -124,6 +124,8 @@ namespace WebApp
                     options.Conventions.AuthorizeAreaPage("Identity", "/Account/Logout");
                 });
             
+            services.AddApiVersioning(options => { options.ReportApiVersions = true; });
+            
             services.ConfigureApplicationCookie(options =>
             {
                 options.LoginPath = $"/Identity/Account/Login";
@@ -177,7 +179,7 @@ namespace WebApp
             });
             
             // Api explorer + OpenAPI/Swagger
-            services.AddVersionedApiExplorer( options => options.GroupNameFormat = "'v'VVV" );
+            services.AddVersionedApiExplorer( options => options.GroupNameFormat = "v1.0" );
             services.AddTransient<IConfigureOptions<SwaggerGenOptions>, ConfigureSwaggerOptions>();
             services.AddSwaggerGen();
 

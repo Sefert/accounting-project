@@ -3,6 +3,8 @@ using System.IdentityModel.Tokens.Jwt;
 using System.Threading.Tasks;
 using Domain.Identity;
 using Identity;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.UI.Services;
 using Microsoft.AspNetCore.Mvc;
@@ -12,9 +14,9 @@ using WebApp.Areas.Identity.Pages.Account;
 
 namespace WebApp.ApiControllers.Identity
 {
-    [ApiVersion( "0.1" )]
-    [Route("api/[controller]/[action]")]
     [ApiController]
+    [ApiVersion("1.0")]
+    [Route("api/v{version:apiVersion}/[controller]/[action]")]
     public class AccountController : ControllerBase
     {
         private readonly SignInManager<AppUser> _signInManager;
@@ -41,6 +43,8 @@ namespace WebApp.ApiControllers.Identity
             var appUser = await _userManager.FindByEmailAsync(model.Email);
             if (appUser == null)
             {
+                // user is not found, return 403
+                _logger.LogInformation("User not found.");
                 return StatusCode(403);
             }
             //isPersistent - cookie is made when user logged in, REST has no cookies
@@ -56,6 +60,7 @@ namespace WebApp.ApiControllers.Identity
                     _configuration["JWT:Key"],
                     _configuration["JWT:Issuer"],
                     int.Parse(_configuration["JWT:ExpireDays"]));
+                _logger.LogInformation("Token generated for user");
                 return Ok(new {token = jwt});
             }
 
