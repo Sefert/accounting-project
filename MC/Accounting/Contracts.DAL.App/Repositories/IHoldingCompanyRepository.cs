@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Threading.Tasks;
 using Contracts.DAL.Base.Repositories;
+using Domain;
 using DALAppDTO = DAL.App.DTO;
 
 namespace Contracts.DAL.App.Repositories
@@ -9,12 +10,12 @@ namespace Contracts.DAL.App.Repositories
     {
         //Task<List<DALAppDTO.ContactTypeWithContactCounts>> GetAllWithContactCountAsync();
         Task<IEnumerable<DALAppDTO.HoldingCompanyDTO>> GetAllHoldingCompaniesAsync();
+        Task<DALAppDTO.HoldingCompanyDTO> GetOneHoldingCompany(int id);
     }
     public interface IHoldingCompanyRepository<TDALEntity> : IBaseRepository<TDALEntity>
         where TDALEntity : class, new()
     {        
-        Task<IEnumerable<TDALEntity>> GetHoldingCompanyWithSubsidiariesAsync();
-        Task<IEnumerable<TDALEntity>> GetOneHoldingCompany(int id);
+        Task<IEnumerable<TDALEntity>> GetHoldingCompanyWithSubsidiariesAsync();       
     }
 
 }

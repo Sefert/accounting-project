@@ -28,13 +28,10 @@ namespace DAL.App.EF.Repository
             return await RepositoryDbSet.Include(hc => hc.Subsidiary).Select(e => HoldingCompanyMapper.MapFromDomain(e)).ToListAsync();
         }
 
-        public async Task<IEnumerable<HoldingCompanyDTO>> GetOneHoldingCompany(int id)
-        {
-            return await RepositoryDbSet
-                .Where(hc => hc.Id == id)
-                .Select(hc =>
-                    HoldingCompanyMapper.MapFromDomain(hc))
-                .ToListAsync();
+        public async Task<HoldingCompanyDTO> GetOneHoldingCompany(int id)
+        {            
+            return HoldingCompanyMapper.MapFromDomain(await RepositoryDbSet
+                .FirstOrDefaultAsync(hc => hc.Id == id));
         }
     }
 }

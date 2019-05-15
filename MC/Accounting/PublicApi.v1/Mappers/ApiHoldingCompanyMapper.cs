@@ -11,19 +11,19 @@ namespace PublicApi.v1.Mappers
              {
                  if (typeof(TOutObject) == typeof(externalDTO.ApiHoldingCompanyDTO))
                  {
-                     return MapFromDAL((internalDTO.BLLHoldingCompanyDTO) inObject) as TOutObject;
+                     return MapFromBLL((internalDTO.BLLHoldingCompanyDTO) inObject) as TOutObject;
                  }
      
                  if (typeof(TOutObject) == typeof(internalDTO.BLLHoldingCompanyDTO))
                  {
-                     return MapFromBLL((externalDTO.ApiHoldingCompanyDTO) inObject) as TOutObject;
+                     return MapFromExternal((externalDTO.ApiHoldingCompanyDTO) inObject) as TOutObject;
                  }
      
                  throw new InvalidCastException($"No conversion from {inObject.GetType().FullName} to {typeof(TOutObject).FullName}");
              }
      
      
-             public static externalDTO.ApiHoldingCompanyDTO MapFromDAL(internalDTO.BLLHoldingCompanyDTO holdingCompany)
+             public static externalDTO.ApiHoldingCompanyDTO MapFromBLL(internalDTO.BLLHoldingCompanyDTO holdingCompany)
              {
                  var res = holdingCompany == null ? null : new externalDTO.ApiHoldingCompanyDTO()
                  {
@@ -33,13 +33,13 @@ namespace PublicApi.v1.Mappers
                      RegistrationNumber = holdingCompany.RegistrationNumber,
                      VatRegistration = holdingCompany.VatRegistration,
                      SubsidiaryId = holdingCompany.SubsidiaryId,
-                     Subsidiary = MapFromDAL(holdingCompany.Subsidiary)
+                     Subsidiary = MapFromBLL(holdingCompany.Subsidiary)
                  };
      
                  return res;
              }
              
-             public static internalDTO.BLLHoldingCompanyDTO MapFromBLL(externalDTO.ApiHoldingCompanyDTO holdingCompany)
+             public static internalDTO.BLLHoldingCompanyDTO MapFromExternal(externalDTO.ApiHoldingCompanyDTO holdingCompany)
              {
                  var res = holdingCompany == null ? null : new internalDTO.BLLHoldingCompanyDTO()
                  {
@@ -49,7 +49,7 @@ namespace PublicApi.v1.Mappers
                      RegistrationNumber = holdingCompany.RegistrationNumber,
                      VatRegistration = holdingCompany.VatRegistration,
                      SubsidiaryId = holdingCompany.SubsidiaryId,
-                     Subsidiary = MapFromBLL(holdingCompany.Subsidiary)
+                     Subsidiary = MapFromExternal(holdingCompany.Subsidiary)
                  };
      
                  return res;

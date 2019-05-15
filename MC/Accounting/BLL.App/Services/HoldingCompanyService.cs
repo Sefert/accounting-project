@@ -7,6 +7,8 @@ using BLL.Base.Services;
 using Contracts.BLL.App.Services;
 using Contracts.BLL.Base.Mappers;
 using Contracts.DAL.App;
+using Contracts.DAL.App.Repositories;
+using DAL.App.DTO;
 
 namespace BLL.App.Services
 {
@@ -32,9 +34,9 @@ namespace BLL.App.Services
             throw new System.NotImplementedException();
         }
 
-        public async Task<IEnumerable<BLLHoldingCompanyDTO>> GetOneHoldingCompany(int id)
+        public async Task<BLLHoldingCompanyDTO> GetOneHoldingCompany(int id)
         {
-            throw new System.NotImplementedException();
+            return BLLHoldingCompanyMapper.MapFromDAL(await Uow.HoldingCompanies.GetOneHoldingCompany(id));
         }
     }
 

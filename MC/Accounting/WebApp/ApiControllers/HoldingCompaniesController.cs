@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using System.Threading.Tasks;
 using Contracts.BLL.App;
 using Contracts.DAL.App;
@@ -24,9 +25,10 @@ namespace WebApp.ApiControllers
 
         // GET: api/HoldingCompanies
         [HttpGet]
-        public async Task<ActionResult<IEnumerable<BLL.App.DTO.BLLHoldingCompanyDTO>>> GetHoldingCompanies()
+        public async Task<ActionResult<IEnumerable<PublicApi.v1.DTO.ApiHoldingCompanyDTO>>> GetHoldingCompanies()
         {
-            return Ok(await _bll.HoldingCompanies.GetAllHoldingCompaniesAsync());
+            return (await _bll.HoldingCompanies.GetAllHoldingCompaniesAsync())
+                .Select(e => PublicApi.v1.Mappers.ApiHoldingCompanyMapper.MapFromBLL(e)).ToList();                
         }
         
         
@@ -40,28 +42,28 @@ namespace WebApp.ApiControllers
 
         // GET: api/HoldingCompanies/5
         [HttpGet("{id}")]
-        public async Task<ActionResult<IEnumerable<BLL.App.DTO.BLLHoldingCompanyDTO>>> GetHoldingCompany(int id)
+        public async Task<ActionResult<PublicApi.v1.DTO.ApiHoldingCompanyDTO>> GetHoldingCompany(int id)
         {
-            var holdingCompany = await _bll.HoldingCompanies.GetOneHoldingCompany(id);
+            var holdingCompany = PublicApi.v1.Mappers.ApiHoldingCompanyMapper.MapFromBLL(await _bll.HoldingCompanies.GetOneHoldingCompany(id));
 
             if (holdingCompany == null)
             {
                 return NotFound();
             }
 
-            return Ok(holdingCompany);
+            return holdingCompany;
         }
 
         // PUT: api/HoldingCompanies/5
         [HttpPut("{id}")]
-        public async Task<IActionResult> PutHoldingCompany(int id, DAL.App.DTO.HoldingCompanyDTO holdingCompany)
+        public async Task<IActionResult> PutHoldingCompany(int id, PublicApi.v1.DTO.ApiHoldingCompanyDTO holdingCompany)
         {
             if (id != holdingCompany.Id)
             {
                 return BadRequest();
             }
 
-            _bll.HoldingCompanies.Update(BLL.App.Mappers.BLLHoldingCompanyMapper.MapFromDAL(holdingCompany));
+            _bll.HoldingCompanies.Update(PublicApi.v1.Mappers.ApiHoldingCompanyMapper.MapFromExternal(holdingCompany));
             await _bll.SaveChangesAsync();
 
             return NoContent();
