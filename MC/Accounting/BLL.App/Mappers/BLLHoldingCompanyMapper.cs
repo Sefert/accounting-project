@@ -35,7 +35,7 @@ namespace BLL.App.Mappers
                 RegistrationNumber = holdingCompany.RegistrationNumber,
                 VatRegistration = holdingCompany.VatRegistration,
                 SubsidiaryId = holdingCompany.SubsidiaryId,
-                Subsidiary = MapFromDAL(holdingCompany.Subsidiary)
+                //Subsidiary = MapFromDAL(holdingCompany.Subsidiary)
             };
 
             return res;
@@ -51,7 +51,7 @@ namespace BLL.App.Mappers
                 RegistrationNumber = holdingCompany.RegistrationNumber,
                 VatRegistration = holdingCompany.VatRegistration,
                 SubsidiaryId = holdingCompany.SubsidiaryId,
-                Subsidiary = MapFromBLL(holdingCompany.Subsidiary)
+                //Subsidiary = MapFromBLL(holdingCompany.Subsidiary)
             };
 
             return res;

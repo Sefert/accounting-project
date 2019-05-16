@@ -7,13 +7,14 @@ using Microsoft.AspNetCore.Mvc;
 using Domain;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Http;
 
 namespace WebApp.ApiControllers
 {
     [ApiController]
     [ApiVersion("1.0")]
     [Route("api/v{version:apiVersion}/[controller]")]   
-    [Authorize(AuthenticationSchemes = JwtBearerDefaults.AuthenticationScheme)]
+    //[Authorize(AuthenticationSchemes = JwtBearerDefaults.AuthenticationScheme)]
     public class HoldingCompaniesController : ControllerBase
     {
         private readonly IAppBLL _bll;
@@ -58,6 +59,7 @@ namespace WebApp.ApiControllers
         [HttpPut("{id}")]
         public async Task<IActionResult> PutHoldingCompany(int id, PublicApi.v1.DTO.ApiHoldingCompanyDTO holdingCompany)
         {
+            
             if (id != holdingCompany.Id)
             {
                 return BadRequest();
@@ -71,25 +73,31 @@ namespace WebApp.ApiControllers
 
         // POST: api/HoldingCompanies
         [HttpPost]
-        public async Task<ActionResult<HoldingCompany>> PostHoldingCompany(DAL.App.DTO.HoldingCompanyDTO holdingCompany)
+        [ProducesResponseType(StatusCodes.Status201Created)]
+        [ProducesResponseType(StatusCodes.Status400BadRequest)]
+        public async Task<ActionResult<PublicApi.v1.DTO.ApiHoldingCompanyDTO>> PostHoldingCompany(PublicApi.v1.DTO.ApiHoldingCompanyDTO holdingCompany)
         {
-            await _bll.HoldingCompanies.AddAsync(BLL.App.Mappers.BLLHoldingCompanyMapper.MapFromDAL(holdingCompany));
+            holdingCompany = PublicApi.v1.Mappers.ApiHoldingCompanyMapper.MapFromBLL(
+                _bll.HoldingCompanies.Add(PublicApi.v1.Mappers.ApiHoldingCompanyMapper.MapFromExternal(holdingCompany)));
+            //_bll.HoldingCompanies.Add(PublicApi.v1.Mappers.ApiHoldingCompanyMapper.MapFromExternal(holdingCompany));
             await _bll.SaveChangesAsync();
-
+            holdingCompany = PublicApi.v1.Mappers.ApiHoldingCompanyMapper.MapFromBLL(
+                _bll.HoldingCompanies.GetUpdatesAfterUOWSaveChanges(PublicApi.v1.Mappers.ApiHoldingCompanyMapper.MapFromExternal(holdingCompany)));
             return CreatedAtAction("GetHoldingCompany", new { id = holdingCompany.Id }, holdingCompany);
         }
 
         // DELETE: api/HoldingCompanies/5
         [HttpDelete("{id}")]
-        public async Task<ActionResult<HoldingCompany>> DeleteHoldingCompany(int id)
+        public async Task<ActionResult<PublicApi.v1.DTO.ApiHoldingCompanyDTO>> DeleteHoldingCompany(int id)
         {
-            var holdingCompany = await _bll.HoldingCompanies.FindAsync(id);
+            //var holdingCompany = await _bll.HoldingCompanies.FindAsync(id);
+            var holdingCompany = PublicApi.v1.Mappers.ApiHoldingCompanyMapper.MapFromBLL(await _bll.HoldingCompanies.FindAsync(id));
             if (holdingCompany == null)
             {
                 return NotFound();
             }
 
-            _bll.HoldingCompanies.Remove(holdingCompany);
+            _bll.HoldingCompanies.Remove(holdingCompany.Id);
             await _bll.SaveChangesAsync();
 
             return NoContent();

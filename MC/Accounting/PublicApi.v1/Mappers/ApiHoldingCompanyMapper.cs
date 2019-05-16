@@ -33,7 +33,7 @@ namespace PublicApi.v1.Mappers
                      RegistrationNumber = holdingCompany.RegistrationNumber,
                      VatRegistration = holdingCompany.VatRegistration,
                      SubsidiaryId = holdingCompany.SubsidiaryId,
-                     Subsidiary = MapFromBLL(holdingCompany.Subsidiary)
+                     //Subsidiary = MapFromBLL(holdingCompany.Subsidiary)
                  };
      
                  return res;
@@ -49,7 +49,7 @@ namespace PublicApi.v1.Mappers
                      RegistrationNumber = holdingCompany.RegistrationNumber,
                      VatRegistration = holdingCompany.VatRegistration,
                      SubsidiaryId = holdingCompany.SubsidiaryId,
-                     Subsidiary = MapFromExternal(holdingCompany.Subsidiary)
+                     //Subsidiary = MapFromExternal(holdingCompany.Subsidiary)
                  };
      
                  return res;

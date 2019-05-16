@@ -27,6 +27,6 @@ namespace BLL.App.DTO
         public string VatRegistration { get; set; }       
         
         public int? SubsidiaryId { get; set; }
-        public BLLHoldingCompanyDTO Subsidiary { get; set; } 
+        //public BLLHoldingCompanyDTO Subsidiary { get; set; } 
     }
 }

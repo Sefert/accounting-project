@@ -23,6 +23,6 @@ namespace PublicApi.v1.DTO
         public string VatRegistration { get; set; }       
         
         public int? SubsidiaryId { get; set; }
-        public ApiHoldingCompanyDTO Subsidiary { get; set; } 
+        //public ApiHoldingCompanyDTO Subsidiary { get; set; } 
     }
 }
