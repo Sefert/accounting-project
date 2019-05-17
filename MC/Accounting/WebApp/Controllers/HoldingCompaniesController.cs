@@ -10,6 +10,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using DAL;
+using DAL.App.EF;
 using Domain;
 
 namespace WebApp.Controllers
@@ -17,10 +18,12 @@ namespace WebApp.Controllers
     public class HoldingCompaniesController : Controller
     {
         private readonly IAppBLL _bll;
+        private readonly AppDbContext _context;
 
-        public HoldingCompaniesController(IAppBLL bll)
+        public HoldingCompaniesController(IAppBLL bll, AppDbContext context)
         {
             _bll = bll;
+            _context = context;
         }
 
         // GET: HoldingCompanies
@@ -138,9 +141,9 @@ namespace WebApp.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> DeleteConfirmed(int id)
         {
-            var holdingCompany = await  _bll.HoldingCompanies.FindAsync(id);
-            _bll.HoldingCompanies.Remove(holdingCompany);
-            await  _bll.SaveChangesAsync();
+            var hc = await _context.HoldingCompanies.FindAsync(id);
+            _context.HoldingCompanies.Remove(hc);
+            await _context.SaveChangesAsync();
             return RedirectToAction(nameof(Index));
         }
     }

@@ -34,15 +34,15 @@
           ${company.address}
         </td>
         <td>
-          ${company.registration}
+          ${company.registrationNumber}
         </td>
         <td>
           ${company.vatRegistration}
         </td>
         <td>
           <a route-href="route: companyEdit; params.bind: {id: company.id}">Edit</a> |
-          <!--<a route-href="route: companiesDetails; params.bind: {id: company.id}">Details</a> |
-          <a route-href="route: companiiesDelete; params.bind: {id: company.id}">Delete</a>-->
+          <!--<a route-href="route: companiesDetails; params.bind: {id: company.id}">Details</a> |-->
+          <button click.trigger="openDeleteModal(company)">Delete</button>
         </td>
       </tr>
       </tbody>

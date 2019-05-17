@@ -1,44 +1,26 @@
 import {LogManager, autoinject, View} from "aurelia-framework";
-import {RouterConfiguration, Router} from 'aurelia-router';
-import {BankService} from "../services/bank-service";
-import {IBank} from "../interfaces/IBank";
-import {json} from "aurelia-fetch-client";
+import {DialogController} from 'aurelia-dialog';
+import {ICompany} from "../interfaces/ICompany";
 
-export var log = LogManager.getLogger('app.banks.delete');
+export var log = LogManager.getLogger('app.holdingCompanies.delete');
 
 @autoinject
 export class Delete {
-
-  private banks: IBank[];
-
-  constructor(private bankService: BankService){
-    log.debug('constructor');
+  controller : DialogController;
+  holdingCompany : ICompany;
+  constructor(controller : DialogController){
+    this.controller = controller;
   }
-
-  created(owningView: View, myView: View){
-    log.debug('created');
+  activate(holdingCompany : ICompany){
+    this.holdingCompany = holdingCompany;
   }
-
-  bind(bindingContext: Object, overrideContext: Object){
-    log.debug('bind');
-  }
-
-  attached(){
-    log.debug('attached');
-    this.bankService.fetchAll().then(
-      jsonData => {
-        this.banks = jsonData;
+  /*ok(){
+    this.companyService.delete(this.holdingCompany.id).then(response => {
+      if (response.status == 204 || response.status == 200) {
+        this.router.navigateToRoute("companiesIndex");
+      } else {
+        log.debug('response', response);
       }
-    );
-
-  }
-
-  detached(){
-    log.debug('detached');
-  }
-
-  unbind(){
-    log.debug('unbind');
-  }
-
+    });
+  }*/
 }

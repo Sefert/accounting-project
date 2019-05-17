@@ -19,7 +19,10 @@ export function configure(aurelia: Aurelia) {
     .standardConfiguration()
     .developmentLogging()
     // Install and configure the plugin
-    .plugin(PLATFORM.moduleName('aurelia-materialize-bridge'),  (b: any)  => b.useAll());
+    .plugin(PLATFORM.moduleName('aurelia-materialize-bridge'),  (b: any)  => b.useAll())
+    .plugin(PLATFORM.moduleName('aurelia-dialog'), (configuration: any) => {
+      // use only attach-focus
+      configuration.useResource('attach-focus')});
   
   aurelia.start().then(() => aurelia.setRoot(PLATFORM.moduleName('main-router')));
 }

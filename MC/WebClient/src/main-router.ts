@@ -39,7 +39,7 @@ export class MainRouter {
       {route: ['companies/subsidiaries', 'companies/subsidiaries/index'], name: 'subsidiaries' + 'Index', moduleId: PLATFORM.moduleName('holdingCompanies/subsidiaries/index'), nav: true, title: 'Subsidiaries'},
       {route: 'companies/create', name: 'company' + 'Create', moduleId: PLATFORM.moduleName('holdingCompanies/create'), nav: false, title: 'HoldingCompanies'},
       {route: 'companies/edit/:id', name: 'company' + 'Edit', moduleId: PLATFORM.moduleName('holdingCompanies/edit'), nav: false, title: 'HoldingCompanies'},
-      //{route: 'companies/delete/:id', name: 'companies' + 'Delete', moduleId: PLATFORM.moduleName('companies/delete'), nav: false, title: 'HoldingCompanies'},
+      {route: 'companies/delete/:id', name: 'company' + 'Delete', moduleId: PLATFORM.moduleName('holdingCompanies/delete'), nav: false, title: 'HoldingCompanies'},
       //{route: 'companies/details/:id', name: 'companies' + 'Details', moduleId: PLATFORM.moduleName('companies/details'), nav: false, title: 'HoldingCompanies'}
     ]);
   }

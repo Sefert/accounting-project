@@ -83,7 +83,11 @@ namespace WebApp.ApiControllers
             await _bll.SaveChangesAsync();
             holdingCompany = PublicApi.v1.Mappers.ApiHoldingCompanyMapper.MapFromBLL(
                 _bll.HoldingCompanies.GetUpdatesAfterUOWSaveChanges(PublicApi.v1.Mappers.ApiHoldingCompanyMapper.MapFromExternal(holdingCompany)));
-            return CreatedAtAction("GetHoldingCompany", new { id = holdingCompany.Id }, holdingCompany);
+            return CreatedAtAction("GetHoldingCompany", new
+            {
+                version = HttpContext.GetRequestedApiVersion().ToString(),
+                id = holdingCompany.Id
+            }, holdingCompany);
         }
 
         // DELETE: api/HoldingCompanies/5
