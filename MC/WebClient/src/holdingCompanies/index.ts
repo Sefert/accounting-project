@@ -5,6 +5,7 @@ import {ICompany} from "../interfaces/ICompany";
 import {CompanyService} from "../services/company-service";
 import {RouteConfig, NavigationInstruction, Router} from "aurelia-router";
 import {Delete} from "./delete";
+import {DeleteModal} from "../components/delete-modal";
 import {DialogCancelableOperationResult} from "aurelia-dialog/dist/native-modules/dialog-result";
 
 
@@ -29,14 +30,14 @@ export class Index {
   }
 
   openDeleteModal(company: ICompany) {
-    this.dialogService.open( {viewModel: Delete, model: company}).whenClosed(openDialogResult => {
+    this.dialogService.open( {viewModel: DeleteModal, model: company}).whenClosed(openDialogResult => {
       console.log(openDialogResult);
 
       // Promise for the result is stored in openDialogResult.closeResult property
       if (!openDialogResult.wasCancelled) {
-        console.log('Deleted')
         this.companyService.delete(company.id).then(response => {
           if (response.status == 204 || response.status == 200) {
+            console.log('Deleted');
             this.router.navigateToRoute("companiesIndex");
           } else {
             log.debug('response', response);
