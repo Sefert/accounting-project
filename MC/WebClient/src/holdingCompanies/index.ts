@@ -1,12 +1,9 @@
 import {DialogService, DialogController} from 'aurelia-dialog';
-import {inject} from 'aurelia-framework';
 import {LogManager, View, autoinject} from "aurelia-framework";
 import {ICompany} from "../interfaces/ICompany";
 import {CompanyService} from "../services/company-service";
 import {RouteConfig, NavigationInstruction, Router} from "aurelia-router";
-import {Delete} from "./delete";
 import {DeleteModal} from "../components/delete-modal";
-import {DialogCancelableOperationResult} from "aurelia-dialog/dist/native-modules/dialog-result";
 
 
 export var log = LogManager.getLogger('app.companies.index');
@@ -17,13 +14,11 @@ export class Index {
 
   private companies: ICompany[] = [];
   private router: Router;
-  private company: ICompany;
   
   constructor(
     private companyService: CompanyService,
     private dialogService: DialogService,
-    private controller: DialogController,
-    private dcor: DialogCancelableOperationResult)
+    private controller: DialogController)
   {
     this.controller = controller;
     log.debug('constructor');
