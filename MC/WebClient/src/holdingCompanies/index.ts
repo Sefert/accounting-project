@@ -4,6 +4,7 @@ import {ICompany} from "../interfaces/ICompany";
 import {CompanyService} from "../services/company-service";
 import {RouteConfig, NavigationInstruction, Router} from "aurelia-router";
 import {DeleteModal} from "../components/delete-modal";
+import {observable} from "aurelia-typed-observable-plugin";
 
 
 export var log = LogManager.getLogger('app.companies.index');
@@ -14,6 +15,7 @@ export class Index {
 
   private companies: ICompany[] = [];
   private router: Router;
+  @observable private editCompany : ICompany;
   
   constructor(
     private companyService: CompanyService,
@@ -33,7 +35,8 @@ export class Index {
         this.companyService.delete(company.id).then(response => {
           if (response.status == 204 || response.status == 200) {
             console.log('Deleted');
-            this.router.navigateToRoute("companiesIndex");
+            this.removeCompany(company);
+            //this.router.navigateToRoute("companiesIndex");
           } else {
             log.debug('response', response);
           }
@@ -46,6 +49,23 @@ export class Index {
       }).then();
   }
   
+  editCompanyCommand(company: ICompany){
+    this.editCompany = company;
+    console.log(company);
+  }
+  
+  //https://stackoverflow.com/questions/15292278/how-do-i-remove-an-array-item-in-typescript?rq=1
+  removeCompany(company: ICompany): void {
+    this.companies= this.companies.filter(c => c !== company);
+  }
+  
+  getCompanies(){
+    return this.companies;
+  }
+
+  getEditCompany(){
+    return this.editCompany;
+  }
   
   created(owningView: View, myView: View){
     log.debug('created');
@@ -57,13 +77,16 @@ export class Index {
 
   attached(){
     log.debug('attached');
-    this.companyService.fetchAll().then(
-      jsonData => {
-        log.debug('jsonData', jsonData);
-        this.companies = jsonData;
-      }
-    );
-    
+    if(this.companies.length == 0) {
+      this.companyService.fetchAll().then(
+        jsonData => {
+          log.debug('jsonData', jsonData);
+          this.companies = jsonData;
+        }
+      );
+    }
+    this.getCompanies();
+    this.getEditCompany();
   }
 
   detached(){
