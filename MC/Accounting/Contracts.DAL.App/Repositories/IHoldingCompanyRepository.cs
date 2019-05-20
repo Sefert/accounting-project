@@ -11,11 +11,11 @@ namespace Contracts.DAL.App.Repositories
         //Task<List<DALAppDTO.ContactTypeWithContactCounts>> GetAllWithContactCountAsync();
         Task<IEnumerable<DALAppDTO.HoldingCompanyDTO>> GetAllHoldingCompaniesAsync();
         Task<DALAppDTO.HoldingCompanyDTO> GetOneHoldingCompany(int id);
+        Task<IEnumerable<DALAppDTO.HoldingCompanyDTO>> GetHoldingCompanySubsidiariesAsync(int id);
     }
     public interface IHoldingCompanyRepository<TDALEntity> : IBaseRepository<TDALEntity>
         where TDALEntity : class, new()
     {        
-        Task<IEnumerable<TDALEntity>> GetHoldingCompanyWithSubsidiariesAsync();       
+        Task<IEnumerable<TDALEntity>> GetHoldingCompanyWithSubsidiariesAsync();
     }
-
 }

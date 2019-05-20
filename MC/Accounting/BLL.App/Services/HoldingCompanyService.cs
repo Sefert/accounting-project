@@ -28,13 +28,14 @@ namespace BLL.App.Services
 
         public async Task<IEnumerable<BLLHoldingCompanyDTO>> GetHoldingCompanySubsidiariesAsync(int id)
         {
-            throw new System.NotImplementedException();
+            return (await Uow.HoldingCompanies.GetHoldingCompanySubsidiariesAsync(id)).Select(e => BLLHoldingCompanyMapper.MapFromDAL(e));
         }
 
         public async Task<BLLHoldingCompanyDTO> GetOneHoldingCompany(int id)
         {
             return BLLHoldingCompanyMapper.MapFromDAL(await Uow.HoldingCompanies.GetOneHoldingCompany(id));
         }
+        
     }
 
 }

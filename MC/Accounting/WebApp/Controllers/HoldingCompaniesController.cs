@@ -141,7 +141,8 @@ namespace WebApp.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> DeleteConfirmed(int id)
         {
-            var hc = await _context.HoldingCompanies.FindAsync(id);
+            var hc = await _context.HoldingCompanies.FirstOrDefaultAsync(su => su.Subsidiary.Id == id);
+            
             _context.HoldingCompanies.Remove(hc);
             await _context.SaveChangesAsync();
             return RedirectToAction(nameof(Index));

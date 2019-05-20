@@ -5,6 +5,7 @@ import {CompanyService} from "../services/company-service";
 import {RouteConfig, NavigationInstruction, Router} from "aurelia-router";
 import {DeleteModal} from "../components/delete-modal";
 import {observable} from "aurelia-typed-observable-plugin";
+import {SharedService} from "../services/shared-service";
 
 
 export var log = LogManager.getLogger('app.companies.index');
@@ -14,13 +15,14 @@ export var log = LogManager.getLogger('app.companies.index');
 export class Index {
 
   private companies: ICompany[] = [];
-  private router: Router;
-  @observable private editCompany : ICompany;
+  @observable private editCompany : ICompany | null;
   
   constructor(
     private companyService: CompanyService,
     private dialogService: DialogService,
-    private controller: DialogController)
+    private controller: DialogController,
+    private sharedCompany: SharedService<ICompany>,
+    private router: Router)
   {
     this.controller = controller;
     log.debug('constructor');
@@ -49,11 +51,33 @@ export class Index {
       }).then();
   }
   
+  getSubsidiaries(company: ICompany){
+    this.sharedCompany.obj = company;
+    this.router.navigateToRoute("companiesSubsidiaries", {id: company.id});
+  }
   editCompanyCommand(company: ICompany){
     this.editCompany = company;
     console.log(company);
   }
+
+  saveCompany(company: ICompany):void{
+    log.debug('company', company);
+    this.companyService.put(company!).then(
+      response => {
+        if (response.status == 204 || response.status == 200){
+          this.editCompany = null;
+          this.removeCompany(company);
+          this.companies.push(company);
+        } else {
+          log.error('Error in response!', response);
+        }
+      }
+    );
+  }
   
+  cancelSaveCompany():void{
+    this.editCompany = null;
+  }
   //https://stackoverflow.com/questions/15292278/how-do-i-remove-an-array-item-in-typescript?rq=1
   removeCompany(company: ICompany): void {
     this.companies= this.companies.filter(c => c !== company);

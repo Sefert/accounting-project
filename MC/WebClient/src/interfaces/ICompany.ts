@@ -5,5 +5,5 @@ export interface ICompany extends IBaseEntity{
   "address": string,
   "registrationNumber": string | null,
   "vatRegistration": string | null
-  //"subsidiaryId": number | null
+  "subsidiaryId": number | null
 }

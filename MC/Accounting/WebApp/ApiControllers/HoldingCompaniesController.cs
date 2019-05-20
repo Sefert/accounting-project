@@ -32,13 +32,13 @@ namespace WebApp.ApiControllers
                 .Select(e => PublicApi.v1.Mappers.ApiHoldingCompanyMapper.MapFromBLL(e)).ToList();                
         }
         
-        
-        // GET: api/HoldingCompanies/Subsidiaries
-        /*[HttpGet("{Subsidiaries}")]
-        public async Task<ActionResult<IEnumerable<HoldingCompanyDTO>>> GetHoldingCompanySubsidiaries(int id)
+         //GET: api/HoldingCompanies/Subsidiaries
+        [HttpGet("Subsidiaries/{id}")]
+        public async Task<ActionResult<IEnumerable<PublicApi.v1.DTO.ApiHoldingCompanyDTO>>> GetHoldingCompanySubsidiaries(int id)
         {
-            return Ok(await _uow.HoldingCompanies.GetHoldingCompanySubsidiariesAsync(id));
-        }*/
+            return (await _bll.HoldingCompanies.GetHoldingCompanySubsidiariesAsync(id))
+                .Select(e => PublicApi.v1.Mappers.ApiHoldingCompanyMapper.MapFromBLL(e)).ToList(); 
+        }
 
 
         // GET: api/HoldingCompanies/5

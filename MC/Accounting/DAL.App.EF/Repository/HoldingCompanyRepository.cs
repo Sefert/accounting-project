@@ -19,10 +19,19 @@ namespace DAL.App.EF.Repository
         {
             return await RepositoryDbSet
                 //take a list of objects iterate over it and return list of smt else
+                .Where(hc => HoldingCompanyMapper.MapFromDomain(hc).SubsidiaryId == null)
                 .Select(hc => HoldingCompanyMapper.MapFromDomain(hc))
                 .ToListAsync();
         }
 
+        public async Task<IEnumerable<HoldingCompanyDTO>> GetHoldingCompanySubsidiariesAsync(int id)
+        {
+            return await RepositoryDbSet
+                .Where(hc => HoldingCompanyMapper.MapFromDomain(hc).SubsidiaryId == id)
+                .Select(hc => HoldingCompanyMapper.MapFromDomain(hc.Subsidiary))
+                .ToListAsync();
+        }
+        
         public async Task<IEnumerable<HoldingCompanyDTO>>  GetHoldingCompanyWithSubsidiariesAsync()
         {
             return await RepositoryDbSet
