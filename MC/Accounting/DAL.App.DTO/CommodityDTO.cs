@@ -1,20 +1,33 @@
+using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 using Domain;
 
 namespace DAL.App.DTO
 {
     public class CommodityDTO
     {
-        public CommodityDTO(string itemName, decimal netValue, string unitType, int id)
-        {
-            Id = id;
-            ItemName = itemName;
-            NetValue = netValue;
-            UnitType = unitType;
-        }
-
         public int Id { get; set; }
+        
+        [Required]
+        [StringLength(100, MinimumLength = 3, ErrorMessage = "Must be between 3 and 100 character in length.")]
         public string ItemName { get; set; }
+        
+        [Column(TypeName = "decimal(14,3)")]
         public decimal NetValue { get; set; }
+        
+        [Required]
+        [MaxLength(20)]
         public string UnitType { get; set; }
+        
+        public int? HoldingCompanyId { get; set; }
+        public HoldingCompanyDTO HoldingCompany { get; set; }
+        
+        public int? DepartmentId { get; set; }
+        public DepartmentDTO Department { get; set; }
+        
+        //TODO: fix this
+        //public int? CommoditiesId { get; set; }
+        //public Commodity Commodities { get; set; }       
     }
 }

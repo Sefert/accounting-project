@@ -1,20 +1,24 @@
 using System;
+using System.ComponentModel.DataAnnotations;
 using Domain;
 
 namespace DAL.App.DTO
 {
     public class CompanyPersonDTO
     {
-        public CompanyPersonDTO(int id, DateTime startDate, DateTime? endDate)
-        {
-            EndDate = endDate;
-            StartDate = startDate;
-            Id = id;
-        }
-
         public int Id { get; set; }
-        public DateTime StartDate { get; set; }        
+        [Required]
+        public DateTime StartDate { get; set; }
+        
         public DateTime? EndDate { get; set; }
         
+        public int? PersonId { get; set; }
+        public PersonDTO Person { get; set; }
+        
+        public int HoldingCompanyId { get; set; }
+        public HoldingCompanyDTO HoldingCompany { get; set; }
+        
+        public int? DepartmentId { get; set; }
+        public DepartmentDTO Department { get; set; }
     }
 }
