@@ -1,33 +1,40 @@
 <template>
   <div class="justify-content-center" if.bind="appConfig.jwt != null">
-    <p class="float-left txt">Index</p>
+    <p class="float-left txt">Holding companies</p>
     <p class="float-md-right txt">
       <a route-href="route: companyCreate">Create New</a>
     </p>
     
-    <table class="table table-sm txt">
+    <table class="table table-responsive-sm txt">
       <thead>
       <tr>
-        <th>
+        <th style="vertical-align: middle">
           Name
         </th>
-        <th>
+        <th style="vertical-align: middle">
           Address
         </th>
-        <th>
+        <th style="vertical-align: middle">
           Registration
         </th>
-        <th>
+        <th style="vertical-align: middle">
           VAT
         </th>
-        <th>
+        <th style="vertical-align: middle">
+          <form class="nav-wrapper">
+            <div class="input-field">
+              <input id="search" type="search" required value.bind="query & debounce:200">
+              <label class="label-icon" for="search"><i class="material-icons">search</i></label>
+              <i class="material-icons">close</i>
+            </div>
+          </form>
         </th>
       </tr>
       </thead>
 
       <tbody>
-      <tr class="txt center-align" repeat.for="company of companies" model.bind="editCompany">
-        <td style="vertical-align: middle;" if.bind="editCompany !== company">
+      <tr class="txt center-align" repeat.for="company of showedCompanies" model.bind="editCompany">
+        <td style="vertical-align: middle" if.bind="editCompany !== company">
           ${company.name}
         </td>
         <td style="vertical-align: middle" show.bind="editCompany === company">

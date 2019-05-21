@@ -15,7 +15,9 @@ export var log = LogManager.getLogger('app.companies.index');
 export class Index {
 
   private companies: ICompany[] = [];
+  private showedCompanies: ICompany[] = [];
   @observable private editCompany : ICompany | null;
+  @observable query : any;
   
   constructor(
     private companyService: CompanyService,
@@ -68,6 +70,7 @@ export class Index {
           this.editCompany = null;
           this.removeCompany(company);
           this.companies.push(company);
+          this.showedCompanies.push(company);
         } else {
           log.error('Error in response!', response);
         }
@@ -81,14 +84,19 @@ export class Index {
   //https://stackoverflow.com/questions/15292278/how-do-i-remove-an-array-item-in-typescript?rq=1
   removeCompany(company: ICompany): void {
     this.companies= this.companies.filter(c => c !== company);
+    this.showedCompanies = this.companies;
   }
   
   getCompanies(){
-    return this.companies;
+    return this.showedCompanies;
   }
 
   getEditCompany(){
     return this.editCompany;
+  }
+
+  queryChanged(){
+    this.showedCompanies= this.companies.filter(c => c.name.includes(this.query));
   }
   
   created(owningView: View, myView: View){
@@ -106,6 +114,7 @@ export class Index {
         jsonData => {
           log.debug('jsonData', jsonData);
           this.companies = jsonData;
+          this.showedCompanies = this.companies;
         }
       );
     }
