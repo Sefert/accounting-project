@@ -1,8 +1,4 @@
-using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
-using Contracts.DAL.Base;
-using Domain;
-
 
 namespace BLL.App.DTO
 {

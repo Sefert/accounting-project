@@ -1,26 +1,24 @@
-using Domain;
+using System.ComponentModel.DataAnnotations;
 
 namespace DAL.App.DTO
 {
-    public class BankDTO //btw REST and CLIENT
+    public class BankDTO
     {
         public int Id { get; set; }
+        
+        [Required]
+        [StringLength(255, ErrorMessage = "Must be less then 255 characters")]
         public string Name { get; set; }
-        public string Account { get; set; }
+        
+        [Required]
+        [StringLength(50, ErrorMessage = "Must be less then 50 characters")]
+        public string Account { get; set; }     
+        
         public string Iban { get; set; } 
-        public string SwiftBic { get; set; }
-
-        public BankDTO(int id, string name, string account, string iban, string swiftBic)
-        {
-            Id = id;
-            Name = name;
-            Account = account;
-            Iban = iban;
-            SwiftBic = swiftBic;
-        }
-
-        public BankDTO()
-        {
-        }
+        
+        public string SwiftBic { get; set; } 
+        
+        public int HoldingCompanyId { get; set; }
+        public HoldingCompanyDTO HoldingCompany { get; set; }
     }
 }

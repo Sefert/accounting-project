@@ -33,8 +33,8 @@ namespace DAL.App.DTO
         //public ICollection<HoldingCompany> Subsidiaries { get; set; } 
         
         public int? SubsidiaryId { get; set; }
-        public HoldingCompanyDTO Subsidiary { get; set; } 
-        
+        public HoldingCompanyDTO Subsidiary { get; set; }
+
 
         /*public ICollection<Setting> Settings { get; set; }
         public ICollection<Invoice> Invoices { get; set; } 

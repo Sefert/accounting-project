@@ -24,7 +24,7 @@ namespace DAL.App.EF
         public DbSet<Setting> Settings { get; set; }      
         public DbSet<StatementReport> StatementReports { get; set; }
         public DbSet<StatementSheet> StatementSheets { get; set; }       
-        public DbSet<Domain.Transaction> Transactions { get; set; }
+        public DbSet<Transaction> Transactions { get; set; }
         public DbSet<Warehouse> Warehouses { get; set; }      
         public DbSet<Currency> Currencies { get; set; }
         public AppDbContext(DbContextOptions<AppDbContext> options) : base(options)

@@ -1,32 +1,35 @@
-using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
+using Contracts.BLL.App;
 using Contracts.DAL.App;
-using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore;
-using DAL;
-using DAL.App.DTO;
 using Domain;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Http;
 
 namespace WebApp.ApiControllers
 {
-    [Route("api/[controller]")]
+    [Route("api/HoldingCompanies/[controller]")]
     [ApiController]
-    [Authorize(AuthenticationSchemes = JwtBearerDefaults.AuthenticationScheme)]
+    //[Authorize(AuthenticationSchemes = JwtBearerDefaults.AuthenticationScheme)]
     public class BanksController : ControllerBase
     {
-        private readonly IAppUnitOfWork _uow;
+        private readonly IAppBLL _bll;
 
-        public BanksController(IAppUnitOfWork uow)
+        public BanksController(IAppBLL bll)
         {
-            _uow = uow;
+            _bll = bll;
         }
-
-        // GET: api/Banks
+      
+        [HttpGet("{id}")]
+        public async Task<ActionResult<IEnumerable<PublicApi.v1.DTO.ApiBankDTO>>> GetHoldingCompanyBanks(int id)
+        {
+            return (await _bll.Banks.GetCompanyBanksAsync(id))
+                .Select(e => PublicApi.v1.Mappers.ApiBankMapper.MapFromBLL(e)).ToList(); 
+        }
+        /*// GET: api/Banks
         [HttpGet]
         public async Task<ActionResult<IEnumerable<BankDTO>>> GetBanks()
         {
@@ -88,6 +91,6 @@ namespace WebApp.ApiControllers
             await _uow.SaveChangesAsync();
 
             return bank;
-        }
+        }*/
     }
 }

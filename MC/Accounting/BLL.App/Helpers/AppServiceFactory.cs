@@ -16,9 +16,8 @@ namespace BLL.App.Helpers
         {
             // Register all your custom services here!
             AddToCreationMethods<IHoldingCompanyService>(uow => new HoldingCompanyService(uow));
-            //AddToCreationMethods<IPersonService>(uow => new PersonService(uow));
-            //AddToCreationMethods<IContactService>(uow => new ContactService(uow));
-            //AddToCreationMethods<IContactTypeService>(uow => new ContactTypeService(uow));
+            
+            AddToCreationMethods<IBankService>(uow => new BankService(uow));
         }
 
     }

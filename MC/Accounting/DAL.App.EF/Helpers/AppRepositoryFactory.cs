@@ -16,6 +16,7 @@ namespace DAL.App.EF.Helpers
         {
             //AddToCreationMethods<IBankRepository>(dataContext => new BankRepository(dataContext));
             AddToCreationMethods<IHoldingCompanyRepository>(dataContext => new HoldingCompanyRepository(dataContext));
+            AddToCreationMethods<IBankRepository>(dataContext => new BankRepository(dataContext));
         }
             // add to dictionary all the repo creation methods we might need!
             

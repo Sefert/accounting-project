@@ -60,9 +60,10 @@
         </td>
         <td if.bind="editCompany !== company">
           <a style="transform: scale(0.8,0.8)" class="btn-floating waves-effect waves-light blue-grey" click.trigger="editCompanyCommand(company)"><i class="material-icons left">create</i></a>
-          <!--<a route-href="route: companiesDetails; params.bind: {id: company.id}">Details</a> |-->
-          <button style="transform: scale(0.8,0.8)" class="btn-floating waves-effect waves-light blue-grey" click.trigger="getSubsidiaries(company)">SUB</button>
           <button style="transform: scale(0.8,0.8)" class="btn-floating waves-effect waves-light red" click.trigger="openDeleteModal(company)"><i class="material-icons left">delete_forever</i></button>
+          <!--<a route-href="route: companiesDetails; params.bind: {id: company.id}">Details</a> |-->
+          <button style="transform: scale(0.8,0.8)" class="btn waves-effect waves-light blue-grey" click.trigger="getSubsidiaries(company)">ADD SUB</button>
+          <button style="transform: scale(0.8,0.8)" class="btn waves-effect waves-light blue-grey" click.trigger="getSubsidiaries(company)">ADD BANK</button>
         </td>
         <td if.bind="editCompany === company">
           <button style="transform: scale(0.8,0.8)" class="btn-floating waves-effect waves-light green" click.trigger="saveCompany(company)">Ok</button>

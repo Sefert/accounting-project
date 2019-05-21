@@ -57,6 +57,7 @@ export class Index {
     this.sharedCompany.obj = company;
     this.router.navigateToRoute("companiesSubsidiaries", {id: company.id});
   }
+  
   editCompanyCommand(company: ICompany){
     this.editCompany = company;
     console.log(company);

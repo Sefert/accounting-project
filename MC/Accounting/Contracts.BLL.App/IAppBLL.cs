@@ -9,6 +9,7 @@ namespace Contracts.BLL.App
         //IContactService Contacts { get; }
         //IContactTypeService ContactTypes { get; }
         IHoldingCompanyService HoldingCompanies { get; }
+        IBankService Banks { get; }
         // TODO: Public facing services
         // IContactBookService ContactBook
     }
