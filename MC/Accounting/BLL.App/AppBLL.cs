@@ -18,6 +18,7 @@ namespace BLL.App
         }
 
         public IHoldingCompanyService HoldingCompanies => ServiceProvider.GetService<IHoldingCompanyService>();
-        public IBankService Banks => ServiceProvider.GetService<IBankService>(); 
+        public IBankService Banks => ServiceProvider.GetService<IBankService>();
+        public IStatementSheetService Statements => ServiceProvider.GetService<IStatementSheetService>();
     }
 }

@@ -35,12 +35,15 @@ export class MainRouter {
       {route: 'banks/delete/:id', name: 'banks' + 'Delete', moduleId: PLATFORM.moduleName('banks/delete'), nav: false, title: 'Banks'},
       {route: 'banks/details/:id', name: 'banks' + 'Details', moduleId: PLATFORM.moduleName('banks/details'), nav: false, title: 'Banks'},
 
-      {route: ['companies', 'companies/index'], name: 'companies' + 'Index', moduleId: PLATFORM.moduleName('holdingCompanies/index'), nav: true, title: 'HoldingCompanies'},
+      {route: ['companies', 'companies/index'], name: 'companies' + 'Index', moduleId: PLATFORM.moduleName('holdingCompanies/index'), nav: true, title: 'Companies'},
       {route: 'companies/subsidiaries/:id', name: 'companies' + 'Subsidiaries', moduleId: PLATFORM.moduleName('holdingCompanies/subsidiaries'), nav: false, title: 'HoldingCompanies'},
       {route: 'companies/create', name: 'company' + 'Create', moduleId: PLATFORM.moduleName('holdingCompanies/create'), nav: false, title: 'HoldingCompanies'},
-      //{route: 'companies/edit/:id', name: 'company' + 'Edit', moduleId: PLATFORM.moduleName('holdingCompanies/edit'), nav: false, title: 'HoldingCompanies'},
-      //{route: 'companies/delete/:id', name: 'company' + 'Delete', moduleId: PLATFORM.moduleName('holdingCompanies/delete'), nav: false, title: 'HoldingCompanies'},
-      //{route: 'companies/details/:id', name: 'companies' + 'Details', moduleId: PLATFORM.moduleName('companies/details'), nav: false, title: 'HoldingCompanies'}
+      
+      {route: ['annualReport', 'annualReport/index'], name: 'annualReport' + 'Index', moduleId: PLATFORM.moduleName('annualReport/index'), nav: true, title: 'Annual report'},
+      
+      ///{route: ['invoices', 'invoices/index'], name: 'invoices' + 'Index', moduleId: PLATFORM.moduleName('invoiceManager/index'), nav: true, title: 'Invoices'},
+
+      {route: ['statements', 'statements/index'], name: 'statements' + 'Index', moduleId: PLATFORM.moduleName('statementManager/index'), nav: true, title: 'Statements'},
     ]);
   }
   

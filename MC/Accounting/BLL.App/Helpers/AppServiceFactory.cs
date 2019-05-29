@@ -15,9 +15,9 @@ namespace BLL.App.Helpers
         private void RegisterServices()
         {
             // Register all your custom services here!
-            AddToCreationMethods<IHoldingCompanyService>(uow => new HoldingCompanyService(uow));
-            
+            AddToCreationMethods<IHoldingCompanyService>(uow => new HoldingCompanyService(uow));            
             AddToCreationMethods<IBankService>(uow => new BankService(uow));
+            AddToCreationMethods<IStatementSheetService>(uow => new StatementSheetService(uow));
         }
 
     }

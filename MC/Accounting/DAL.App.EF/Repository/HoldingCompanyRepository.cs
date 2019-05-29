@@ -42,8 +42,6 @@ namespace DAL.App.EF.Repository
         public async Task<HoldingCompanyDTO> GetOneHoldingCompany(int id)
         {           
             return HoldingCompanyMapper.MapFromDomain(await RepositoryDbSet.FirstOrDefaultAsync(hc => hc.Id == id));
-        }
-        
-        
+        }      
     }
 }

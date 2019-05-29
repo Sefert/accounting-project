@@ -9,7 +9,7 @@ using Contracts.DAL.App;
 
 namespace BLL.App.Services
 {
-    public class HoldingCompanyService  : BaseEntityService<BLL.App.DTO.BLLHoldingCompanyDTO, DAL.App.DTO.HoldingCompanyDTO, IAppUnitOfWork>, IHoldingCompanyService
+    public class HoldingCompanyService  : BaseEntityService<BLLHoldingCompanyDTO, DAL.App.DTO.HoldingCompanyDTO, IAppUnitOfWork>, IHoldingCompanyService
     {
         public HoldingCompanyService(IAppUnitOfWork uow) : base(uow, new BLLHoldingCompanyMapper())
         {

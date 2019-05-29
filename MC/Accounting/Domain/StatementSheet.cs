@@ -1,10 +1,11 @@
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
+using Contracts.DAL.Base;
 
 namespace Domain
 {
-    public class StatementSheet : BaseEntity
+    public class StatementSheet : BaseEntity, IDomainEntity
     {
         [Required]
         [MaxLength(50)]

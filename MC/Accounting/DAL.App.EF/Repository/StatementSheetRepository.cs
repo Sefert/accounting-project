@@ -1,21 +1,26 @@
 using System.Collections.Generic;
+using System.Linq;
 using System.Threading.Tasks;
 using Contracts.DAL.App.Repositories;
+using DAL.App.DTO;
+using DAL.App.EF.Mappers;
 using DAL.Base.EF.Repositories;
-using Domain;
 using Microsoft.EntityFrameworkCore;
 
 namespace DAL.App.EF.Repository
 {
-    /*public class StatementSheetRepository : BaseRepositoryAsync<StatementSheet>, IStatementSheetRepository
+    public class StatementSheetRepository : BaseRepository<StatementSheetDTO, Domain.StatementSheet, AppDbContext>, IStatementSheetRepository
     {
-        public StatementSheetRepository(AppDbContext repositoryDbContext) : base(repositoryDbContext)
+        public StatementSheetRepository(AppDbContext repositoryDbContext) : base(repositoryDbContext, new StatementSheetMapper())
         {
+            
         }
-
-        public Task<IEnumerable<StatementSheetDTO>> GetAllStatementSheetsAsync()
+        
+        public async Task<List<StatementSheetDTO>> GetAllStatements()
         {
-            throw new System.NotImplementedException();
-        }
-    }*/
+            return await RepositoryDbSet
+                .Select(ss => StatementSheetMapper.MapFromDomain(ss))
+                .ToListAsync();
+        }            
+    }
 }

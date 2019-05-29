@@ -2,7 +2,9 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
+using Contracts.BLL.App;
 using Contracts.DAL.App;
+using Contracts.DAL.App.Repositories;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -13,30 +15,31 @@ using Microsoft.AspNetCore.Authorization;
 
 namespace WebApp.ApiControllers
 {
-    [Authorize]
-    [Route("api/[controller]")]
     [ApiController]
+    [ApiVersion("1.0")]
+    [Route("api/v{version:apiVersion}/[controller]")]   
     public class StatementSheetsController : ControllerBase
     {
-        private readonly IAppUnitOfWork _uow;
+        private readonly IAppBLL _bll;
 
-        public StatementSheetsController(IAppUnitOfWork uow)
+        public StatementSheetsController(IAppBLL bll)
         {
-            _uow = uow;
+            _bll = bll;
         }
 
         // GET: api/StatementSheets
         [HttpGet]
-        public async Task<ActionResult<IEnumerable<StatementSheet>>> GetStatementSheets()
+        public async Task<ActionResult<IEnumerable<PublicApi.v1.DTO.ApiStatementSheetDTO>>> GetStatementSheets()
         {
-            return Ok(await _uow.StatementSheets.AllAsync());
+            return (await _bll.Statements.GetAllStatementsAsync())
+                .Select(e => PublicApi.v1.Mappers.ApiStatementSheetMapper.MapFromBLL(e)).ToList();
         }
 
         // GET: api/StatementSheets/5
         [HttpGet("{id}")]
-        public async Task<ActionResult<StatementSheet>> GetStatementSheet(int id)
+        public async Task<ActionResult<PublicApi.v1.DTO.ApiStatementSheetDTO>> GetStatementSheet(int id)
         {
-            var statementSheet = await _uow.StatementSheets.FindAsync(id);
+            var statementSheet = PublicApi.v1.Mappers.ApiStatementSheetMapper.MapFromBLL(await _bll.Statements.FindAsync(id));
 
             if (statementSheet == null)
             {
@@ -48,41 +51,51 @@ namespace WebApp.ApiControllers
 
         // PUT: api/StatementSheets/5
         [HttpPut("{id}")]
-        public async Task<IActionResult> PutStatementSheet(int id, StatementSheet statementSheet)
+        public async Task<IActionResult> PutStatementSheet(int id, PublicApi.v1.DTO.ApiStatementSheetDTO statementSheet)
         {
             if (id != statementSheet.Id)
             {
                 return BadRequest();
             }
 
-            _uow.StatementSheets.Update(statementSheet);
-            await _uow.SaveChangesAsync();
+            _bll.Statements.Update(PublicApi.v1.Mappers.ApiStatementSheetMapper.MapFromExternal(statementSheet));
+            await _bll.SaveChangesAsync();
             
             return NoContent();
         }
 
         // POST: api/StatementSheets
         [HttpPost]
-        public async Task<ActionResult<StatementSheet>> PostStatementSheet(StatementSheet statementSheet)
+        [HttpPost]
+        [ProducesResponseType(StatusCodes.Status201Created)]
+        [ProducesResponseType(StatusCodes.Status400BadRequest)]
+        public async Task<ActionResult<PublicApi.v1.DTO.ApiStatementSheetDTO>> PostStatementSheet(PublicApi.v1.DTO.ApiStatementSheetDTO statementSheet)
         {
-            await _uow.StatementSheets.AddAsync(statementSheet);
-            await _uow.SaveChangesAsync();
-
-            return CreatedAtAction("GetStatementSheet", new { id = statementSheet.Id }, statementSheet);
+            statementSheet = PublicApi.v1.Mappers.ApiStatementSheetMapper.MapFromBLL(
+                _bll.Statements.Add(PublicApi.v1.Mappers.ApiStatementSheetMapper.MapFromExternal(statementSheet)));
+            //_bll.HoldingCompanies.Add(PublicApi.v1.Mappers.ApiHoldingCompanyMapper.MapFromExternal(holdingCompany));
+            await _bll.SaveChangesAsync();
+            statementSheet = PublicApi.v1.Mappers.ApiStatementSheetMapper.MapFromBLL(
+                _bll.Statements.GetUpdatesAfterUOWSaveChanges(PublicApi.v1.Mappers.ApiStatementSheetMapper.MapFromExternal(statementSheet)));
+            return CreatedAtAction("GetStatementSheet", new
+            {
+                version = HttpContext.GetRequestedApiVersion().ToString(),
+                id = statementSheet.Id
+            }, statementSheet);
         }
 
         // DELETE: api/StatementSheets/5
         [HttpDelete("{id}")]
-        public async Task<ActionResult<StatementSheet>> DeleteStatementSheet(int id)
+        public async Task<ActionResult<PublicApi.v1.DTO.ApiStatementSheetDTO>> DeleteStatementSheet(int id)
         {
-            var statementSheet = await _uow.StatementSheets.FindAsync(id);
+            var statementSheet = PublicApi.v1.Mappers.ApiStatementSheetMapper.MapFromBLL(await _bll.Statements.FindAsync(id));
             if (statementSheet == null)
             {
                 return NotFound();
             }
 
-            _uow.StatementSheets.Remove(statementSheet);
-            await _uow.SaveChangesAsync();
+            _bll.Statements.Remove(statementSheet);
+            await _bll.SaveChangesAsync();
 
             return statementSheet;
         }
