@@ -1,15 +1,15 @@
 <template>
   <div class="justify-content-center" if.bind="appConfig.jwt != null">
-    <p class="float-left txt">Statements</p>
+    <p class="float-left txt">Account setup</p>
     <p class="float-md-right txt">
-      <a route-href="route: companyCreate">Create New</a>
+      <a class="btn waves-effect waves-light blue-grey" click.trigger="createStatement()">Create New</a>
     </p>
 
     <label>
       Select Company:<br>
         <input class="input-field text-left" list="companies" value.bind="companyQuery & debounce:200"/>
         <datalist id="companies">
-          <option repeat.for="company of companies">${company.name}</option>
+          <option repeat.for="company of companies">${company.name} ${company.vatRegistration}</option>
         </datalist>
     </label>
     
@@ -17,10 +17,10 @@
       <thead>
       <tr>
         <th style="vertical-align: middle">
-          Description
+          <!--General ledger--> Account number
         </th>
         <th style="vertical-align: middle">
-          Statement code
+          Description
         </th>
         <th style="vertical-align: middle">
           <form class="nav-wrapper">
@@ -37,23 +37,27 @@
       <tbody>
       <tr class="txt center-align" repeat.for="statement of statements" model.bind="editStatement">
         <td style="vertical-align: middle" if.bind="editStatement !== statement">
-          ${statement.tally}
-        </td>
-        <td style="vertical-align: middle" show.bind="editStatement === statement">
-          <input class="input-field text-left" value.bind="statement.tally" />
-        </td>
-        <td style="vertical-align: middle" if.bind="editStatement !== statement">
           ${statement.transactionCode}
         </td>
-        <td style="vertical-align: middle" if.bind="editStatement === statement">
+        <td style="vertical-align: middle" show.bind="editStatement === statement">
           <input class="input-field text-left" value.bind="statement.transactionCode" />
         </td>
-        <td if.bind="editStatement !== statement">
-          <a style="transform: scale(0.8,0.8)" class="btn-floating waves-effect waves-light blue-grey" click.trigger="editStatementCommand(statement)"><i class="material-icons left">create</i></a>
-          <button style="transform: scale(0.8,0.8)" class="btn-floating waves-effect waves-light red" click.trigger="openStatementDeleteModal(statement)"><i class="material-icons left">delete_forever</i></button>
+        <td style="vertical-align: middle" if.bind="editStatement !== statement">
+          ${statement.tally}
         </td>
-        <td if.bind="editStatement === statement">
-          <button style="transform: scale(0.8,0.8)" class="btn-floating waves-effect waves-light green" click.trigger="saveStatement(company)">Ok</button>
+        <td style="vertical-align: middle" if.bind="editStatement === statement">
+          <input class="input-field text-left" value.bind="statement.tally" />
+        </td>
+        <td if.bind="editStatement !== statement && addStatement !== statement">
+          <a style="transform: scale(0.8,0.8)" class="btn-floating waves-effect waves-light blue-grey" onmouseenter="explaneModal('Edit')" click.trigger="editStatementCommand(statement)"><i class="material-icons left">create</i></a>
+          <button style="transform: scale(0.8,0.8)" class="btn-floating waves-effect waves-light red" onmouseenter="explaneModal('Delete')" click.trigger="openStatementDeleteModal(statement)"><i class="material-icons left">delete_forever</i></button>
+        </td>
+        <td if.bind="addStatement === statement">
+          <button style="transform: scale(0.8,0.8)" class="btn-floating waves-effect waves-light green" click.trigger="pushStatement(statement)">Ok</button>
+          <button style="transform: scale(0.8,0.8)" class="btn-floating waves-effect waves-light red" click.trigger="cancelSaveStatement()">Cancel</button>
+        </td>
+        <td if.bind="editStatement === statement  && addStatement === null">
+          <button style="transform: scale(0.8,0.8)" class="btn-floating waves-effect waves-light green" click.trigger="saveStatement(statement)">Ok</button>
           <button style="transform: scale(0.8,0.8)" class="btn-floating waves-effect waves-light red" click.trigger="cancelSaveStatement()">Cancel</button>
         </td>
       </tr>

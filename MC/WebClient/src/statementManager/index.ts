@@ -2,7 +2,7 @@ import {DialogService, DialogController} from 'aurelia-dialog';
 import {LogManager, View, autoinject} from "aurelia-framework";
 import {RouteConfig, NavigationInstruction, Router} from "aurelia-router";
 import {DeleteModal} from "../components/delete-modal";
-import {observable} from "aurelia-typed-observable-plugin";
+import {bindable, observable} from "aurelia-typed-observable-plugin";
 import {IStatementSheet} from "../interfaces/IStatementSheet";
 import {StatementSheetService} from "../services/statement-sheet-service";
 import {CompanyService} from "../services/company-service";
@@ -19,9 +19,12 @@ export class Index {
   private showedStatements: IStatementSheet[] = [];
   private companies: ICompany[] = [];
   private showedCompanies: ICompany[] = [];
+  private hc: ICompany;
+  
   @observable private editStatement : IStatementSheet | null;
-  @observable statementQuery : any;
-  @observable companyQuery : any;
+  @observable private addStatement : IStatementSheet | null;
+  @observable statementQuery : string;
+  @observable companyQuery: string;
 
   constructor(
     private statementService: StatementSheetService,
@@ -54,17 +57,51 @@ export class Index {
         log.debug('response', openDialogResult);
       }
       log.debug('response', openDialogResult);
-    }).then();
+    });
   }
 
+  private getCompany(){
+    return this.companies.find(c => c.name +" "+ c.vatRegistration == this.companyQuery);
+  }
+  
+  createStatement(){
+    try {
+      console.log(this.companyQuery);
+      if(this.companyQuery != null){
+        this.hc = this.getCompany()!;
+        log.debug('company', this.hc);
+        this.statements.unshift({
+          "id" : 0,
+          "tally" : "New Statement",
+          "transactionCode" : "New Code",
+          "holdingCompanyId" : this.hc.id,
+          "HoldingCompany" : this.hc,
+        });
+        this.addStatement = this.statements[0];
+        this.editStatement = this.statements[0];
+      } else {
+        console.log("No company selected");
+        //TODO: no company selected
+      }
+    } catch (e) {
+      console.log("Error");
+    }
+  }
+
+  pushStatement(statement: IStatementSheet){
+    this.addStatement = null;
+    this.editStatement = null;
+  }
+  
   editStatementCommand(statement: IStatementSheet){
     this.editStatement = statement;
-    console.log(statement);
+    log.debug('statement', statement);
   }
 
   saveStatement(statement: IStatementSheet):void{
     log.debug('statement', statement);
-    this.statementService.put(statement!).then(
+    this.editStatement = null;
+    /*this.statementService.put(statement!).then(
       response => {
         if (response.status == 204 || response.status == 200){
           this.editStatement= null;
@@ -75,10 +112,13 @@ export class Index {
           log.error('Error in response!', response);
         }
       }
-    );
+    );*/
   }
 
+  
+  
   cancelSaveStatement():void{
+    this.addStatement = null;
     this.editStatement = null;
   }
   //https://stackoverflow.com/questions/15292278/how-do-i-remove-an-array-item-in-typescript?rq=1
