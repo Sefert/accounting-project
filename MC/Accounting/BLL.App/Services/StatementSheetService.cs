@@ -19,6 +19,11 @@ namespace BLL.App.Services
         public async Task<IEnumerable<BLLStatementSheetDTO>> GetAllStatementsAsync()
         {
             return (await Uow.StatementSheets.GetAllStatements()).Select(e => BLLStatementSheetMapper.MapFromDAL(e));
-        }        
+        }
+        
+        public async Task<IEnumerable<BLLStatementSheetDTO>> GetStatementReportByHoldingCompanyId(int id)
+        {
+            return (await Uow.StatementSheets.GetStatementReportByHoldingCompanyId(id)).Select(e => BLLStatementSheetMapper.MapFromDAL(e));
+        }
     }
 }

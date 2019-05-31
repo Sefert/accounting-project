@@ -84,7 +84,7 @@ export class Index {
   }
   //https://stackoverflow.com/questions/15292278/how-do-i-remove-an-array-item-in-typescript?rq=1
   removeCompany(company: ICompany): void {
-    this.companies= this.companies.filter(c => c !== company);
+    this.companies = this.companies.filter(c => c !== company);
     this.showedCompanies = this.companies;
   }
   

@@ -10,14 +10,14 @@ namespace PublicApi.v1.Mappers
         public TOutObject Map<TOutObject>(object inObject)
             where TOutObject : class
         {
-            if (typeof(TOutObject) == typeof(externalDTO.ApiHoldingCompanyDTO))
+            if (typeof(TOutObject) == typeof(externalDTO.ApiStatementSheetDTO))
             {
                 return MapFromBLL((internalDTO.BLLStatementSheetDTO) inObject) as TOutObject;
             }
 
             if (typeof(TOutObject) == typeof(internalDTO.BLLStatementSheetDTO))
             {
-                return MapFromBLL((internalDTO.BLLStatementSheetDTO) inObject) as TOutObject;
+                return MapFromExternal((externalDTO.ApiStatementSheetDTO) inObject) as TOutObject;
             }
 
             throw new InvalidCastException(

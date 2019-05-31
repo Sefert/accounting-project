@@ -60,6 +60,16 @@ export class Index {
     });
   }
 
+  companyQueryChanged(){
+    this.hc = this.getCompany()!;
+    this.statementService.fetchAllBySubServiceId(this.hc.id, 'HoldingCompanies').then(
+      jsonData => {
+        log.debug('jsonData', jsonData);
+        this.statements = jsonData;
+        this.showedStatements = this.statements;
+      });
+  }
+  
   private getCompany(){
     return this.companies.find(c => c.name +" "+ c.vatRegistration == this.companyQuery);
   }
@@ -89,8 +99,16 @@ export class Index {
   }
 
   pushStatement(statement: IStatementSheet){
-    this.addStatement = null;
-    this.editStatement = null;
+    this.statementService.post(statement).then(
+      response =>{
+        if (response.status == 201) {
+          this.addStatement = null;
+          this.editStatement = null;
+        }else {
+          log.error('Error in response', response);
+        }
+      }
+    );
   }
   
   editStatementCommand(statement: IStatementSheet){
@@ -146,12 +164,6 @@ export class Index {
   bind(bindingContext: Object, overrideContext: Object){
     log.debug('bind');
   }
-
-  /*this.statementService.fetchAll().then(
-        jsonData => {
-          log.debug('jsonData', jsonData);
-          this.statements = jsonData;
-          this.showedStatements = this.statements;*/
   
   attached(){
     log.debug('attached');

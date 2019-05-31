@@ -21,6 +21,15 @@ namespace DAL.App.EF.Repository
             return await RepositoryDbSet
                 .Select(ss => StatementSheetMapper.MapFromDomain(ss))
                 .ToListAsync();
-        }            
+        }
+
+        public async Task<List<StatementSheetDTO>> GetStatementReportByHoldingCompanyId(int id)
+        {
+            return await RepositoryDbSet
+                .Where(ss => ss.HoldingCompanyId == id)
+                .Select(ss => StatementSheetMapper.MapFromDomain(ss))
+                .ToListAsync();
+        }
+
     }
 }

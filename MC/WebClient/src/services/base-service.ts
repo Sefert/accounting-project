@@ -74,7 +74,32 @@ export class BaseService<TEntity extends IBaseEntity> {
       });
 
   }
+  
+  fetchAllBySubServiceId(id: number, subService: string): Promise<TEntity[]> {
+    // TODO: use config
+    let url = this.serviceAppConfig.apiUrl + this.serviceEndPoint + '/' +  subService + '/' + id;
 
+    return this.serviceHttpClient.fetch(url,
+      {
+        cache: 'no-store',
+        headers: {
+          //problem adding as well when its NULL
+          Authorization: 'Bearer ' + this.serviceAppConfig.jwt,
+        }
+      })
+      .then(response => {
+        log.debug('response', response);
+        return response.json();
+      })
+      .then(jsonData => {
+        log.debug('jsonData', jsonData);
+        return jsonData;
+      }).catch(reason => {
+        log.debug('catch reason', reason);
+      });
+
+  }
+  
   // create a new entity
   post(entity: TEntity): Promise<Response> {
     let url = this.serviceAppConfig.apiUrl + this.serviceEndPoint;

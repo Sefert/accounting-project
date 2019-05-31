@@ -9,5 +9,6 @@ namespace Contracts.BLL.App.Services
     public interface IStatementSheetService : IBaseEntityService<BLLAppDTO.BLLStatementSheetDTO>, IStatementSheetRepository<BLLAppDTO.BLLStatementSheetDTO>
     {
         Task<IEnumerable<BLLAppDTO.BLLStatementSheetDTO>> GetAllStatementsAsync();
+        Task<IEnumerable<BLLAppDTO.BLLStatementSheetDTO>> GetStatementReportByHoldingCompanyId(int id);
     }
 }
