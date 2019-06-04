@@ -1,4 +1,6 @@
 using System;
+using System.Collections.Generic;
+using System.Linq;
 using Contracts.BLL.Base.Mappers;
 using internalDTO = DAL.App.DTO;
 using externalDTO = BLL.App.DTO;
@@ -35,6 +37,7 @@ namespace BLL.App.Mappers
                 VatRegistration = holdingCompany.VatRegistration,
                 SubsidiaryId = holdingCompany.SubsidiaryId,
                 //Subsidiary = MapFromDAL(holdingCompany.Subsidiary)
+                //StatementSheets =  holdingCompany.StatementSheets?.Select(ss => BLLStatementSheetMapper.MapFromDAL(ss)).ToList()
             };
 
             return res;
@@ -51,6 +54,7 @@ namespace BLL.App.Mappers
                 VatRegistration = holdingCompany.VatRegistration,
                 SubsidiaryId = holdingCompany.SubsidiaryId,
                 //Subsidiary = MapFromBLL(holdingCompany.Subsidiary)
+                //StatementSheets =  holdingCompany.StatementSheets?.Select(ss => BLLStatementSheetMapper.MapFromBLL(ss)).ToList()
             };
 
             return res;

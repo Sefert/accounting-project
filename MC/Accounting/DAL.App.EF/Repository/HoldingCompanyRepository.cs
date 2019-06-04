@@ -32,6 +32,19 @@ namespace DAL.App.EF.Repository
                 .ToListAsync();
         }
         
+        public async Task<List<HoldingCompanyDTO>> GetHoldingCompaniesWithStatementSheets()
+        {
+            return await RepositoryDbSet
+                .Where(hc => HoldingCompanyMapper.MapFromDomain(hc).SubsidiaryId == null)
+                //.Include(hc => HoldingCompanyMapper.MapFromDomain(hc))
+                //.Include(hc => hc.StatementSheets)
+                //   .Where(ss => ss.HoldingCompanyId == hc.Id)
+                //   .Select(ss => StatementSheetMapper.MapFromDomain(ss)))
+                .Include(hc => hc.StatementSheets)
+                .Select(e => HoldingCompanyMapper.MapFromDomain(e))
+                .ToListAsync();
+        }
+        
         public async Task<IEnumerable<HoldingCompanyDTO>>  GetHoldingCompanyWithSubsidiariesAsync()
         {
             return await RepositoryDbSet

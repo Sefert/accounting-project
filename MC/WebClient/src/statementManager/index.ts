@@ -18,20 +18,22 @@ export class Index {
   private statements: IStatementSheet[] = [];
   private showedStatements: IStatementSheet[] = [];
   private companies: ICompany[] = [];
-  private showedCompanies: ICompany[] = [];
   private hc: ICompany;
+ 
   
   @observable private editStatement : IStatementSheet | null;
   @observable private addStatement : IStatementSheet | null;
   @observable statementQuery : string;
   @observable companyQuery: string;
+  @observable private errorReport: string | null = null;
 
-  constructor(
+  constructor
+  (
     private statementService: StatementSheetService,
     private companyService: CompanyService,
     private dialogService: DialogService,
     private controller: DialogController,
-    private router: Router)
+  )
   {
     this.controller = controller;
     log.debug('constructor');
@@ -62,12 +64,14 @@ export class Index {
 
   companyQueryChanged(){
     this.hc = this.getCompany()!;
-    this.statementService.fetchAllBySubServiceId(this.hc.id, 'HoldingCompanies').then(
-      jsonData => {
-        log.debug('jsonData', jsonData);
-        this.statements = jsonData;
-        this.showedStatements = this.statements;
-      });
+    if (this.hc != undefined) {
+      this.statementService.fetchAllByUrl('HoldingCompanies' + '/' + this.hc.id + '/' + 'StatementSheets').then(
+        jsonData => {
+          log.debug('jsonData', jsonData);
+          this.statements = jsonData;
+          this.showedStatements = this.statements;
+        });
+    }
   }
   
   private getCompany(){
@@ -76,6 +80,7 @@ export class Index {
   
   createStatement(){
     try {
+      this.errorReport = null;
       console.log(this.companyQuery);
       if(this.companyQuery != null){
         this.hc = this.getCompany()!;
@@ -85,20 +90,22 @@ export class Index {
           "tally" : "New Statement",
           "transactionCode" : "New Code",
           "holdingCompanyId" : this.hc.id,
-          "HoldingCompany" : this.hc,
+          "HoldingCompany" : null,
         });
         this.addStatement = this.statements[0];
         this.editStatement = this.statements[0];
       } else {
         console.log("No company selected");
-        //TODO: no company selected
+        this.errorReport = "Please select company!";
       }
     } catch (e) {
+      this.errorReport = "Please select company!";
       console.log("Error");
     }
   }
 
-  pushStatement(statement: IStatementSheet){
+  postStatement(statement: IStatementSheet){
+    console.log(statement);
     this.statementService.post(statement).then(
       response =>{
         if (response.status == 201) {
@@ -112,25 +119,27 @@ export class Index {
   }
   
   editStatementCommand(statement: IStatementSheet){
+    this.addStatement = null;
     this.editStatement = statement;
     log.debug('statement', statement);
   }
 
   saveStatement(statement: IStatementSheet):void{
     log.debug('statement', statement);
-    this.editStatement = null;
-    /*this.statementService.put(statement!).then(
+    //this.editStatement = null;
+    this.statementService.put(statement!).then(
       response => {
         if (response.status == 204 || response.status == 200){
+          log.debug('response', response);
           this.editStatement= null;
-          this.removeStatement(statement);
-          this.statements.push(statement);
-          this.showedStatements.push(statement);
+          //this.removeStatement(statement);
+          //this.statements.push(statement);
+          //this.showedStatements.push(statement);
         } else {
           log.error('Error in response!', response);
         }
       }
-    );*/
+    );
   }
 
   
@@ -153,9 +162,9 @@ export class Index {
     return this.editStatement;
   }
 
-  /*queryChanged(){
-    this.showedStatements = this.statements.filter(s => s.transactionCode.includes(this.query) || s.tally.includes(this.query));
-  }*/
+  statementQueryChanged(){
+    this.showedStatements = this.statements.filter(s => s.transactionCode.includes(this.statementQuery) || s.tally.includes(this.statementQuery));
+  }
 
   created(owningView: View, myView: View){
     log.debug('created');
@@ -172,7 +181,7 @@ export class Index {
         jsonData => {
           log.debug('jsonData', jsonData);
           this.companies = jsonData;
-          this.showedCompanies = this.companies;
+          //this.showedCompanies = this.companies;
         }
       );
     }

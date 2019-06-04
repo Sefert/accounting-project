@@ -11,5 +11,7 @@ namespace Contracts.BLL.App.Services
          Task<IEnumerable<BLLAppDTO.BLLHoldingCompanyDTO>> GetAllHoldingCompaniesAsync();
          Task<IEnumerable<BLLAppDTO.BLLHoldingCompanyDTO>> GetHoldingCompanySubsidiariesAsync(int id);
          Task<BLLAppDTO.BLLHoldingCompanyDTO> GetOneHoldingCompany(int id);
+         Task<List<BLLAppDTO.BLLHoldingCompanyDTO>> GetHoldingCompaniesWithStatementSheets();
+
     }
 }

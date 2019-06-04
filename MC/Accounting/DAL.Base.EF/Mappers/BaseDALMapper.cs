@@ -5,8 +5,8 @@ using Contracts.DAL.Base.Mappers;
 namespace DAL.Base.EF.Mappers
 {
     public class BaseDALMapper<TDALEntity, TDomainEntity> : IBaseDALMapper
-    where TDALEntity: class, new()
-    where TDomainEntity: class, IDomainEntity, new()
+        where TDALEntity: class, new()
+        where TDomainEntity: class, IDomainEntity, new()
     {
         private readonly IMapper _mapper;
 

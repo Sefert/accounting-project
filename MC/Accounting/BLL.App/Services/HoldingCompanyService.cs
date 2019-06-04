@@ -34,6 +34,10 @@ namespace BLL.App.Services
         public async Task<BLLHoldingCompanyDTO> GetOneHoldingCompany(int id)
         {
             return BLLHoldingCompanyMapper.MapFromDAL(await Uow.HoldingCompanies.GetOneHoldingCompany(id));
+        }        
+        public async Task<List<BLLHoldingCompanyDTO>> GetHoldingCompaniesWithStatementSheets()
+        {
+            return (await Uow.HoldingCompanies.GetHoldingCompaniesWithStatementSheets()).Select(e => BLLHoldingCompanyMapper.MapFromDAL(e)).ToList();           
         }
         
     }

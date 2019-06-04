@@ -69,9 +69,9 @@ export class Index {
       response => {
         if (response.status == 204 || response.status == 200){
           this.editCompany = null;
-          this.removeCompany(company);
-          this.companies.push(company);
-          this.showedCompanies.push(company);
+          //this.removeCompany(company);
+          //this.companies.push(company);
+          //this.showedCompanies.push(company);
         } else {
           log.error('Error in response!', response);
         }

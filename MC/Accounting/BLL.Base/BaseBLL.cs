@@ -1,9 +1,7 @@
 ﻿using System;
 using System.Threading.Tasks;
-using Contracts;
 using Contracts.BLL.Base;
 using Contracts.BLL.Base.Helpers;
-using Contracts.BLL.Base.Services;
 using Contracts.DAL.Base;
 
 namespace BLL.Base

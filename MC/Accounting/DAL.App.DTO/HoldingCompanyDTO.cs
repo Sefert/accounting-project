@@ -1,7 +1,5 @@
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
-using System.ComponentModel.DataAnnotations.Schema;
-using Domain;
 
 namespace DAL.App.DTO
 {
@@ -26,6 +24,8 @@ namespace DAL.App.DTO
         public string VatRegistration { get; set; }       
         
         public int? SubsidiaryId { get; set; }
-        public HoldingCompanyDTO Subsidiary { get; set; }
+        //public HoldingCompanyDTO Subsidiary { get; set; }
+        
+        //public ICollection<StatementSheetDTO> StatementSheets { get; set; }
     }
 }

@@ -43,7 +43,7 @@ export class MainRouter {
       
       ///{route: ['invoices', 'invoices/index'], name: 'invoices' + 'Index', moduleId: PLATFORM.moduleName('invoiceManager/index'), nav: true, title: 'Invoices'},
 
-      {route: ['statements', 'statements/index'], name: 'statements' + 'Index', moduleId: PLATFORM.moduleName('statementManager/index'), nav: true, title: 'Statements'},
+      {route: ['statements', 'statements/index'], name: 'statements' + 'Index', moduleId: PLATFORM.moduleName('statementManager/index'), nav: true, title: 'Account Setup'},
     ]);
   }
   

@@ -39,7 +39,24 @@ namespace WebApp.ApiControllers
             return (await _bll.HoldingCompanies.GetHoldingCompanySubsidiariesAsync(id))
                 .Select(e => PublicApi.v1.Mappers.ApiHoldingCompanyMapper.MapFromBLL(e)).ToList(); 
         }
+        
+        // GET: api/HoldingCompanies/5/StatementSheets
+        [HttpGet("{id}/StatementSheets")]
+        public async Task<ActionResult<IEnumerable<PublicApi.v1.DTO.ApiStatementSheetDTO>>> GetStatementReportByHoldingCompanyId(int id)
+        {
+            var statementSheets = (await _bll.Statements.GetStatementReportByHoldingCompanyId(id))
+                .Select(e => PublicApi.v1.Mappers.ApiStatementSheetMapper.MapFromBLL(e)).ToList();
 
+            return statementSheets;
+        }
+               
+        //GET: api/HoldingCompanies/StatementSheets
+        /*[HttpGet("StatementSheets")]
+        public async Task<ActionResult<IEnumerable<PublicApi.v1.DTO.ApiHoldingCompanyDTO>>> GetHoldingCompanyWithStatmentSheets()
+        {
+            return (await _bll.HoldingCompanies.GetHoldingCompaniesWithStatementSheets())
+                .Select(e => PublicApi.v1.Mappers.ApiHoldingCompanyMapper.MapFromBLL(e)).ToList();        
+        }*/
 
         // GET: api/HoldingCompanies/5
         [HttpGet("{id}")]

@@ -1,4 +1,5 @@
 using System;
+using System.Linq;
 using Contracts.DAL.Base.Mappers;
 using internalDTO = Domain;
 using externalDTO = DAL.App.DTO;
@@ -35,6 +36,7 @@ namespace DAL.App.EF.Mappers
                 VatRegistration = holdingCompany.VatRegistration,
                 SubsidiaryId = holdingCompany.SubsidiaryId,
                 //Subsidiary = HoldingCompanyMapper.MapFromDomain(holdingCompany.Subsidiary)
+                //StatementSheets =  holdingCompany.StatementSheets?.Select(StatementSheetMapper.MapFromDomain).ToList()
             };
 
             return res;
@@ -51,6 +53,7 @@ namespace DAL.App.EF.Mappers
                 VatRegistration = holdingCompany.VatRegistration,
                 SubsidiaryId = holdingCompany.SubsidiaryId,
                 //Subsidiary = HoldingCompanyMapper.MapFromDAL(holdingCompany.Subsidiary)
+                //StatementSheets =  holdingCompany.StatementSheets?.Select(StatementSheetMapper.MapFromDAL).ToList()
             };
 
             return res;

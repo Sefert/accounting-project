@@ -75,10 +75,9 @@ export class BaseService<TEntity extends IBaseEntity> {
 
   }
   
-  fetchAllBySubServiceId(id: number, subService: string): Promise<TEntity[]> {
+  fetchAllByUrl(endpoint: string): Promise<TEntity[]> {
     // TODO: use config
-    let url = this.serviceAppConfig.apiUrl + this.serviceEndPoint + '/' +  subService + '/' + id;
-
+    let url = this.serviceAppConfig.apiUrl + endpoint;
     return this.serviceHttpClient.fetch(url,
       {
         cache: 'no-store',

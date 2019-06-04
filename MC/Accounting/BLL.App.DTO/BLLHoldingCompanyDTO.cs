@@ -1,4 +1,6 @@
+using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
+
 
 namespace BLL.App.DTO
 {
@@ -24,5 +26,7 @@ namespace BLL.App.DTO
         
         public int? SubsidiaryId { get; set; }
         //public BLLHoldingCompanyDTO Subsidiary { get; set; } 
+        
+        //public ICollection<BLLStatementSheetDTO> StatementSheets { get; set; }
     }
 }

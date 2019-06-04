@@ -1,4 +1,5 @@
 using System;
+using System.Linq;
 using externalDTO = PublicApi.v1.DTO;
 using internalDTO = BLL.App.DTO;
 
@@ -34,6 +35,7 @@ namespace PublicApi.v1.Mappers
                      VatRegistration = holdingCompany.VatRegistration,
                      SubsidiaryId = holdingCompany.SubsidiaryId,
                      //Subsidiary = MapFromBLL(holdingCompany.Subsidiary)
+                     //StatementSheets =  holdingCompany.StatementSheets?.Select(ss => ApiStatementSheetMapper.MapFromBLL(ss)).ToList()
                  };
      
                  return res;
@@ -50,6 +52,7 @@ namespace PublicApi.v1.Mappers
                      VatRegistration = holdingCompany.VatRegistration,
                      SubsidiaryId = holdingCompany.SubsidiaryId,
                      //Subsidiary = MapFromExternal(holdingCompany.Subsidiary)
+                     //StatementSheets =  holdingCompany.StatementSheets?.Select(ss => ApiStatementSheetMapper.MapFromExternal(ss)).ToList()
                  };
      
                  return res;

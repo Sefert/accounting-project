@@ -36,14 +36,14 @@ namespace WebApp.ApiControllers
         }
 
         // GET: api/StatementReports/HoldingCompanies/5
-        [HttpGet("HoldingCompanies/{id}")]
+        /*[HttpGet("HoldingCompanies/{id}")]
         public async Task<ActionResult<IEnumerable<PublicApi.v1.DTO.ApiStatementSheetDTO>>> GetStatementReportByHoldingCompanyId(int id)
         {
             var statementSheets = (await _bll.Statements.GetStatementReportByHoldingCompanyId(id))
                 .Select(e => PublicApi.v1.Mappers.ApiStatementSheetMapper.MapFromBLL(e)).ToList();
 
             return statementSheets;
-        }
+        }*/
         
         // GET: api/StatementSheets/5
         [HttpGet("{id}")]
@@ -104,7 +104,7 @@ namespace WebApp.ApiControllers
                 return NotFound();
             }
 
-            _bll.Statements.Remove(statementSheet);
+            _bll.Statements.Remove(statementSheet.Id);
             await _bll.SaveChangesAsync();
 
             return statementSheet;

@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 
 namespace PublicApi.v1.DTO
@@ -24,5 +25,7 @@ namespace PublicApi.v1.DTO
         
         public int? SubsidiaryId { get; set; }
         //public ApiHoldingCompanyDTO Subsidiary { get; set; } 
+        
+        //public ICollection<ApiStatementSheetDTO> StatementSheets { get; set; }
     }
 }
