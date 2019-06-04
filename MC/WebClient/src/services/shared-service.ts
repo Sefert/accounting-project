@@ -1,6 +1,13 @@
 export class SharedService<TEntity> {
-  obj: TEntity;
-  constructor(obj: TEntity) {
+  private obj: TEntity[] = [];
+  constructor() {
+    //this.obj= obj;
+  }
+  
+  setEntity(obj: TEntity[]){
     this.obj= obj;
+  }
+  getEntity(){
+    return this.obj
   }
 }

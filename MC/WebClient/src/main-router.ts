@@ -44,6 +44,10 @@ export class MainRouter {
       ///{route: ['invoices', 'invoices/index'], name: 'invoices' + 'Index', moduleId: PLATFORM.moduleName('invoiceManager/index'), nav: true, title: 'Invoices'},
 
       {route: ['statements', 'statements/index'], name: 'statements' + 'Index', moduleId: PLATFORM.moduleName('statementManager/index'), nav: true, title: 'Account Setup'},
+      
+      {route: ['balance', 'balance/index'], name: 'balance' + 'Index', moduleId: PLATFORM.moduleName('balanceManager/index'), nav: true, title: 'Balance'},
+
+      {route: ['fiscalYear', 'fiscalYears/index'], name: 'fiscalYears' + 'Index', moduleId: PLATFORM.moduleName('fiscalYearManager/index'), nav: true, title: 'FiscalYear'},
     ]);
   }
   

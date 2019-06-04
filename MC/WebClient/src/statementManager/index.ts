@@ -7,6 +7,7 @@ import {IStatementSheet} from "../interfaces/IStatementSheet";
 import {StatementSheetService} from "../services/statement-sheet-service";
 import {CompanyService} from "../services/company-service";
 import {ICompany} from "../interfaces/ICompany";
+import {SharedService} from "../services/shared-service";
 
 
 export var log = LogManager.getLogger('app.statements.index');
@@ -33,6 +34,7 @@ export class Index {
     private companyService: CompanyService,
     private dialogService: DialogService,
     private controller: DialogController,
+    private sharedService: SharedService<ICompany>
   )
   {
     this.controller = controller;
@@ -70,6 +72,7 @@ export class Index {
           log.debug('jsonData', jsonData);
           this.statements = jsonData;
           this.showedStatements = this.statements;
+          this.errorReport = null;
         });
     }
   }
@@ -177,13 +180,17 @@ export class Index {
   attached(){
     log.debug('attached');
     if(this.companies.length == 0) {
-      this.companyService.fetchAll().then(
-        jsonData => {
-          log.debug('jsonData', jsonData);
-          this.companies = jsonData;
-          //this.showedCompanies = this.companies;
-        }
-      );
+      if(this.sharedService.getEntity().length == 0) {
+        this.companyService.fetchAll().then(
+          jsonData => {
+            log.debug('jsonData', jsonData);
+            this.companies = jsonData;
+            //this.showedCompanies = this.companies;
+          }
+        );
+      } else{
+        this.companies = this.sharedService.getEntity();
+      }
     }
     this.getStatements();
     this.getEditStatement();

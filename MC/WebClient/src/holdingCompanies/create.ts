@@ -23,6 +23,7 @@ export class Create {
     this.companyService.post(this.company).then(
       response =>{
         if (response.status == 201) {
+          //this.companyService.addCompany(this.company);
           this.router.navigateToRoute('companiesIndex');
         }else {
           log.error('Error in response', response);

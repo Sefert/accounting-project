@@ -18,12 +18,12 @@ export class Index {
   private showedCompanies: ICompany[] = [];
   @observable private editCompany : ICompany | null;
   @observable query : any;
-  
+
   constructor(
     private companyService: CompanyService,
     private dialogService: DialogService,
     private controller: DialogController,
-    private sharedCompany: SharedService<ICompany>,
+    private sharedService: SharedService<ICompany>,
     private router: Router)
   {
     this.controller = controller;
@@ -49,15 +49,15 @@ export class Index {
         console.log('cancelled');
         log.debug('response', openDialogResult);
       }
-        log.debug('response', openDialogResult);
-      }).then();
+      log.debug('response', openDialogResult);
+    }).then();
   }
-  
-  getSubsidiaries(company: ICompany){
+
+  /*getSubsidiaries(company: ICompany){
     this.sharedCompany.obj = company;
     this.router.navigateToRoute("companiesSubsidiaries", {id: company.id});
-  }
-  
+  }*/
+
   editCompanyCommand(company: ICompany){
     this.editCompany = company;
     console.log(company);
@@ -78,7 +78,7 @@ export class Index {
       }
     );
   }
-  
+
   cancelSaveCompany():void{
     this.editCompany = null;
   }
@@ -87,7 +87,7 @@ export class Index {
     this.companies = this.companies.filter(c => c !== company);
     this.showedCompanies = this.companies;
   }
-  
+
   getCompanies(){
     return this.showedCompanies;
   }
@@ -99,7 +99,7 @@ export class Index {
   queryChanged(){
     this.showedCompanies= this.companies.filter(c => c.name.includes(this.query));
   }
-  
+
   created(owningView: View, myView: View){
     log.debug('created');
   }
@@ -108,21 +108,24 @@ export class Index {
     log.debug('bind');
   }
 
-  attached(){
+  attached() {
     log.debug('attached');
-    if(this.companies.length == 0) {
-      this.companyService.fetchAll().then(
-        jsonData => {
-          log.debug('jsonData', jsonData);
-          this.companies = jsonData;
-          this.showedCompanies = this.companies;
-        }
-      );
+    if (this.companies.length == 0) {
+      if (this.sharedService.getEntity().length == 0) {
+        this.companyService.fetchAll().then(
+          jsonData => {
+            log.debug('jsonData', jsonData);
+            this.companies = jsonData;
+            this.showedCompanies = this.companies;
+          }
+        );
+      } else {
+        this.companies = this.sharedService.getEntity();
+      }
+      this.getCompanies();
+      this.getEditCompany();
     }
-    this.getCompanies();
-    this.getEditCompany();
   }
-
   detached(){
     log.debug('detached');
   }

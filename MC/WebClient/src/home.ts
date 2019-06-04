@@ -14,6 +14,16 @@ export class Home {
     log.debug('constructor');
   }
 
+  manageStatements() {
+    this.router.navigateToRoute('statementsIndex');
+  }
+  manageCompanies() {
+    this.router.navigateToRoute('companiesIndex');
+  }
+  manageFiscalYears() {
+    this.router.navigateToRoute('fiscalYearsIndex');
+  }
+
   created(owningView: View, myView: View){
     log.debug('created');
   }
