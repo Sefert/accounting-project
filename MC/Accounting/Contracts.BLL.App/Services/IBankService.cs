@@ -9,5 +9,6 @@ namespace Contracts.BLL.App.Services
     public interface IBankService : IBaseEntityService<BLLAppDTO.BLLBankDTO>, IBankRepository<BLLAppDTO.BLLBankDTO>
     {
         Task<IEnumerable<BLLAppDTO.BLLBankDTO>> GetCompanyBanksAsync(int id);
+        Task<IEnumerable<BLLAppDTO.BLLBankDTO>> GetAllBanksAsync();
     }
 }

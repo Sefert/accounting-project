@@ -15,6 +15,14 @@ namespace DAL.App.EF.Repository
         {
         }
 
+        public async Task<List<BankDTO>> GetAllBanksAsync()
+        {
+            return await RepositoryDbSet
+                //take a list of objects iterate over it and return list of smt else
+                .Select(b => BankMapper.MapFromDomain(b))
+                .ToListAsync();
+        }
+        
         public async Task<List<BankDTO>> GetCompanyBanksAsync(int id)
         {
             return await RepositoryDbSet

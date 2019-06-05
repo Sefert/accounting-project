@@ -13,6 +13,7 @@ namespace BLL.App.Services
     {
         public FiscalYearService(IAppUnitOfWork uow) : base(uow, new BLLBankMapper())
         {
+            ServiceRepository = Uow.FiscalYears;
         }
 
         public async Task<IEnumerable<BLLFiscalYearDTO>> GetFiscalYearsByHoldingCompanyId(int id)

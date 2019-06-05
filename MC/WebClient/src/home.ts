@@ -23,6 +23,9 @@ export class Home {
   manageFiscalYears() {
     this.router.navigateToRoute('fiscalYearsIndex');
   }
+  manageBanks() {
+    this.router.navigateToRoute('banksIndex');
+  }
 
   created(owningView: View, myView: View){
     log.debug('created');

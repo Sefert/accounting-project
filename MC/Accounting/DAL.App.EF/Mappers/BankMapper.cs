@@ -15,7 +15,7 @@ namespace DAL.App.EF.Mappers
                 return MapFromDomain((internalDTO.Bank) inObject) as TOutObject;
             }
 
-            if (typeof(TOutObject) == typeof(internalDTO.HoldingCompany))
+            if (typeof(TOutObject) == typeof(internalDTO.Bank))
             {
                 return MapFromDAL((externalDTO.BankDTO) inObject) as TOutObject;
             }

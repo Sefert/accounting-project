@@ -2,17 +2,14 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using Contracts.BLL.App;
-using Contracts.DAL.App;
-using Microsoft.AspNetCore.Mvc;
-using Domain;
-using Microsoft.AspNetCore.Authentication.JwtBearer;
-using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Mvc;
 
 namespace WebApp.ApiControllers
 {
-    [Route("api/HoldingCompanies/[controller]")]
     [ApiController]
+    [ApiVersion("1.0")]
+    [Route("api/v{version:apiVersion}/[controller]")]   
     //[Authorize(AuthenticationSchemes = JwtBearerDefaults.AuthenticationScheme)]
     public class BanksController : ControllerBase
     {
@@ -29,12 +26,12 @@ namespace WebApp.ApiControllers
             return (await _bll.Banks.GetCompanyBanksAsync(id))
                 .Select(e => PublicApi.v1.Mappers.ApiBankMapper.MapFromBLL(e)).ToList(); 
         }*/
+        
         // GET: api/Banks
         [HttpGet]
-        public async Task<ActionResult<IEnumerable<PublicApi.v1.DTO.ApiBankDTO>>> GetBanks()
+        public async Task<ActionResult<List<PublicApi.v1.DTO.ApiBankDTO>>> GetBanks()
         {
-
-            return (await _bll.Banks.AllAsync())
+            return (await _bll.Banks.GetAllBanksAsync())
                 .Select(e => PublicApi.v1.Mappers.ApiBankMapper.MapFromBLL(e)).ToList();
         }
 
@@ -53,6 +50,7 @@ namespace WebApp.ApiControllers
         }
 
         // PUT: api/Banks/5
+        
         [HttpPut("{id}")]
         public async Task<IActionResult> PutBank(int id, PublicApi.v1.DTO.ApiBankDTO bank)
         {
@@ -69,6 +67,8 @@ namespace WebApp.ApiControllers
 
         // POST: api/Banks
         [HttpPost]
+        [ProducesResponseType(StatusCodes.Status201Created)]
+        [ProducesResponseType(StatusCodes.Status400BadRequest)]
         public async Task<ActionResult<PublicApi.v1.DTO.ApiBankDTO>> PostBank(PublicApi.v1.DTO.ApiBankDTO bank)
         {
             bank = PublicApi.v1.Mappers.ApiBankMapper.MapFromBLL(

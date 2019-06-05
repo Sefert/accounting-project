@@ -8,6 +8,7 @@ import {StatementSheetService} from "../services/statement-sheet-service";
 import {CompanyService} from "../services/company-service";
 import {ICompany} from "../interfaces/ICompany";
 import {SharedService} from "../services/shared-service";
+import {IBank} from "../interfaces/IBank";
 
 
 export var log = LogManager.getLogger('app.statements.index');
@@ -107,6 +108,12 @@ export class Index {
     }
   }
 
+  cancelPostStatement(statement: IStatementSheet):void{
+    this.addStatement= null;
+    this.editStatement = null;
+    this.removeStatement(statement);
+  }
+  
   postStatement(statement: IStatementSheet){
     console.log(statement);
     this.statementService.post(statement).then(

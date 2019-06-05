@@ -57,7 +57,7 @@
         </td>
         <td if.bind="addStatement === statement">
           <button style="transform: scale(0.8,0.8)" class="btn-floating waves-effect waves-light green" click.trigger="postStatement(statement)">Ok</button>
-          <button style="transform: scale(0.8,0.8)" class="btn-floating waves-effect waves-light red" click.trigger="cancelSaveStatement()">Cancel</button>
+          <button style="transform: scale(0.8,0.8)" class="btn-floating waves-effect waves-light red" click.trigger="cancelPostStatement(statement)">Cancel</button>
         </td>
         <td if.bind="editStatement === statement  && addStatement === null">
           <button style="transform: scale(0.8,0.8)" class="btn-floating waves-effect waves-light green" click.trigger="saveStatement(statement)">Ok</button>

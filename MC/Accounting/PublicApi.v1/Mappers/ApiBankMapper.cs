@@ -49,7 +49,7 @@ namespace PublicApi.v1.Mappers
                 Iban = bank.Iban,
                 SwiftBic = bank.SwiftBic,
                 HoldingCompanyId = bank.HoldingCompanyId,
-                HoldingCompany =ApiHoldingCompanyMapper.MapFromExternal(bank.HoldingCompany)
+                HoldingCompany = ApiHoldingCompanyMapper.MapFromExternal(bank.HoldingCompany)
             };
 
             return res;

@@ -11,12 +11,12 @@ namespace DAL.App.EF.Mappers
         public TOutObject Map<TOutObject>(object inObject)
             where TOutObject : class
         {
-            if (typeof(TOutObject) == typeof(externalDTO.StatementSheetDTO))
+            if (typeof(TOutObject) == typeof(externalDTO.FiscalYearDTO))
             {
                 return MapFromDomain((internalDTO.FiscalYear) inObject) as TOutObject;
             }
 
-            if (typeof(TOutObject) == typeof(internalDTO.StatementSheet))
+            if (typeof(TOutObject) == typeof(internalDTO.FiscalYear))
             {
                 return MapFromDAL((externalDTO.FiscalYearDTO) inObject) as TOutObject;
             }

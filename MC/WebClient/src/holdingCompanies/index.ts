@@ -6,6 +6,7 @@ import {RouteConfig, NavigationInstruction, Router} from "aurelia-router";
 import {DeleteModal} from "../components/delete-modal";
 import {observable} from "aurelia-typed-observable-plugin";
 import {SharedService} from "../services/shared-service";
+import {IBank} from "../interfaces/IBank";
 
 
 export var log = LogManager.getLogger('app.companies.index');
@@ -57,7 +58,7 @@ export class Index {
     this.sharedCompany.obj = company;
     this.router.navigateToRoute("companiesSubsidiaries", {id: company.id});
   }*/
-
+  
   editCompanyCommand(company: ICompany){
     this.editCompany = company;
     console.log(company);
