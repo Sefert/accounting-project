@@ -11,6 +11,7 @@ namespace Contracts.BLL.App
         IHoldingCompanyService HoldingCompanies { get; }
         IBankService Banks { get; }
         IStatementSheetService Statements { get; }
+        IFiscalYearService FiscalYears { get; }
         // TODO: Public facing services
         // IContactBookService ContactBook
     }

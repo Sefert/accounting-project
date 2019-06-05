@@ -23,25 +23,26 @@ namespace WebApp.ApiControllers
             _bll = bll;
         }
       
-        [HttpGet("{id}")]
+        /*[HttpGet("{id}")]
         public async Task<ActionResult<IEnumerable<PublicApi.v1.DTO.ApiBankDTO>>> GetHoldingCompanyBanks(int id)
         {
             return (await _bll.Banks.GetCompanyBanksAsync(id))
                 .Select(e => PublicApi.v1.Mappers.ApiBankMapper.MapFromBLL(e)).ToList(); 
-        }
-        /*// GET: api/Banks
+        }*/
+        // GET: api/Banks
         [HttpGet]
-        public async Task<ActionResult<IEnumerable<BankDTO>>> GetBanks()
+        public async Task<ActionResult<IEnumerable<PublicApi.v1.DTO.ApiBankDTO>>> GetBanks()
         {
-            //TODO: repair allasync
-            return Ok(await _uow.Banks.AllAsync());
+
+            return (await _bll.Banks.AllAsync())
+                .Select(e => PublicApi.v1.Mappers.ApiBankMapper.MapFromBLL(e)).ToList();
         }
 
         // GET: api/Banks/5
         [HttpGet("{id}")]
-        public async Task<ActionResult<Bank>> GetBank(int id)
+        public async Task<ActionResult<PublicApi.v1.DTO.ApiBankDTO>> GetBank(int id)
         {
-            var bank = await _uow.Banks.FindAsync(id);
+            var bank = PublicApi.v1.Mappers.ApiBankMapper.MapFromBLL(await _bll.Banks.FindAsync(id));
 
             if (bank == null)
             {
@@ -53,44 +54,46 @@ namespace WebApp.ApiControllers
 
         // PUT: api/Banks/5
         [HttpPut("{id}")]
-        public async Task<IActionResult> PutBank(int id, Bank bank)
+        public async Task<IActionResult> PutBank(int id, PublicApi.v1.DTO.ApiBankDTO bank)
         {
             if (id != bank.Id)
             {
                 return BadRequest();
             }
 
-            //_context.Entry(bank).State = EntityState.Modified;
-            _uow.Banks.Update(bank);
-            await _uow.SaveChangesAsync();
+            _bll.Banks.Update(PublicApi.v1.Mappers.ApiBankMapper.MapFromExternal(bank));
+            await _bll.SaveChangesAsync();
 
             return NoContent();
         }
 
         // POST: api/Banks
         [HttpPost]
-        public async Task<ActionResult<Bank>> PostBank(Bank bank)
+        public async Task<ActionResult<PublicApi.v1.DTO.ApiBankDTO>> PostBank(PublicApi.v1.DTO.ApiBankDTO bank)
         {
-            await _uow.Banks.AddAsync(bank);
-            await _uow.SaveChangesAsync();
+            bank = PublicApi.v1.Mappers.ApiBankMapper.MapFromBLL(
+                _bll.Banks.Add(PublicApi.v1.Mappers.ApiBankMapper.MapFromExternal(bank)));
+            await _bll.SaveChangesAsync();
+            bank = PublicApi.v1.Mappers.ApiBankMapper.MapFromBLL(
+                _bll.Banks.GetUpdatesAfterUOWSaveChanges(PublicApi.v1.Mappers.ApiBankMapper.MapFromExternal(bank)));
 
-            return CreatedAtAction("GetBank", new { id = bank.Id }, bank);
+            return CreatedAtAction("GetBank", new {version = HttpContext.GetRequestedApiVersion().ToString(), id = bank.Id }, bank);
         }
 
         // DELETE: api/Banks/5
         [HttpDelete("{id}")]
-        public async Task<ActionResult<Bank>> DeleteBank(int id)
+        public async Task<ActionResult<PublicApi.v1.DTO.ApiBankDTO>> DeleteBank(int id)
         {
-            var bank = await _uow.Banks.FindAsync(id);
+            var bank = PublicApi.v1.Mappers.ApiBankMapper.MapFromBLL(await _bll.Banks.FindAsync(id));
             if (bank == null)
             {
                 return NotFound();
             }
 
-            _uow.Banks.Remove(bank);
-            await _uow.SaveChangesAsync();
+            _bll.Banks.Remove(bank);
+            await _bll.SaveChangesAsync();
 
             return bank;
-        }*/
+        }
     }
 }

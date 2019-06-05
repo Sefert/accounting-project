@@ -49,7 +49,27 @@ namespace WebApp.ApiControllers
 
             return statementSheets;
         }
-               
+         
+        // GET: api/HoldingCompanies/5/Banks
+        [HttpGet("{id}/Banks")]
+        public async Task<ActionResult<IEnumerable<PublicApi.v1.DTO.ApiBankDTO>>> GetBankByHoldingCompanyId(int id)
+        {
+            var banks = (await _bll.Banks.GetCompanyBanksAsync(id))
+                .Select(e => PublicApi.v1.Mappers.ApiBankMapper.MapFromBLL(e)).ToList();
+
+            return banks;
+        }
+        
+        // GET: api/HoldingCompanies/5/FiscalYears
+        [HttpGet("{id}/FiscalYears")]
+        public async Task<ActionResult<IEnumerable<PublicApi.v1.DTO.ApiFiscalYearDTO>>> GetFiscalYearByHoldingCompanyId(int id)
+        {
+            var fiscalYears = (await _bll.FiscalYears.GetFiscalYearsByHoldingCompanyId(id))
+                .Select(e => PublicApi.v1.Mappers.ApiFiscalYearMapper.MapFromBLL(e)).ToList();
+
+            return fiscalYears;
+        }
+        
         //GET: api/HoldingCompanies/StatementSheets
         /*[HttpGet("StatementSheets")]
         public async Task<ActionResult<IEnumerable<PublicApi.v1.DTO.ApiHoldingCompanyDTO>>> GetHoldingCompanyWithStatmentSheets()

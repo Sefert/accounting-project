@@ -18,6 +18,7 @@ namespace BLL.App.Helpers
             AddToCreationMethods<IHoldingCompanyService>(uow => new HoldingCompanyService(uow));            
             AddToCreationMethods<IBankService>(uow => new BankService(uow));
             AddToCreationMethods<IStatementSheetService>(uow => new StatementSheetService(uow));
+            AddToCreationMethods<IFiscalYearService>(uow => new FiscalYearService(uow));
         }
 
     }

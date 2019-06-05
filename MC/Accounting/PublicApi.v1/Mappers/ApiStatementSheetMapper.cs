@@ -1,5 +1,4 @@
 using System;
-using PublicApi.v1.Mappers;
 using internalDTO = BLL.App.DTO;
 using externalDTO = PublicApi.v1.DTO;
 

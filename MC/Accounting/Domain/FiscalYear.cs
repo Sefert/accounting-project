@@ -1,10 +1,11 @@
 using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
+using Contracts.DAL.Base;
 
 namespace Domain
 {
-    public class FiscalYear : BaseEntity
+    public class FiscalYear : BaseEntity, IDomainEntity
     {
         [Required]
         [StringLength(80, MinimumLength = 3, ErrorMessage = "Must be between 3 and 80 character in length.")]
