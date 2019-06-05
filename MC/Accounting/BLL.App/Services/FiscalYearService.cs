@@ -11,7 +11,7 @@ namespace BLL.App.Services
 {
     public class FiscalYearService : BaseEntityService<BLL.App.DTO.BLLFiscalYearDTO, DAL.App.DTO.FiscalYearDTO, IAppUnitOfWork>, IFiscalYearService
     {
-        public FiscalYearService(IAppUnitOfWork uow) : base(uow, new BLLBankMapper())
+        public FiscalYearService(IAppUnitOfWork uow) : base(uow, new BLLFiscalYearMapper())
         {
             ServiceRepository = Uow.FiscalYears;
         }

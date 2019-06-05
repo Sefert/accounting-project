@@ -116,6 +116,7 @@ export class Index {
         if (response.status == 201) {
           this.addBank = null;
           this.editBank = null;
+          this.fetchBanks();
         }else {
           log.error('Error in response', response);
         }
@@ -149,6 +150,15 @@ export class Index {
     this.editBank = null;
   }
 
+  fetchBanks(){
+    this.bankService.fetchAll().then(
+      jsonData => {
+        log.debug('jsonData', jsonData);
+        this.banks = jsonData;
+      }
+    );
+  }
+  
   cancelPostBank(bank: IBank):void{
     this.addBank = null;
     this.editBank = null;

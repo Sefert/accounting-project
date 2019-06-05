@@ -113,6 +113,15 @@ export class Index {
     this.editStatement = null;
     this.removeStatement(statement);
   }
+
+  fetchStatements(){
+    this.statementService.fetchAll().then(
+      jsonData => {
+        log.debug('jsonData', jsonData);
+        this.statements = jsonData;
+      }
+    );
+  }
   
   postStatement(statement: IStatementSheet){
     console.log(statement);
@@ -121,6 +130,7 @@ export class Index {
         if (response.status == 201) {
           this.addStatement = null;
           this.editStatement = null;
+          this.fetchStatements();
         }else {
           log.error('Error in response', response);
         }

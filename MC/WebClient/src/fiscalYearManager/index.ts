@@ -3,54 +3,54 @@ import {LogManager, View, autoinject} from "aurelia-framework";
 import {RouteConfig, NavigationInstruction, Router} from "aurelia-router";
 import {DeleteModal} from "../components/delete-modal";
 import {bindable, observable} from "aurelia-typed-observable-plugin";
-import {IStatementSheet} from "../interfaces/IStatementSheet";
-import {StatementSheetService} from "../services/statement-sheet-service";
 import {CompanyService} from "../services/company-service";
 import {ICompany} from "../interfaces/ICompany";
 import {SharedService} from "../services/shared-service";
+import {IFiscalYear} from "../interfaces/IFiscalYear";
+import {FiscalYearService} from "../services/fiscal-year-service";
 
 
-export var log = LogManager.getLogger('app.statements.index');
+export var log = LogManager.getLogger('app.fiscalYears.index');
 
-//https://www.tutorialspoint.com/aurelia/aurelia_dialog.html
 @autoinject
 export class Index {
 
-  private statements: IStatementSheet[] = [];
-  private showedStatements: IStatementSheet[] = [];
+  private fiscalYears: IFiscalYear[] = [];
+  private showedFiscalYears: IFiscalYear[] = [];
   private companies: ICompany[] = [];
   private hc: ICompany;
- 
+  dateOption = {day : 'numeric', month : 'numeric', year : 'numeric'};
   
-  @observable private editStatement : IStatementSheet | null;
-  @observable private addStatement : IStatementSheet | null;
-  @observable statementQuery : string;
+  @observable private editFiscalYear : IFiscalYear | null;
+  @observable private addFiscalYear : IFiscalYear | null;
+  @observable fiscalYearQuery : string;
   @observable companyQuery: string;
   @observable private errorReport: string | null = null;
+  @observable fiscalYearDate: string;
 
   constructor
   (
-    private statementService: StatementSheetService,
+    private fiscalYearService: FiscalYearService,
     private companyService: CompanyService,
     private dialogService: DialogService,
     private controller: DialogController,
-    private sharedCompany: SharedService<ICompany>
+    private sharedService: SharedService<ICompany>
   )
   {
     this.controller = controller;
     log.debug('constructor');
   }
 
-  openStatementDeleteModal(statement: IStatementSheet) {
-    this.dialogService.open( {viewModel: DeleteModal, model: statement}).whenClosed(openDialogResult => {
+  openFiscalYearDeleteModal(fiscalYear: IFiscalYear) {
+    this.dialogService.open( {viewModel: DeleteModal, model: fiscalYear}).whenClosed(openDialogResult => {
       console.log(openDialogResult);
 
       // Promise for the result is stored in openDialogResult.closeResult property
       if (!openDialogResult.wasCancelled) {
-        this.statementService.delete(statement.id).then(response => {
+        this.fiscalYearService.delete(fiscalYear.id).then(response => {
           if (response.status == 204 || response.status == 200) {
             console.log('Deleted');
-            this.removeStatement(statement);
+            this.removeFiscalYear(fiscalYear);
             //this.router.navigateToRoute("companiesIndex");
           } else {
             log.debug('response', response);
@@ -67,36 +67,42 @@ export class Index {
   companyQueryChanged(){
     this.hc = this.getCompany()!;
     if (this.hc != undefined) {
-      this.statementService.fetchAllByUrl('HoldingCompanies' + '/' + this.hc.id + '/' + 'StatementSheets').then(
+      this.fiscalYearService.fetchAllByUrl('HoldingCompanies' + '/' + this.hc.id + '/' + 'FiscalYears').then(
         jsonData => {
           log.debug('jsonData', jsonData);
-          this.statements = jsonData;
-          this.showedStatements = this.statements;
+          this.fiscalYears = jsonData;
+          this.showedFiscalYears = this.fiscalYears;
           this.errorReport = null;
         });
     }
   }
   
+  /*fiscalYearDateChanged(newDate: string, oldDate: string){
+    this.fiscalYears[0].start = new Date(newDate).toJSON()
+  }*/
+  
   private getCompany(){
     return this.companies.find(c => c.name +" "+ c.vatRegistration == this.companyQuery);
   }
   
-  createStatement(){
+  createFiscalYear(){
     try {
       this.errorReport = null;
       console.log(this.companyQuery);
       if(this.companyQuery != null){
         this.hc = this.getCompany()!;
         log.debug('company', this.hc);
-        this.statements.unshift({
+        this.fiscalYears.unshift({
           "id" : 0,
-          "tally" : "New Statement",
-          "transactionCode" : "New Code",
-          "holdingCompanyId" : this.hc.id,
-          "HoldingCompany" : null,
+          "projectName" : "New Name",
+          "start" : new Date().toJSON(),
+          "end" : null,
+          "holdingCompanyId" : this.hc.id
         });
-        this.addStatement = this.statements[0];
-        this.editStatement = this.statements[0];
+        this.addFiscalYear = this.fiscalYears[0];
+        this.editFiscalYear = this.fiscalYears[0];
+        this.fiscalYearDate = new Date(this.fiscalYears[0].start)
+          .toLocaleDateString('en-GB', {day : 'numeric', month : 'numeric', year : 'numeric'});
       } else {
         console.log("No company selected");
         this.errorReport = "Please select company!";
@@ -107,66 +113,81 @@ export class Index {
     }
   }
 
-  postStatement(statement: IStatementSheet){
-    console.log(statement);
-    this.statementService.post(statement).then(
+  postFiscalYear(fiscalYear: IFiscalYear){
+    fiscalYear.start = new Date(fiscalYear.start).toJSON();
+    console.log(fiscalYear);
+    this.fiscalYearService.post(fiscalYear).then(
       response =>{
         if (response.status == 201) {
-          this.addStatement = null;
-          this.editStatement = null;
+          this.addFiscalYear = null;
+          this.editFiscalYear = null;
+          this.fetchFiscalYears();
         }else {
           log.error('Error in response', response);
         }
       }
     );
   }
+
+  cancelPostFiscalYear(fiscalYear: IFiscalYear):void{
+    this.addFiscalYear = null;
+    this.editFiscalYear = null;
+    this.removeFiscalYear(fiscalYear);
+  }
   
-  editStatementCommand(statement: IStatementSheet){
-    this.addStatement = null;
-    this.editStatement = statement;
-    log.debug('statement', statement);
+  fetchFiscalYears(){
+    this.fiscalYearService.fetchAll().then(
+      jsonData => {
+        log.debug('jsonData', jsonData);
+        this.fiscalYears = jsonData;
+      }
+    );
+  }
+  
+  //TODO:fix edit
+  editFiscalYearCommand(fiscalYear: IFiscalYear){
+    this.addFiscalYear = null;
+    this.editFiscalYear = fiscalYear;
+    this.fiscalYearDate = new Date(fiscalYear.start)
+      .toLocaleDateString('en-GB', {day : 'numeric', month : 'numeric', year : 'numeric'});
+    log.debug('statement', fiscalYear);
   }
 
-  saveStatement(statement: IStatementSheet):void{
-    log.debug('statement', statement);
-    //this.editStatement = null;
-    this.statementService.put(statement!).then(
+  saveFiscalYear(fiscalYear: IFiscalYear):void{
+    log.debug('statement', fiscalYear);
+    this.fiscalYearService.put(fiscalYear!).then(
       response => {
         if (response.status == 204 || response.status == 200){
           log.debug('response', response);
-          this.editStatement= null;
-          //this.removeStatement(statement);
-          //this.statements.push(statement);
-          //this.showedStatements.push(statement);
+          this.editFiscalYear= null;
         } else {
           log.error('Error in response!', response);
         }
       }
     );
   }
-
   
-  
-  cancelSaveStatement():void{
-    this.addStatement = null;
-    this.editStatement = null;
+  cancelSaveFiscalYear():void{
+    this.addFiscalYear= null;
+    this.editFiscalYear = null;
   }
+  
   //https://stackoverflow.com/questions/15292278/how-do-i-remove-an-array-item-in-typescript?rq=1
-  removeStatement(statement: IStatementSheet): void {
-    this.statements= this.statements.filter(c => c !== statement);
-    this.showedStatements = this.statements;
+  removeFiscalYear(fiscalYear: IFiscalYear): void {
+    this.fiscalYears= this.fiscalYears.filter(fy => fy !== fiscalYear);
+    this.showedFiscalYears = this.fiscalYears;
   }
 
-  getStatements(){
-    return this.showedStatements;
+  getFiscalYears(){
+    return this.showedFiscalYears;
   }
 
-  getEditStatement(){
-    return this.editStatement;
+  getEditFiscalYear(){
+    return this.editFiscalYear;
   }
 
-  statementQueryChanged(){
-    this.showedStatements = this.statements.filter(s => s.transactionCode.includes(this.statementQuery) || s.tally.includes(this.statementQuery));
+  fiscalYearQueryChanged(){
+    this.showedFiscalYears = this.fiscalYears.filter(fy => fy.projectName.includes(this.fiscalYearQuery));
   }
 
   created(owningView: View, myView: View){
@@ -180,19 +201,18 @@ export class Index {
   attached() {
     log.debug('attached');
     if (this.companies.length == 0) {
-      if (this.sharedCompany.getEntity().length == 0) {
+      if (this.sharedService.getEntity().length == 0) {
         this.companyService.fetchAll().then(
           jsonData => {
             log.debug('jsonData', jsonData);
             this.companies = jsonData;
-            //this.showedCompanies = this.companies;
           }
         );
       } else {
-        this.companies = this.sharedCompany.getEntity();
+        this.companies = this.sharedService.getEntity();
       }
-      this.getStatements();
-      this.getEditStatement();
+      this.getFiscalYears();
+      this.getEditFiscalYear();
     }
   }
   detached(){
