@@ -1,13 +1,17 @@
 using System.Collections.Generic;
 using System.Threading.Tasks;
 using Contracts.DAL.Base.Repositories;
-using Domain;
+using DALAppDTO = DAL.App.DTO;
 
 
 namespace Contracts.DAL.App.Repositories
 {
-    public interface ICommodityRepository : IBaseRepositoryAsync<Commodity>
+    public interface ICommodityRepository : ICommodityRepository<DALAppDTO.CommodityDTO>
     {
-        //Task<IEnumerable<CommodityDTO>> GetAllCommoditiesAsync();
+        Task<List<DALAppDTO.CommodityDTO>> GetCompanyCommoditiesAsync(int id);
+    }
+    public interface ICommodityRepository<TDALEntity> : IBaseRepository<TDALEntity>
+        where TDALEntity : class, new()
+    {        
     }
 }

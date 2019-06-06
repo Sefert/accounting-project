@@ -26,7 +26,9 @@ export class Home {
   manageBanks() {
     this.router.navigateToRoute('banksIndex');
   }
-
+  manageCommodities() {
+    this.router.navigateToRoute('commoditiesIndex');
+  }
   created(owningView: View, myView: View){
     log.debug('created');
   }

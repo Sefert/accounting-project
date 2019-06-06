@@ -2,23 +2,26 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using Contracts.DAL.App.Repositories;
+using DAL.App.DTO;
+using DAL.App.EF.Mappers;
 using DAL.Base.EF.Repositories;
-using Domain;
 using Microsoft.EntityFrameworkCore;
+
 
 namespace DAL.App.EF.Repository
 {
-    /*public class CommodityRepository : BaseRepositoryAsync<Commodity>, ICommodityRepository
+    public class CommodityRepository : BaseRepository<CommodityDTO, Domain.Commodity, AppDbContext>, ICommodityRepository
     {
-        public CommodityRepository(AppDbContext repositoryDbContext) : base(repositoryDbContext)
+        public CommodityRepository(AppDbContext repositoryDbContext) : base(repositoryDbContext, new CommodityMapper())
         {
         }
-
-        public async Task<IEnumerable<CommodityDTO>> GetAllCommoditiesAsync()
+        
+        public async Task<List<CommodityDTO>> GetCompanyCommoditiesAsync(int id)
         {
             return await RepositoryDbSet
-                .Select(commodity => new CommodityDTO(commodity.ItemName, commodity.NetValue, commodity.UnitType, commodity.Id))
+                .Where(c => c.HoldingCompanyId == id)
+                .Select(b => CommodityMapper.MapFromDomain(b))
                 .ToListAsync();
         }
-    }*/
+    }
 }

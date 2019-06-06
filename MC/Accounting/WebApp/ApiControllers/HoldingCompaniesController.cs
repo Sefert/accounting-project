@@ -70,6 +70,17 @@ namespace WebApp.ApiControllers
             return fiscalYears;
         }
         
+        // GET: api/HoldingCompanies/5/Commodities
+        [HttpGet("{id}/Commodities")]
+        public async Task<ActionResult<IEnumerable<PublicApi.v1.DTO.ApiCommodityDTO>>> GetCommoditiesByHoldingCompanyId(int id)
+        {
+            var commodities = (await _bll.Commodities.GetCompanyCommoditiesAsync(id))
+                .Select(e => PublicApi.v1.Mappers.ApiCommoditiesMapper.MapFromBLL(e)).ToList();
+
+            return commodities;
+        }
+        
+        
         //GET: api/HoldingCompanies/StatementSheets
         /*[HttpGet("StatementSheets")]
         public async Task<ActionResult<IEnumerable<PublicApi.v1.DTO.ApiHoldingCompanyDTO>>> GetHoldingCompanyWithStatmentSheets()

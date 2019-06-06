@@ -30,10 +30,10 @@ export class MainRouter {
       {route: 'identity/logout', name: 'identity' + 'Logout', moduleId: PLATFORM.moduleName('identity/logout'), nav: false, title: 'Logout'},
       
       {route: ['banks', 'banks/index'], name: 'banks' + 'Index', moduleId: PLATFORM.moduleName('banks/index'), nav: true, title: 'Banks'},
-      {route: 'banks/create', name: 'banks' + 'Create', moduleId: PLATFORM.moduleName('banks/create'), nav: false, title: 'Banks'},
-      {route: 'banks/edit/:id', name: 'banks' + 'Edit', moduleId: PLATFORM.moduleName('banks/edit'), nav: false, title: 'Banks'},
-      {route: 'banks/delete/:id', name: 'banks' + 'Delete', moduleId: PLATFORM.moduleName('banks/delete'), nav: false, title: 'Banks'},
-      {route: 'banks/details/:id', name: 'banks' + 'Details', moduleId: PLATFORM.moduleName('banks/details'), nav: false, title: 'Banks'},
+      //{route: 'banks/create', name: 'banks' + 'Create', moduleId: PLATFORM.moduleName('banks/create'), nav: false, title: 'Banks'},
+      //{route: 'banks/edit/:id', name: 'banks' + 'Edit', moduleId: PLATFORM.moduleName('banks/edit'), nav: false, title: 'Banks'},
+      //{route: 'banks/delete/:id', name: 'banks' + 'Delete', moduleId: PLATFORM.moduleName('banks/delete'), nav: false, title: 'Banks'},
+      //{route: 'banks/details/:id', name: 'banks' + 'Details', moduleId: PLATFORM.moduleName('banks/details'), nav: false, title: 'Banks'},
 
       {route: ['companies', 'companies/index'], name: 'companies' + 'Index', moduleId: PLATFORM.moduleName('holdingCompanies/index'), nav: true, title: 'Companies'},
       {route: 'companies/subsidiaries/:id', name: 'companies' + 'Subsidiaries', moduleId: PLATFORM.moduleName('holdingCompanies/subsidiaries'), nav: false, title: 'HoldingCompanies'},
@@ -48,6 +48,8 @@ export class MainRouter {
       {route: ['balance', 'balance/index'], name: 'balance' + 'Index', moduleId: PLATFORM.moduleName('balanceManager/index'), nav: true, title: 'Balance'},
 
       {route: ['fiscalYear', 'fiscalYears/index'], name: 'fiscalYears' + 'Index', moduleId: PLATFORM.moduleName('fiscalYearManager/index'), nav: true, title: 'FiscalYear'},
+
+      {route: ['commodities', 'commodities/index'], name: 'commodities' + 'Index', moduleId: PLATFORM.moduleName('commoditiesManager/index'), nav: true, title: 'Commodities'},
     ]);
   }
   

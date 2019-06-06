@@ -18,6 +18,7 @@ namespace DAL.App.EF.Helpers
             AddToCreationMethods<IBankRepository>(dataContext => new BankRepository(dataContext));
             AddToCreationMethods<IStatementSheetRepository>(dataContext => new StatementSheetRepository(dataContext));
             AddToCreationMethods<IFiscalYearRepository>(dataContext => new FiscalYearRepository(dataContext));
+            AddToCreationMethods<ICommodityRepository>(dataContext => new CommodityRepository(dataContext));
         }
     }
 }

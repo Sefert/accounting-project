@@ -1,10 +1,10 @@
 using System.Collections.Generic;
-using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
+using Contracts.DAL.Base;
 
 namespace Domain
 {
-    public class Commodity : BaseCommodity
+    public class Commodity : BaseCommodity, IDomainEntity
     {       
         public int? HoldingCompanyId { get; set; }
         public HoldingCompany HoldingCompany { get; set; }

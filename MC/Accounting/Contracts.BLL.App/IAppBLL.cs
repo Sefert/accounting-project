@@ -12,6 +12,7 @@ namespace Contracts.BLL.App
         IBankService Banks { get; }
         IStatementSheetService Statements { get; }
         IFiscalYearService FiscalYears { get; }
+        ICommodityService Commodities { get; }
         // TODO: Public facing services
         // IContactBookService ContactBook
     }

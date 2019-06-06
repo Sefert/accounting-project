@@ -21,5 +21,6 @@ namespace BLL.App
         public IBankService Banks => ServiceProvider.GetService<IBankService>();
         public IStatementSheetService Statements => ServiceProvider.GetService<IStatementSheetService>();
         public IFiscalYearService FiscalYears => ServiceProvider.GetService<IFiscalYearService>();
+        public ICommodityService Commodities => ServiceProvider.GetService<ICommodityService>();
     }
 }
